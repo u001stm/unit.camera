@@ -1,0 +1,11 @@
+CLASS.csv
+!examples/CLASS.csv
+SESSION*.csv
+*.ARW
+*.arw
+*.jpg
+*.JPG
+*.xmp
+*.XMP
+.env
+local/
