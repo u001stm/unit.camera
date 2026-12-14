@@ -1,0 +1,49 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UNIT.CAMERA / CLASS</title>
+<style>body{background:#121313;color:white;max-width:560px;margin:6vh auto;padding:18px;font:16px monospace}small{color:#aaa}button,label{display:inline-block;background:#282929;padding:14px;color:white;border:0;border-radius:6px;cursor:pointer;font:inherit;margin:4px 0}button:focus,#shot{background:#ff602e;color:black}section{max-height:38vh;overflow:auto}section button{width:100%;text-align:left}h1{font:500 36px Arial}#shot{width:100%}p{line-height:1.6}</style>
+<b>UNIT.CAMERA　/　CLASS</b>　<small>SIM 0.2</small>
+<h1 id="current">Выбери фамилию</h1>
+<label>↑ CLASS.csv<input hidden type=file accept=".txt,.csv"></label> <button id="save">↓ SESSION.csv</button>
+<p><small>Колесо или ↑ ↓ для выбора · Enter для подтверждения</small></p>
+<section></section><button id="shot">Снять · Пробел</button>
+<p id="status"></p><small>Симуляция. Данные только в памяти вкладки. Скачай журнал перед закрытием.</small>
+<script src="session.js"></script><script>
+const q=x=>document.querySelector(x), box=q('section')
+let s=new Session('Орлова\nЗайцев\nСмирнова'), cursor=0
+function draw(){
+ box.replaceChildren()
+ s.names.forEach((name,i)=>{
+  const b=document.createElement('button')
+  b.textContent=(s.active===i?'● ':'○ ')+name+'　'+[...s.frames.values()].filter(n=>n===i).length
+  b.onfocus=()=>cursor=i
+  b.onclick=()=>{s.select(i);draw();box.children[i].focus()}
+  box.append(b)
+ })
+ q('#current').textContent=s.names[s.active]||'Выбери фамилию'
+ q('#status').textContent='Кадров '+s.frames.size+'　/　Снято '+new Set(s.frames.values()).size+' из '+s.names.length
+}
+function step(d){cursor=(cursor+d+s.names.length)%s.names.length;box.children[cursor].focus()}
+box.onwheel=e=>{e.preventDefault();step(Math.sign(e.deltaY))}
+q('#shot').onclick=()=>{
+ if(s.active===null)return step(0)
+ const file='UNIT.'+String(s.frames.size+1).padStart(3,'0')+'.ARW'
+ s.shutter()(file);draw();q('#status').textContent+=' · '+file
+}
+document.onkeydown=e=>{
+ if(!['ArrowDown','ArrowUp',' ','3'].includes(e.key))return
+ e.preventDefault()
+ if(e.key===' '){if(!e.repeat)q('#shot').click()}
+ else step(e.key==='3'?0:e.key==='ArrowDown'?1:-1)
+}
+q('input').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return
+ e.target.value=''
+ if(s.frames.size)return alert('Сначала скачай журнал и открой новую вкладку')
+ try{const next=new Session(await file.text());if(s.frames.size)return;s=next;cursor=0;draw()}catch(error){alert(error.message)}
+}
+q('#save').onclick=()=>{
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob(['\uFEFF'+s.csv()],{type:'text/csv'}))
+ link.download='SESSION.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
+}
+draw()
+</script></html>
