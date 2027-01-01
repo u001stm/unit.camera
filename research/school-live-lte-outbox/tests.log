@@ -1,0 +1,22 @@
+test_30min_blackout_simulated_clock_with_cold_restart (__main__.Test.test_30min_blackout_simulated_clock_with_cold_restart) ... ok
+test_429_and_503_backoff (__main__.Test.test_429_and_503_backoff) ... ok
+test_after_commit_uncertain_no_reupload (__main__.Test.test_after_commit_uncertain_no_reupload) ... ok
+test_changed_consent_scope_no_io (__main__.Test.test_changed_consent_scope_no_io) ... ok
+test_conflicting_same_dest_session (__main__.Test.test_conflicting_same_dest_session) ... ok
+test_crash_after_commit_actual_process_then_cold_restart (__main__.Test.test_crash_after_commit_actual_process_then_cold_restart) ... ok
+test_exact_and_duplicate (__main__.Test.test_exact_and_duplicate) ... ok
+test_fenced_stale_worker (__main__.Test.test_fenced_stale_worker) ... ok
+test_malformed_and_provenance_refused (__main__.Test.test_malformed_and_provenance_refused) ... ok
+test_no_blocking_local_store_during_slow_transfer (__main__.Test.test_no_blocking_local_store_during_slow_transfer) ... ok
+test_partial_drop_then_retry (__main__.Test.test_partial_drop_then_retry) ... ok
+test_preexisting_different_never_overwrite (__main__.Test.test_preexisting_different_never_overwrite) ... ok
+test_preexisting_same_no_resend (__main__.Test.test_preexisting_same_no_resend) ... ok
+test_quota_no_partial_ack (__main__.Test.test_quota_no_partial_ack) ... ok
+test_retry_bound (__main__.Test.test_retry_bound) ... ok
+test_scope_hard_hold_auth_and_quota (__main__.Test.test_scope_hard_hold_auth_and_quota) ... ok
+test_sqlite_full_rollback (__main__.Test.test_sqlite_full_rollback) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 3.944s
+
+OK
