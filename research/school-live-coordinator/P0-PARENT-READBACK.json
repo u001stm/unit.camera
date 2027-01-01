@@ -1,0 +1,137 @@
+{
+  "scope": "Parent recomputed per-arm actual local browser-host measurements from stored samples; no hardware/native claim.",
+  "commit": "7f698ad790c2f7cec15d1770e9c37947dadaf766",
+  "benchmark_code": "529e4b301c1bbe84ee8400d5663dc5f8e192645c",
+  "distinct_fixture_hashes": 100,
+  "deliveries": 262,
+  "lost": 0,
+  "duplicates": 0,
+  "wrong_session": 0,
+  "runs": [
+    {
+      "lane": "pc",
+      "n": 1,
+      "observed": 1,
+      "p50_p95": [
+        254.07,
+        254.07
+      ],
+      "final": [
+        254.07,
+        254.07
+      ],
+      "outbox": 0,
+      "peak": 66888
+    },
+    {
+      "lane": "sony_mock",
+      "n": 1,
+      "observed": 1,
+      "p50_p95": [
+        240.99,
+        240.99
+      ],
+      "final": [
+        240.99,
+        240.99
+      ],
+      "outbox": 0,
+      "peak": 67060
+    },
+    {
+      "lane": "pc",
+      "n": 10,
+      "observed": 10,
+      "p50_p95": [
+        244.07,
+        258.36
+      ],
+      "final": [
+        239.77,
+        239.77
+      ],
+      "outbox": 3,
+      "peak": 67088
+    },
+    {
+      "lane": "sony_mock",
+      "n": 10,
+      "observed": 10,
+      "p50_p95": [
+        243.27,
+        258.71
+      ],
+      "final": [
+        256.58,
+        256.58
+      ],
+      "outbox": 3,
+      "peak": 67220
+    },
+    {
+      "lane": "pc",
+      "n": 20,
+      "observed": 20,
+      "p50_p95": [
+        229.82,
+        246.64
+      ],
+      "final": [
+        129.98,
+        129.98
+      ],
+      "outbox": 3,
+      "peak": 67812
+    },
+    {
+      "lane": "sony_mock",
+      "n": 20,
+      "observed": 20,
+      "p50_p95": [
+        232.53,
+        259.73
+      ],
+      "final": [
+        129.75,
+        129.75
+      ],
+      "outbox": 3,
+      "peak": 68012
+    },
+    {
+      "lane": "pc",
+      "n": 100,
+      "observed": 100,
+      "p50_p95": [
+        229.59,
+        253.87
+      ],
+      "final": [
+        229.81,
+        251.46
+      ],
+      "outbox": 15,
+      "peak": 68012
+    },
+    {
+      "lane": "sony_mock",
+      "n": 100,
+      "observed": 100,
+      "p50_p95": [
+        230.77,
+        268.24
+      ],
+      "final": [
+        146.82,
+        236.14
+      ],
+      "outbox": 15,
+      "peak": 68360
+    }
+  ],
+  "worker_tests": 14,
+  "kotlin_host": 4,
+  "APK": false,
+  "actual_human_time": null,
+  "native": "HOLD"
+}
