@@ -1,0 +1,23 @@
+{
+  "commit": "6bc923993c5de20819feadaed7f6bc81849865fe",
+  "scope": "synthetic metadata-only; independent opaque mock remote payload readback, no actual JPEG/RAW or identity",
+  "timing_boundary": "reconcile only; separate SQLite WAL FULL prepare transaction; fixture creation, external truth generation, setup and reopen excluded",
+  "matched_pair_count": 30,
+  "exact_report_and_oracle": 30,
+  "all_required_refs": 2590,
+  "run_1000": {
+    "captures": 1000,
+    "n": 5,
+    "expected_per_run": 299,
+    "exact_refs": 1495,
+    "val_p50": 13.554601,
+    "val_p95": 17.845519,
+    "durable_p50": 13.19479,
+    "durable_p95": 14.543037
+  },
+  "faults_length": 114,
+  "faults_held": 114,
+  "tests": 13,
+  "human": null,
+  "external_submit_allowed": false
+}
