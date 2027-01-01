@@ -1,4 +1,4 @@
-import os
+import os, random
 from app import Kiosk, shoot
 from core import Store, fixture, sha, profile, decode, check, time, json, Path
 from mock import provider
@@ -21,23 +21,28 @@ def run(browser, folder, cam, m, files, n, lane):
         s = st.start(1)
         page = browser.new_page(viewport={"width": 1100, "height": 780})
         page.goto(k.show(s))
-        page.wait_for_function("!first")
+        page.get_by_text("0 / 3").wait_for()
+        rng = random.Random(42)
+        finals = []
         rows = []
         for j, (name, b, digest) in enumerate(files[:n]):
+            if j and j % 20 == 0:
+                s = st.start(1 + j // 20)
+                page.close()
+                page = browser.new_page(viewport={"width": 1100, "height": 780})
+                page.goto(k.show(s))
+
+                page.get_by_text("0 / 3").wait_for()
             m.image = b
             if lane == "pc":
                 cam = PC(folder, name, digest)
                 cam.connect(True)
             if j:
-                time.sleep(max(0, prev + 0.75 - time.perf_counter()))
+                time.sleep(max(0, prev + rng.uniform(0.6, 0.9) - time.perf_counter()))
             start = prev = time.perf_counter()
             i = shoot(st, s, cam)
             ready = time.perf_counter()
-            page.wait_for_function(
-                "n=>document.querySelectorAll('article img').length===n",
-                arg=j + 1,
-                timeout=5000,
-            )
+            page.locator("article img").nth(j % 20).wait_for(timeout=5000)
             page.evaluate(
                 """async()=>{let a=[...document.querySelectorAll('article img')].at(-1);a.scrollIntoView();await a.decode();await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))) }"""
             )
@@ -62,19 +67,20 @@ def run(browser, folder, cam, m, files, n, lane):
                     ]
                 ]
             )
-        check(
-            len(set(st.gallery(s)["frames"])) == n
-            and page.locator("article").count() == n
-        )
-        if n >= 3:
-            for ix in range(3):
-                page.locator("article").nth(ix).locator("button").first.click()
-            page.locator("article").first.locator("button").last.click()
-            page.locator("#save").click()
-            page.wait_for_function(
-                "document.querySelector('#save').textContent==='Сохранено'"
+            check(
+                len(set(st.gallery(s)["frames"]))
+                == page.locator("article").count()
+                == j % 20 + 1
             )
-            check(st.gallery(s)["choice"]["main"] == st.gallery(s)["frames"][0])
+            if j % 20 == 19 or j + 1 == n:
+                finals.append(rows[-1][0])
+                if n >= 3:
+                    for ix in range(3):
+                        page.locator("article").nth(ix).locator("button").first.click()
+                    page.locator("article").first.locator("button").last.click()
+                    page.locator("#save").click()
+                    page.get_by_text("Сохранено").wait_for(timeout=3000)
+                    check(st.gallery(s)["choice"]["main"] == st.gallery(s)["frames"][0])
         depth = st.q("select count(*) from jobs").fetchone()[0]
         page.close()
         k.http.shutdown()
@@ -83,7 +89,8 @@ def run(browser, folder, cam, m, files, n, lane):
         return dict(
             lane=lane,
             n=n,
-            final_to_all_ms=rows[-1][0],
+            final_to_all_ms=finals,
+            final_p50_p95=stats(finals),
             p50_p95=list(map(stats, zip(*rows))),
             cold=rows[0],
             warm=list(map(stats, zip(*rows[1:]))),

@@ -62,13 +62,15 @@ class Handler(BaseHTTPRequestHandler):
                 if self.path == "/gallery":
                     if self.command == "POST":
                         st.choose(s, data["ids"], data["main"])
-                    return self.answer(json.dumps(st.gallery(s)).encode())
-                r = st.q(
-                    "select display from frames join tickets using(id) where sid=? and id=?",
-                    (s, self.path[1:]),
-                ).fetchone()
-                check(r)
-                return self.answer(r[0], "image/jpeg")
+                    response = (json.dumps(st.gallery(s)).encode(), "application/json")
+                else:
+                    r = st.q(
+                        "select display from frames join tickets using(id) where sid=? and id=?",
+                        (s, self.path[1:]),
+                    ).fetchone()
+                    check(r)
+                    response = (r[0], "image/jpeg")
+            self.answer(*response)
         except Exception:
             self.answer(b"{}", status=403)
 

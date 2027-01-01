@@ -29,7 +29,7 @@ def fixture(i, brightness=220):
         d.rectangle(
             (144 * j, 400, 144 * j + 143, 919), fill=((j * 37 + i) % 210, 80, j * 16)
         )
-    d.text((55, 90), f"UNIT   /   {i:04}", fill=(80,80,80), font_size=132)
+    d.text((55, 90), f"UNIT   /   {i:04}", fill=(80, 80, 80), font_size=132)
     ex = Image.Exif()
     ex[274] = 1
     return jpeg(
@@ -92,11 +92,14 @@ def preview(b, p=None, block=None):
     )
     im = ImageOps.exif_transpose(im)
     im.thumbnail((1800, 1800))
+    meta["reason"] = "missing_recipe" if not p else "unverified_block_or_profile"
     if p and block == p["block"] and p["icc"] == meta["icc"]:
+        meta["reason"] = "clipping"
         lut = [encode(linear(i) * p["gain"]) for i in range(256)]
         if all(lut[hi] < 255 for _, hi in im.getextrema()):
             im = im.point(lut * 3)
             meta["correction"] = p
+            meta["reason"] = "applied"
     im.info.clear()
     out = jpeg(im, icc_profile=icc)
     return out, dict(
@@ -112,6 +115,8 @@ class Store:
         self.db.executescript(Path(__file__).with_name("schema.sql").read_text())
         self.lock = threading.RLock()
         self.q = self.db.execute
+        if "light" not in [r[1] for r in self.q("pragma table_info(tickets)")]:
+            self.q("alter table tickets add column light TEXT")
         self.generation = uid()
         self.light = None
         self.block = None
@@ -133,8 +138,15 @@ class Store:
             )
             i = uid()
             self.q(
-                "insert into tickets values(?,?,?,?,?)",
-                (i, s, self.generation, kind, time.monotonic_ns()),
+                "insert into tickets values(?,?,?,?,?,?)",
+                (
+                    i,
+                    s,
+                    self.generation,
+                    kind,
+                    time.monotonic_ns(),
+                    json.dumps([self.light, self.block]),
+                ),
             )
             return i, self.generation
 
@@ -142,7 +154,13 @@ class Store:
         i, g = ticket
         arrival = time.monotonic_ns()
         digest = sha(b)
-        out, meta = preview(b, self.light, self.block)
+        with self.lock:
+            row = self.q(
+                "select light from tickets where id=? and generation=?", (i, g)
+            ).fetchone()
+            check(row and g == self.generation)
+            recipe, block = json.loads(row[0] or "[null,null]")
+        out, meta = preview(b, recipe, block)
         with self.lock, self.db:
             r = self.q(
                 "select * from tickets where id=? and generation=?", (i, g)
