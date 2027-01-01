@@ -1,0 +1,13 @@
+test_bad_mac_and_unbound (__main__.Faults.test_bad_mac_and_unbound) ... ok
+test_binding_reuse_rejected (__main__.Faults.test_binding_reuse_rejected) ... ok
+test_corrupt_hold (__main__.Faults.test_corrupt_hold) ... ok
+test_disconnect_restart_partial (__main__.Faults.test_disconnect_restart_partial) ... ok
+test_duplicate_and_conflict (__main__.Faults.test_duplicate_and_conflict) ... ok
+test_late_prior_and_wrong_generation (__main__.Faults.test_late_prior_and_wrong_generation) ... ok
+test_rename_before_receipt_recovery (__main__.Faults.test_rename_before_receipt_recovery) ... ok
+test_truncation_out_of_order (__main__.Faults.test_truncation_out_of_order) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.400s
+
+OK
