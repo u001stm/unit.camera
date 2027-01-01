@@ -25,6 +25,10 @@ def sha(b): return hashlib.sha256(b).hexdigest()
 def digest(x): return sha(jsonb(x))
 def ident(x): return isinstance(x,str) and bool(IDENT.fullmatch(x))
 def hash_ok(x): return isinstance(x,str) and bool(HASH.fullmatch(x))
+def leaf_ok(x):
+    return isinstance(x,str) and bool(re.fullmatch(r"[A-Za-z0-9_-][A-Za-z0-9_.-]{0,95}",x)) and Path(x).suffix.lower() in EXT and not re.fullmatch(r"(?i)(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])",x.split(".")[0])
+def unique_pairs(pairs):
+    d=dict(pairs);need(len(d)==len(pairs),"DUPLICATE_JSON_KEY");return d
 def check_number(x,lo,hi): return type(x) in (int,float) and math.isfinite(x) and lo<=x<=hi
 def mono(): return time.perf_counter()
 def fsync_dir(p):
@@ -42,7 +46,7 @@ def safe_root(p, *, allow_missing=False):
 
 def read_stable(root, name, bound, expected=None, expected_len=None, copy=None):
     # Only a single direct leaf inside an explicitly approved private root.
-    need(ident(name) and name not in (".","..") and Path(name).name==name,"SOURCE_PATH")
+    need(leaf_ok(name) and Path(name).name==name,"SOURCE_PATH")
     p=root/name
     try:
         fd=os.open(p,os.O_RDONLY|getattr(os,"O_NOFOLLOW",0)|getattr(os,"O_NONBLOCK",0))
@@ -69,7 +73,7 @@ def validate(manifest):
     need(manifest["schema"]==SCHEMA and manifest["scope"] in ("generated","public-cc0-fixture") and ident(manifest["contract_revision"]),"MANIFEST_SCOPE")
     sessions=manifest["sessions"]; frames=manifest["frames"]
     need(type(sessions) is list and type(frames) is list and 0<len(sessions)<=1000 and 0<len(frames)<=10000,"MANIFEST_SIZE")
-    bysid={}; bycap={}; sources=set(); originals=set(); previews=set(); selected=set(); jobs=[]
+    bysid={}; bycap={}; sources=set(); originals=set(); previews=set();leaves=set(); selected=set(); jobs=[]
     for s in sessions:
         need(type(s) is dict and set(s)=={"source_session_id","confirmed","selected","main"} and ident(s["source_session_id"]) and s["confirmed"] is True,"SESSION")
         ids=s["selected"]
@@ -89,7 +93,8 @@ def validate(manifest):
         need(ident(e.get("original_id")) and e["original_id"]==o["original_id"] and sid==o["source_session_id"] and cid==o["capture_id"],"ORIGINAL_CORRELATION_HOLD")
         need(o["binding"]=="EXPLICIT_VERIFIED_SOURCE_RECORD","ORIGINAL_CORRELATION_HOLD")
         need(hash_ok(o["source_sha"]) and o["source_sha"]!=e["sha256"] and o["source_sha"] not in sources and o["original_id"] not in originals,"ORIGINAL_DUP_OR_PREVIEW")
-        need(ident(o["leaf"]) and Path(o["leaf"]).suffix.lower() in EXT and type(o["source_bytes"]) is int and 0<o["source_bytes"]<=MAX_BYTES,"ORIGINAL_TYPE")
+        need(leaf_ok(o["leaf"]) and o["leaf"].casefold() not in leaves and type(o["source_bytes"]) is int and 0<o["source_bytes"]<=MAX_BYTES,"ORIGINAL_TYPE")
+        leaves.add(o["leaf"].casefold())
         need(r["category"] in ("portrait","group","teacher","general") and type(r["required"]) is bool,"CONTRACT_CATEGORY")
         recipe=r["recipe"]
         need(type(recipe) is dict and set(recipe)=={"version","mode","wb","ev","reference"} and recipe["version"]==1 and recipe["mode"]=="BASELINE_ONLY" and recipe["ev"]==0 and ident(recipe["reference"]),"RECIPE_NOT_BASELINE")
@@ -272,13 +277,13 @@ class Queue:
 
 def main():
     p=argparse.ArgumentParser();p.add_argument("manifest");p.add_argument("source_dir");p.add_argument("output_dir");p.add_argument("engine_dir");p.add_argument("--workers",type=int,default=1);p.add_argument("--retry-held",action="store_true");p.add_argument("--fault-after-publish",action="store_true");a=p.parse_args()
-    manifest=json.loads(Path(a.manifest).read_bytes())
-    # No production flag or customer scope in this pilot.
-    validate(manifest)
     try:
+        manifest=json.loads(Path(a.manifest).read_bytes(),object_pairs_hook=unique_pairs)
+        # No production flag or customer scope in this pilot.
+        validate(manifest)
         eng=Engine(a.engine_dir)
         out=Queue(a.source_dir,a.output_dir).run(manifest,eng,a.workers,a.fault_after_publish,a.retry_held)
-    except (Hold,ValueError) as e:
+    except (Hold,ValueError,OSError) as e:
         out={"schema":SCHEMA,"status":"HOLD","reason":str(e) if isinstance(e,Hold) else "ENGINE_LOCK_OR_MANIFEST_HOLD","production":False}
     print(json.dumps(out,sort_keys=True))
     return 0 if "rows" in out and all(x["state"]=="READY" for x in out["rows"]) else 2
