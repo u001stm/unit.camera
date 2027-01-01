@@ -1,0 +1,28 @@
+# HANDOFF — School live LTE durable outbox P0
+
+Branch `feature/school-live-lte-outbox-20270101` (u001stm/unit.camera), base owner exact workplan 2c3e977a3d2fd3589745a3222888504d88dc38ba. [21-file immutable evidence/code checkpoint](https://github.com/u001stm/unit.camera/tree/c816642c9b52f8de3bbe5abd808dae45fdeadeea/research/school-live-lte-outbox). Parent/core code untouched. All 21 files exactly re-read from GitHub at this checkpoint; HANDOFF final commit is separately returned to coordinator.
+
+**GO:** runnable bounded fixture-only SQLite WAL/FULL outbox + loopback provider, verified readback, receipt projection to core schema. **HOLD:** actual Sony/Android/LTE/Yandex, production integration, 5000px/600–1000 masters, physical disk durability, legal/visual/user acceptance, actual human minutes. No private data, client photos, secrets, live provider calls, no main/production changes. Retain source.
+
+## Evidence
+- 17/17 actual tests in 3.944 s; actual subprocess `os._exit(23)` after remote commit + lease expiration and cold restart; **one PUT**; independent original bytes exactly. 30-minute virtual blackout + new 10-job queue, persisted re-open and 10/10 verified; not 30 actual minutes. Actual SQLite FULL with page quota rollback, local spool quota, blocked auth 401/403, capacity 507 across scope; 429 Retry-After 7 s/503 2 s **virtual delays**, no more than 5 retry attempts, partial/unknown/duplicate/wrong session, no stale-epoch receipt. Real network here only loopback.
+- 24 measured paced localhost HTTP arms; 684/684 verified output events over 100 distinct generated 160×112 Q100 4:4:4 JPEGs (same prefix and 20 repeated three times/rate). Total upload **19,527,784 bytes**, same full original GET bytes on clean arms. Zero wrong-session, duplicate commits or clean-arm holds, exact independent mock DB root vs expected digest. Pacing only upload; GET unpaced, local CPU and storage overhead included, no actual LTE delay/downlink. Host Linux AMD EPYC 9V74, one CPU affinity [6], nice19, tmpfs trusted scratch; Python 3.12.16, SQLite 3.55.0, peak RSS 52,760 KiB. No GPU.
+- **100 frames = 2,860,377 bytes** (28,254–28,797 B each; intentionally small non-person fixtures, NOT production master size):
+
+| Target payload Mbit/s | Full wall s | Ready→verified p50 s | p95 s | Actual drain payload Mbit/s |
+|---:|---:|---:|---:|---:|
+|1|24.049|12.058|22.754|0.9548|
+|5|5.707|2.892|5.343|4.0832|
+|10|4.283|2.263|3.923|5.6539|
+|20|2.944|1.433|2.732|7.9724|
+
+All 1/10/20/100 arms and 20-frame repeats in [results.csv](results.csv); [JSON](results.json) includes all SHA, bytes, timings and faults. Timing from prepared fixture queue start through verified final receipt; independent aggregate truth check after timer. At high rates local request/verification overhead dominates; do not extrapolate these tiny JPEG timings to real production.
+- Fault receipts: lost response after commit 28,254-byte single PUT, **0 retransmission bytes**; exact pre-existing object **0 PUT**; partial failed attempt remote received total 42,381 B (1.5× original; 48,734 client submitted bytes incl socket buffering), exactly one completed object; no unsupported claim of partial upload resume. 429 and 503 backoff with no unnecessary extra PUT. See [fault JSON](results.json).
+- Separate actual **100/100** core event-v1 receipt/schema checks with verified capture/session/source/recipe/path/policy/roster and independent remote SHA/size, 100 distinct paths/IDs: [per-frame proof](contract-results.json), [schema](core-event-v1.schema.json), [actual terminal log](contract-test.log). Core key = SHA256(canonical compact JSON [source_sha, recipe_sha, output_sha, path]); scope/approval/policy separately pinned. Source token is explicitly synthetic, no physical RAW hash claim; trusted raw/master/roster adapter owns actual identity and quality.
+- 30/30 local SQL selection stand-in commits during a 0.1 Mbit pending upload (p50 0.042 ms, p95 0.081 ms). It proves no SQLite transaction spans mock network transfer, **not actual tablet gallery/frame latency or human-time savings**.
+- [Independent saved receipt audit](audit.log) verifies all 24 rows, 100 per-frame core projections, totals/hashes/zero negatives, 4 fault receipts. Reproduction [README](README.md), pure executable `outbox.py`, `mock_provider.py`, `fixtures.py`, `tests.py`, `benchmark.py`, `verify_contract.py`, `audit.py`, dependency pins and sample actual receipt. No binaries, JPEG or DBs in Git.
+
+## Continue
+Parent integrates via input [contract.schema.json](contract.schema.json) and [receipt-example.json](receipt-example.json) with trusted master+roster. Existing synthetic core/queue paths can independently consume projection; **never use synthetic consent or mock=true as a real Yandex acceptance**. No live Yandex adapter/credentials configured; re-use existing authorized ULS adapter under separate private fixture approval and verify actual overwrite=false atomicity, full original GET SHA+size, real auth/429/quota and route behavior. Existing R57 prior no-overwrite and reconciliation contract/source links in README, no old benchmark repeated. Queue deliberately bounded BLOB (64 MiB retained total, 8 MiB per test item); production full-size durable file spool, free-space reservation, actual loss/restart and lease/clock/security gates need follow-up. No auto cleanup/upload/public link. On actual Jan4 hardware, separate 1/10/20/100 and native offline/reconnect/camera Wi-Fi + LTE tests; then authorized 600/1000 required master load and full quality report. Human postprocess 0 min = **target not established**.
+
+Status: bounded software PASS, real provider/device/scope HOLD. Rollback: do not attach this adapter to production; no data deletion or main alteration.
