@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Local technical master proof; NOT remote VERIFIED or release",
+  "type": "object",
+  "required": [
+    "version",
+    "capture_id",
+    "source_session_id",
+    "source_id",
+    "source_sha",
+    "source_bytes",
+    "original_id",
+    "recipe",
+    "contract_revision",
+    "category",
+    "main",
+    "selected",
+    "job_key",
+    "engine",
+    "engine_commit",
+    "retouch",
+    "quality",
+    "delivery_authorized",
+    "output_sha",
+    "pixel_sha",
+    "icc_sha",
+    "exif_sha",
+    "geometry",
+    "bytes",
+    "capture_exif",
+    "path"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "capture_id": {
+      "type": "string"
+    },
+    "source_session_id": {
+      "type": "string"
+    },
+    "source_id": {
+      "$ref": "#/$defs/hash"
+    },
+    "source_sha": {
+      "$ref": "#/$defs/hash"
+    },
+    "source_bytes": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "original_id": {
+      "type": "string"
+    },
+    "recipe": {
+      "$ref": "#/$defs/hash"
+    },
+    "contract_revision": {
+      "type": "string"
+    },
+    "category": {
+      "enum": [
+        "portrait",
+        "group",
+        "teacher",
+        "general"
+      ]
+    },
+    "main": {
+      "type": "boolean"
+    },
+    "selected": {
+      "type": "boolean"
+    },
+    "job_key": {
+      "$ref": "#/$defs/hash"
+    },
+    "engine": {
+      "const": "0.1.2-win-exif-rc3"
+    },
+    "engine_commit": {
+      "const": "26bf7d1ceb998a10b6316ae040dc29fe7687a238"
+    },
+    "retouch": {
+      "const": "OFF_UNQUALIFIED"
+    },
+    "quality": {
+      "const": "HOLD_UNCALIBRATED"
+    },
+    "delivery_authorized": {
+      "const": false
+    },
+    "output_sha": {
+      "$ref": "#/$defs/hash"
+    },
+    "pixel_sha": {
+      "$ref": "#/$defs/hash"
+    },
+    "icc_sha": {
+      "const": "883c969416a95e2a1ae8adb1afbc18c87c1f39ae976f6389720f996d96e597ce"
+    },
+    "exif_sha": {
+      "$ref": "#/$defs/hash"
+    },
+    "geometry": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 5000
+      }
+    },
+    "bytes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 134217728
+    },
+    "capture_exif": {
+      "type": "object",
+      "required": [
+        "36867"
+      ]
+    },
+    "path": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}\\.jpg$"
+    }
+  },
+  "$defs": {
+    "hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  }
+}
