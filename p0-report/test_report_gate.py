@@ -24,7 +24,7 @@ def fixture(n, seed=0):
            "teacher":{"subject":"teacher","orientation":"portrait","count":1,"selection_3_1":False},
            "class_group":{"subject":"group","orientation":"landscape","count":1,"selection_3_1":False}}
     roster=dict(version=1,mock=True,order=order,shoot=shoot,start="2027-01-01T08:30:00+03:00",end="2027-01-01T12:30:00+03:00",cameras=["mock-camera"],rules=rules,people=people,groups=group)
-    scope=dict(prefix=f"disk:/mock-unit/{order}/",account="mock-account",policy_revision=hashbytes(b"fixture-policy-v1"),approval_id="mock-approved-destination")
+    scope=dict(provider="mock-yandex",prefix=f"disk:/mock-unit/{order}/",account="fixture-account",policy_revision="fixture-policy-v1",approval_id="fixture-consent-v1")
     roster["destination_scope"]=scope
     roster["revision"]=digest(roster)
     r=roster["revision"]
@@ -264,6 +264,19 @@ class Test(unittest.TestCase):
         r["idempotency_key"]=idem(r["source_sha"],r["recipe"],r["output_sha"],r["path"])
         result=gate(p); self.assertIn("REMOTE_READBACK_MISSING_OR_MISMATCH",{a["code"] for a in result["errors"]})
         self.assertEqual(result["draft_refs"],[])
+    def test_cli_clean_and_hold(self):
+        p,g=fixture(10,321)
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d); ip=root/"input.json"; db=root/"draft.db"
+            cmd=[sys.executable,"-B",str(Path(__file__).with_name("report_gate.py")),"--input",str(ip),"--revision",p["roster"]["revision"],"--db",str(db)]
+            ip.write_text(json.dumps(p))
+            good_run=subprocess.run(cmd,capture_output=True,timeout=20)
+            self.assertEqual(good_run.returncode,0,good_run.stderr.decode())
+            self.assertEqual(actual(json.loads(good_run.stdout)),g)
+            modify(p,"upload_incomplete"); ip.write_text(json.dumps(p))
+            hold_run=subprocess.run(cmd,capture_output=True,timeout=20)
+            self.assertEqual(hold_run.returncode,2,hold_run.stderr.decode())
+            report=json.loads(hold_run.stdout); self.assertEqual(report["state"],"HOLD"); self.assertEqual(report["draft_refs"],[])
     def test_missing_authority(self):
         p,g=fixture(10); p["authority"]={}
         self.assertEqual(gate(p)["state"],"HOLD")
