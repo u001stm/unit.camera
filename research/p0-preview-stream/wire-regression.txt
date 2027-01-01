@@ -1,0 +1,6 @@
+test_partial_http_response_retry (__main__.WireFault.test_partial_http_response_retry) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.285s
+
+OK
