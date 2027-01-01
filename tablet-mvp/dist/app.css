@@ -40,3 +40,55 @@ body[data-role="student"] main{max-width:1440px;padding-top:8px;padding-bottom:1
 @media(min-width:700px) and (max-width:900px){#studentView .gallery{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}}
 @media(max-width:680px){body[data-role="student"] .masthead{padding:12px 16px}body[data-role="student"] .roles{order:initial;width:auto;min-width:0;gap:1px;padding:3px}body[data-role="student"] .roles button{font-size:12px;min-height:36px;padding:7px 9px}body[data-role="student"] .identity strong{display:none}#studentView .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.student-heading{margin:12px 0 15px}.student-heading h1{font-size:36px}.gallery-count{font-size:13px}.choose-bar{gap:7px}.choose-hint{display:none}.choose-bar .primary{flex:1;min-width:0}.zoom-action{padding:0 11px}.zoom-action span{display:none}.saved-screen{display:flex;flex-direction:column;gap:20px;padding:8px 0}.saved-photo{width:100%;height:55vh}.saved-copy{width:100%;text-align:center}.saved-copy .success-mark{margin:auto}.saved-copy p{font-size:20px}.confirm-content{padding:18px}.name-dialog-top h2{font-size:24px}.confirm-preview{height:130px}}
 .frame-shell{position:relative;min-width:0}.frame-shell .frame{width:100%;display:block}.frame-shell .main-choice{position:absolute;bottom:10px;left:9px;z-index:1;border:0;border-radius:7px;background:#141414b8;color:white;padding:7px 9px;font-size:11px;font-weight:700;min-height:36px}.frame-shell .main-choice[aria-pressed=true]{background:#1768d9;color:white}.frame-shell .frame-meta{top:8px!important;bottom:auto!important;justify-content:flex-end!important}.frame-shell .frame-meta>span:first-child{display:none}.frame-shell .selected-dot{font-size:20px}.frame-shell .frame[aria-pressed=true] .selected-dot:after{content:"★"!important;font-size:19px!important}.frame-shell .frame:not([aria-pressed=true]) .selected-dot:after{content:"☆";color:#333;font-size:19px}.gallery-count{font-size:14px}.empty{display:grid;place-items:center;gap:12px;min-height:250px;text-align:center}.empty p{margin:0;font-size:20px;font-weight:700;color:#222}.empty small{color:#666;font-size:13px}.private-photo-label{color:#777;font-size:12px;margin:8px 0}.saved-thumbs{display:flex;gap:8px;margin:12px 0}.saved-thumbs img{width:62px;height:78px;border-radius:7px;object-fit:cover}
+
+/* V4: fixed-size, symmetric vector favorite mark; the whole portrait is the touch target. */
+#studentView .frame .selected-dot{width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;border-radius:50%;background:#ffffffef;border:1px solid #fff;color:#34373d;box-shadow:0 2px 10px #0002}
+#studentView .frame .selected-dot::after{content:none!important;display:none!important}
+#studentView .frame .selected-dot svg{display:block;width:24px;height:24px;flex:none;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+#studentView .frame[aria-pressed=true] .selected-dot{background:#1768d9;color:#fff;border-color:#fff}
+#studentView .frame[aria-pressed=true] .selected-dot svg{fill:currentColor}
+
+/* V4: immersive single frame, original aspect ratio. */
+body[data-role=student]{background:#111;color:#fff;min-height:100dvh;overflow-x:hidden}
+body[data-role=student]>.masthead{position:fixed;inset:8px 8px auto auto;padding:0;z-index:10;max-width:none}
+body[data-role=student]>.masthead .identity,body[data-role=student]>.masthead .local-status,body[data-role=student] #studentRole,body[data-role=student]>footer{display:none}
+body[data-role=student]>.masthead .roles{width:auto;background:#ffffffd9;padding:2px;border-radius:999px}
+body[data-role=student] #photographerRole{color:#222;min-height:36px;padding:6px 12px;font-size:12px;background:transparent}
+body[data-role=student]>main{max-width:none;padding:0;margin:0;width:100%;min-height:100dvh}
+#studentView #galleryScreen{position:relative;min-height:100dvh;display:grid;grid-template-rows:0 minmax(0,1fr) auto;padding:0;gap:0}
+#studentView .student-heading{display:none}
+#studentView .carousel-tools{position:absolute;top:9px;left:12px;z-index:9;display:flex;align-items:center;gap:6px;background:#151515b8;border-radius:999px;padding:0 6px;color:white;font-variant-numeric:tabular-nums}
+#studentView .carousel-tools button{min-width:44px;min-height:44px;border:0;color:white;background:none;font-size:30px;line-height:1}
+#studentView #slideCounter{font-size:13px;min-width:45px;text-align:center}
+#studentView #gallery{display:block;width:100%;height:calc(100dvh - 76px);min-height:0;margin:0;padding:0;grid-row:2;touch-action:pan-y;overscroll-behavior:contain}
+#studentView .frame-shell{width:100%;height:100%;margin:0;position:relative;background:#111}
+#studentView .frame{display:block;position:relative;width:100%;height:100%;padding:0;border:0!important;outline-offset:-3px;border-radius:0;background:#111;box-shadow:none;overflow:hidden;touch-action:pan-y}
+#studentView .frame .art{display:block;width:100%;height:100%;aspect-ratio:auto;border-radius:0;background:transparent;overflow:hidden}
+#studentView .frame .portrait{display:block;width:100%;height:100%;object-fit:contain;object-position:center;pointer-events:none;user-select:none;-webkit-user-drag:none}
+#studentView .frame .frame-meta{top:60px!important;right:14px;left:auto;bottom:auto!important}
+#studentView .frame-shell .main-choice{position:absolute;right:14px;left:auto;top:110px;bottom:auto;width:auto;min-height:44px;background:#ffffffed;color:#222}
+#studentView .choose-bar{position:relative;inset:auto;grid-row:3;min-height:76px;margin:0;padding:9px 16px calc(9px + env(safe-area-inset-bottom));border:0;border-radius:0;background:#111;color:white;display:flex;align-items:center;gap:12px;box-shadow:none}
+#studentView .choose-hint{color:#fff;font-size:14px;flex:1;margin:0}
+#studentView #zoomSelected{color:white;background:transparent;min-height:44px}
+#studentView #zoomSelected span{display:none}
+#studentView #reviewButton{min-width:120px;min-height:48px}
+#studentView .saved-screen{min-height:100dvh;background:#fff;color:#171717;padding:35px 22px}
+@media(max-width:400px){#studentView .choose-bar{padding-inline:10px;gap:6px}#studentView #reviewButton{min-width:104px}#studentView .choose-hint{font-size:12px}}
+
+#studentView #galleryScreen{height:100dvh;min-height:0;overflow:hidden;grid-template-rows:0 minmax(0,1fr) auto}
+#studentView #gallery{height:100%;min-height:0}
+#studentView .choose-bar{height:auto;min-height:76px}
+#studentView .frame[aria-pressed=true]{outline:none!important}
+#zoomArt.pixel-mode{width:auto!important;height:auto!important;max-width:none!important;max-height:none!important}
+#zoomArt.pixel-mode img{width:var(--source-width)!important;height:var(--source-height)!important;max-width:none!important;max-height:none!important;object-fit:fill}
+
+#zoomArt.pixel-mode{position:absolute;inset:0;width:100%!important;height:100%!important}
+#zoomArt.pixel-mode img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* The single student action remains visible against the dark photograph surround. */
+#studentView #reviewButton{background:#fff;color:#111;border-color:#fff;box-shadow:none;font-weight:700}
+#studentView #reviewButton:disabled{opacity:.45}
+body[data-role=student] #photographerRole{font-size:0;width:44px;min-height:44px;padding:0;display:grid;place-items:center}
+body[data-role=student] #photographerRole::after{content:"⋯";font-size:24px;font-weight:700;line-height:1}
+body[data-role=student]>.masthead .roles{padding:0}
