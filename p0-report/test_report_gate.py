@@ -3,7 +3,7 @@ from __future__ import annotations
 import copy,json,os,sys,tempfile,subprocess,platform,statistics,time,unittest
 from pathlib import Path
 from hashlib import sha256
-from report_gate import reconcile,Store,digest,idem,canonical
+from report_gate import reconcile,Store,digest,idem,canonical,from_outbox_readback
 
 def hashbytes(b): return sha256(b).hexdigest()
 
@@ -76,7 +76,8 @@ def fixture(n, seed=0):
     authority=dict(version=1,mock=True,order=order,roster_revision=r,source="mock-core-db-v1",
                    sessions=copy.deepcopy(sessions),captures=copy.deepcopy(captures),selections=copy.deepcopy(selections),
                    destination_scope=copy.deepcopy(scope),recipe_by_capture={m["capture_id"]:m["recipe"] for m in masters})
-    remote_truth=dict(version=1,mock=True,order=order,destination_scope=copy.deepcopy(scope),objects=objects)
+    observed={o["path"]:dict(sha256=o["sha"],stored_sha256=o["sha"],size=o["bytes"]) for o in objects}
+    remote_truth=from_outbox_readback(order,copy.deepcopy(scope),observed)
     return dict(roster=roster,manifest=manifest,authority=authority,remote_truth=remote_truth), set(golden)
 
 def gate(p,rev=None):
@@ -277,6 +278,13 @@ class Test(unittest.TestCase):
             hold_run=subprocess.run(cmd,capture_output=True,timeout=20)
             self.assertEqual(hold_run.returncode,2,hold_run.stderr.decode())
             report=json.loads(hold_run.stdout); self.assertEqual(report["state"],"HOLD"); self.assertEqual(report["draft_refs"],[])
+    def test_outbox_readback_adapter(self):
+        p,g=fixture(10); scope=p["roster"]["destination_scope"]; order=p["roster"]["order"]
+        observed={o["path"]:dict(sha256=o["sha"],stored_sha256=o["sha"],size=o["bytes"]) for o in p["remote_truth"]["objects"]}
+        p["remote_truth"]=from_outbox_readback(order,scope,observed); good(p,g)
+        first=next(iter(observed)); observed[first]["stored_sha256"]="a"*64
+        with self.assertRaisesRegex(ValueError,"READBACK_PARITY"): from_outbox_readback(order,scope,observed)
+        with self.assertRaisesRegex(ValueError,"READBACK_SCOPE"): from_outbox_readback("foreign",scope,observed)
     def test_missing_authority(self):
         p,g=fixture(10); p["authority"]={}
         self.assertEqual(gate(p)["state"],"HOLD")
@@ -290,7 +298,7 @@ def benchmark():
     result=[]
     for n in [1,10,20,100,600,1000]:
         cases=[fixture(n,i+100+n) for i in range(5)]
-        times=[]; durable=[]; oracle=0; total=0
+        times=[]; durable=[]; oracle=0; total=0; pairs=[]
         for p,g in cases:
             s=time.perf_counter_ns(); r=gate(p); times.append((time.perf_counter_ns()-s)/1e6)
             assert actual(r)==g and r["state"]=="DRAFT_READY"
@@ -299,11 +307,12 @@ def benchmark():
                 st=Store(Path(d)/"draft.db"); st.set_revision(p["roster"]["order"], p["roster"]["revision"])
                 s=time.perf_counter_ns(); q=st.prepare(p["roster"],p["manifest"],p["remote_truth"],p["authority"]); durable.append((time.perf_counter_ns()-s)/1e6)
                 assert q==r
+                pairs.append(dict(order=p["roster"]["order"],roster_revision=p["roster"]["revision"],manifest_digest=r["manifest_digest"],read_only_report_sha=digest(r),durable_report_sha=digest(q),independent_expected_refs_digest=digest(sorted(g)),actual_refs_digest=digest(sorted(actual(r))),required_refs=len(g),captured=n,exact=True))
                 st.close()
         result.append(dict(capture_count=n,unique_capture_records_across_runs=total,run_count=5,expected_refs_per_run=len(cases[0][1]),oracle_refs_exact=oracle,
                            validator_ms=times,validator_p50_ms=statistics.median(times),validator_p95_ms=percentile(times,.95),
                            sqlite_full_commit_ms=durable,sqlite_full_commit_p50_ms=statistics.median(durable),sqlite_full_commit_p95_ms=percentile(durable,.95),
-                           exceptions_clean=0))
+                           exceptions_clean=0,matched_pairs=pairs))
     fails=[]
     for seed in [1,2,3]:
         for f,e in FAULTS:
@@ -311,6 +320,7 @@ def benchmark():
             fails.append(dict(seed=seed,fault=f,expected=e,held=r["state"]=="HOLD",draft_count=len(r["draft_refs"])))
     return dict(version=1,scope="synthetic metadata-only; independent opaque mock remote payload readback, no actual JPEG/RAW or identity",runtime=platform.python_version(),
                 platform=platform.platform(),co_load="shared cloud CPU; serial process nice 15; no hardware/mobile/LTE measurements",
+                matched_baseline="read-only reconcile; candidate same reconcile plus WAL FULL durable commit; old UNIT.LAB JPEG decode gate not comparable",
                 timing_boundary="reconcile only; separate SQLite WAL FULL prepare transaction; fixture creation, external truth generation, setup and reopen excluded",
                 runs=result,faults=fails,faults_held=len(fails),human_postprocess_seconds=None,external_submit_allowed=False,native_portal="HOLD")
 
