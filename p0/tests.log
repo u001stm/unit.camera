@@ -1,0 +1,20 @@
+test_atomic (test_p0.Case.test_atomic) ... ok
+test_bad_urls (test_p0.Case.test_bad_urls) ... ok
+test_choice (test_p0.Case.test_choice) ... ok
+test_conflict (test_p0.Case.test_conflict) ... ok
+test_faults (test_p0.Case.test_faults) ... ok
+test_late_light (test_p0.Case.test_late_light) ... ok
+test_no_overwrite (test_p0.Case.test_no_overwrite) ... ok
+test_pc (test_p0.Case.test_pc) ... ok
+test_process_death (test_p0.Case.test_process_death) ... ok
+test_profile (test_p0.Case.test_profile) ... ok
+test_queue (test_p0.Case.test_queue) ... ok
+test_reader (test_p0.Case.test_reader) ... ok
+test_roster (test_p0.Case.test_roster) ... ok
+test_rpc (test_p0.Case.test_rpc) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 2.383s
+
+OK
+blocked reader next session + ticket ms 0.104
