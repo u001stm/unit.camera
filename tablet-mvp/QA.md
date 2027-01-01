@@ -4,3 +4,5 @@
 - Model test: 25 core assertions; 17 pipeline assertions including repeated stage checks, total 42 pass. Tests cover session scope, duplicate IDs, empty form, one approved selection, change, cancellation, same-name warning, persistence and CSV formula protection.
 - Pipeline model: offline still advances local stages, stops at queued_yandex, serializes/restores offline state, and resumes to mock_done on simulated LTE. No actual background or upload.
 - Design/data: original non-identifying SVG fixtures only; no real school data.
+
+V2: approved private local HTML, 13 metadata-stripped 200×300 JPEG previews (separate private artifact only, not committed). Actual browser click: three selected, fourth rejected; changed main, Choose opened name/surname, saved fictitious test name and saw selected photo. 820×850 and 390×724: 13 photos, 3 marks retained, 4/2 columns and fixed bottom Choose, no horizontal overflow. Unit tests cover parallel capture and pinned student session, three favorites, one main, scope and export. No physical camera/Android, final production pipeline or real source upload claimed.
