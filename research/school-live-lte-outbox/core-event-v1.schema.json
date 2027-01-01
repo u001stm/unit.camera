@@ -1,0 +1,36 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema",
+ "title":"UNIT School Capture or verified delivery receipt v1",
+ "type":"object",
+ "required":["version","capture_id","source_session_id"],
+ "properties":{
+  "version":{"const":1},
+  "capture_id":{"type":"string","minLength":1},
+  "source_session_id":{"type":"string","minLength":1},
+  "source_id":{"$ref":"#/$defs/hash"},
+  "sha256":{"$ref":"#/$defs/hash"},
+  "source_sha":{"$ref":"#/$defs/hash"},
+  "output_sha":{"$ref":"#/$defs/hash"},
+  "remote_sha":{"$ref":"#/$defs/hash"},
+  "transport":{"type":"string"},
+  "generation":{"type":"string"},
+  "capture_time":{"type":["string","null"]},
+  "original_id":{"type":["string","null"]},
+  "arrival_ns":{"type":"integer"},
+  "issued_ns":{"type":"integer"},
+  "mime":{"const":"image/jpeg"},
+  "bytes":{"type":"integer","minimum":1},
+  "remote_bytes":{"type":"integer","minimum":1},
+  "correction":{"type":["object","null"]},
+  "recipe":{"type":"string"},
+  "path":{"type":"string"},
+  "idempotency_key":{"$ref":"#/$defs/hash"},
+  "state":{"const":"VERIFIED"},
+  "mock":{"type":"boolean"}
+ },
+ "$defs":{"hash":{"type":"string","pattern":"^[a-f0-9]{64}$"}},
+ "oneOf":[
+  {"required":["source_id","sha256","transport","generation","capture_time","original_id","arrival_ns","issued_ns","mime","bytes","correction"]},
+  {"required":["source_sha","output_sha","remote_sha","bytes","remote_bytes","recipe","path","state","idempotency_key","mock"]}
+ ]
+}
