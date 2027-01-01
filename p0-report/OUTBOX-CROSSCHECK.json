@@ -1,0 +1,9 @@
+{
+  "source_commit": "0956b5b30292be99017ce932c86bad6b96b0b1fd",
+  "scope": "published independent LTE local mock readback example, no actual camera or remote provider",
+  "idempotency_exact": true,
+  "readback_mapping_exact": true,
+  "outbox_fields_scope_exact": true,
+  "full_report_accepted": false,
+  "full_report_hold_reason": "LTE example fixture has alias roster-fixture-v1, no independently trusted roster/session/master report authority, synthetic landscape receipt in portrait category; no false acceptance."
+}
