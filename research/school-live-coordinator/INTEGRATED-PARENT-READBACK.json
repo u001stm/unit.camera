@@ -1,0 +1,106 @@
+{
+  "source_commit": "f4eaa047a4b20c768a00ce7e67590c236aeff184",
+  "scope": "Parent independent saved evidence check including exact prior RC3 receipts; no new application execution",
+  "checks": {
+    "scope": "GENERATED_LOCAL_ONLY",
+    "production_off": true,
+    "roster_revision_exact": true,
+    "unique_preview_hashes": 4,
+    "unique_raw_hashes": 4,
+    "all_separate": true,
+    "selection_3_1": true,
+    "color_checks": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "master_prior_parity": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "remote_readback": [
+      true,
+      true,
+      true
+    ],
+    "puts": 3,
+    "dropped_after_commit": 1,
+    "before_restart": [
+      "UNCERTAIN",
+      "VERIFIED",
+      "VERIFIED"
+    ],
+    "draft_state": "DRAFT_READY",
+    "draft_refs": 3,
+    "one_main": true,
+    "absent": [
+      "absent2"
+    ],
+    "operators_approved": true,
+    "external_submit": false,
+    "raw_delete": false,
+    "negative_cases": {
+      "color": {
+        "session": [
+          "CAPTURE_TICKET_EVENT_MISMATCH"
+        ],
+        "recipe": [
+          "CAPTURE_RECIPE_CHANGED"
+        ]
+      },
+      "report": {
+        "missing_revision": "NO_AUTHORITY",
+        "session": [
+          "CAPTURE_AUTHORITY_MISMATCH",
+          "CAPTURE_SESSION_OR_SOURCE_UNVERIFIED",
+          "SELECTION_COUNT_OR_ASSOCIATION",
+          "UNSELECTED_MASTER_OR_UPLOAD",
+          "UNSELECTED_MASTER_OR_UPLOAD",
+          "UNSELECTED_MASTER_OR_UPLOAD",
+          "REQUIRED_CELL_COVERAGE_MISMATCH",
+          "UNREFERENCED_REMOTE_OBJECT",
+          "UNREFERENCED_REMOTE_OBJECT",
+          "UNREFERENCED_REMOTE_OBJECT"
+        ],
+        "recipe": [
+          "MASTER_RECEIPT_UNVERIFIED_OR_MISMATCH",
+          "REMOTE_RECEIPT_MISMATCH",
+          "REQUIRED_CELL_COVERAGE_MISMATCH"
+        ],
+        "path": [
+          "DESTINATION_SCOPE_INVALID",
+          "REMOTE_RECEIPT_MISMATCH",
+          "REMOTE_READBACK_MISSING_OR_MISMATCH",
+          "REQUIRED_CELL_COVERAGE_MISMATCH",
+          "UNREFERENCED_REMOTE_OBJECT"
+        ],
+        "hash": [
+          "REMOTE_RECEIPT_MISMATCH",
+          "REQUIRED_CELL_COVERAGE_MISMATCH"
+        ],
+        "quality": [
+          "MASTER_RECEIPT_UNVERIFIED_OR_MISMATCH",
+          "REQUIRED_CELL_COVERAGE_MISMATCH"
+        ],
+        "readback": [
+          "REMOTE_READBACK_MISSING_OR_MISMATCH",
+          "REQUIRED_CELL_COVERAGE_MISMATCH"
+        ]
+      }
+    },
+    "ms": {
+      "generate_dng": 365.491,
+      "chart_generation_color_and_store": 899.931,
+      "automated_selection": 166.654,
+      "gallery_and_selection_including_shutdown": 1041.26,
+      "rc3_process_including_start": 516.151,
+      "oracle_lte_restart_readback_and_shutdown": 105.886,
+      "report_including_negative_checks": 3.054,
+      "end_to_end_including_browser": 3533.856
+    },
+    "actual_human_minutes": null
+  }
+}
