@@ -84,6 +84,15 @@ class ColorTest(unittest.TestCase):
         t,e=ticket_event(self.a,self.c); forged=seal({**{k:v for k,v in t.items() if k!="receipt_sha256"},"light_block_id":"L2"})
         out,r=capture_preview(e,self.a,forged,self.c,self.cal,expected_ticket_sha256=t["receipt_sha256"])
         self.assertIsNone(out);self.assertEqual(r["status"],"HOLD_CAPTURE_BINDING")
+    def test_skin_is_review_only_and_not_an_independent_edit(self):
+        c=copy.deepcopy(self.c)
+        c["rois"]["skin"]={"rect":[500,500,540,540],"operator_confirmed":True,"diffuse_only":True,"same_material_and_subject_plane":True,"owner_B87_appropriate":True}
+        a,r=self.runp(c=c);b,base=self.runp()
+        self.assertEqual(a,b);self.assertTrue(r["skin_review"]["review_only"])
+        self.assertFalse(r["can_release"]);self.assertFalse(r["auto_apply_master"])
+        self.assertIsNone(base["skin_review"])
+        c["rois"]["skin"]["owner_B87_appropriate"]=False
+        self.held(self.a,c,"SKIN_REVIEW_ANCHOR_REQUIRED")
     def test_summary_no_denominator_gaming(self):
         _,a=self.runp();_,b=self.runp(c={**self.c,"intent":"CREATIVE_DARK"})
         m=block_summary([a,a,b]);self.assertEqual(m["observed"],3);self.assertEqual(m["unknown_or_hold"],1);self.assertFalse(m["can_release"])
