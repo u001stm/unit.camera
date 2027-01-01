@@ -3,7 +3,7 @@
 from bridge_lab import *
 def run_arm_separate(root,frames,allmeta,mode,rate,cadence,rep,limit,master_limit=128):
     n=len(frames); meta={k:allmeta[k] for fr in frames for k in (fr["master"],fr["preview"])}
-    active=[]; todo=queue.Queue(maxsize=limit); captured={}; admission={}; marks={}; admitted=0
+    active=[]; todo=queue.Queue(maxsize=limit); captured={}; admission={}; marks={}; first_request={}; master_requests=[]; admitted=0
     peak=rss_kib(); qmax=0; preview_qmax=0; master_qmax=0; blocked=0; start=time.monotonic()
     receiver=Receiver(root,meta)
     try:
@@ -33,6 +33,8 @@ def run_arm_separate(root,frames,allmeta,mode,rate,cadence,rep,limit,master_limi
                 else:
                     selected=active[0];kind="master" if "master" not in selected["done"] else "preview"
                 fr=selected["fr"];k=fr[kind];off=receiver.offset(k)
+                first_request.setdefault(k,time.monotonic())
+                if kind=='master':master_requests.append(time.monotonic())
                 chunk=bridge.fetch(k,off)
                 result=receiver.accept(k,off,chunk)
                 if result=="complete":
@@ -46,9 +48,9 @@ def run_arm_separate(root,frames,allmeta,mode,rate,cadence,rep,limit,master_limi
             assert fr["preview"] in receiver.visible(fr["session"],fr["generation"])
         preview=[(marks[f["preview"]]-captured[f["frame"]])*1000 for f in frames]
         master=[(marks[f["master"]]-captured[f["frame"]])*1000 for f in frames]
-        records=[{"id":f["frame"],"session":f["session"],"generation":f["generation"],"capture_ms":round((captured[f["frame"]]-start)*1000,3),"preview_ms":round(preview[i],3),"master_ms":round(master[i],3),"admission_ms":round((admission[f["frame"]]-captured[f["frame"]])*1000,3),"source_preview_sha256":meta[f["preview"]]["sha256"],"source_master_sha256":meta[f["master"]]["sha256"]} for i,f in enumerate(frames)]
+        records=[{"id":f["frame"],"session":f["session"],"generation":f["generation"],"capture_ms":round((captured[f["frame"]]-start)*1000,3),"preview_ms":round(preview[i],3),"master_ms":round(master[i],3),"admission_ms":round((admission[f["frame"]]-captured[f["frame"]])*1000,3),"preview_first_request_ms":round((first_request[f["preview"]]-captured[f["frame"]])*1000,3),"master_first_request_ms":round((first_request[f["master"]]-captured[f["frame"]])*1000,3),"preview_transfer_span_ms":round((marks[f["preview"]]-first_request[f["preview"]])*1000,3),"master_transfer_span_ms":round((marks[f["master"]]-first_request[f["master"]])*1000,3),"source_preview_sha256":meta[f["preview"]]["sha256"],"source_master_sha256":meta[f["master"]]["sha256"]} for i,f in enumerate(frames)]
         last=max(captured.values())
-        return {"n":n,"mode":mode,"rep":rep,"rate_Bps":rate,"cadence_ms":cadence*1000,"limit_frames":limit,"master_limit_frames":master_limit,"preview_queue_peak_frames":preview_qmax,"master_queue_peak_frames":master_qmax,"wall_s":end-start,"proof_readback_s":time.monotonic()-end,"preview_p50_ms":percentile(preview,.5),"preview_p95_ms":percentile(preview,.95),"master_p50_ms":percentile(master,.5),"master_p95_ms":percentile(master,.95),"last_to_all_previews_ms":(max(marks[f["preview"]] for f in frames)-last)*1000,"last_to_all_objects_ms":(max(marks.values())-last)*1000,"peak_rss_kib":peak,"queue_peak_frames":qmax,"admission_p95_ms":percentile([(admission[f["frame"]]-captured[f["frame"]])*1000 for f in frames],.95),"producer_blocked":blocked,"requests":requests,"completed":len(proof),"lost":2*n-len(proof),"duplicate":0,"wrong_session":0,"source_bytes":sum(o["bytes"] for o in meta.values()),"preview_bytes":sum(meta[f["preview"]]["bytes"] for f in frames),"proof_sha256":sha(json.dumps(proof,sort_keys=True).encode()),"records":records}
+        return {"n":n,"mode":mode,"rep":rep,"rate_Bps":rate,"cadence_ms":cadence*1000,"limit_frames":limit,"master_limit_frames":master_limit,"preview_queue_peak_frames":preview_qmax,"master_queue_peak_frames":master_qmax,"master_request_max_gap_ms":max([(b-a)*1000 for a,b in zip(master_requests,master_requests[1:])] or [0]),"master_first_request_p95_ms":percentile([(first_request[f["master"]]-captured[f["frame"]])*1000 for f in frames],.95),"wall_s":end-start,"proof_readback_s":time.monotonic()-end,"preview_p50_ms":percentile(preview,.5),"preview_p95_ms":percentile(preview,.95),"master_p50_ms":percentile(master,.5),"master_p95_ms":percentile(master,.95),"last_to_all_previews_ms":(max(marks[f["preview"]] for f in frames)-last)*1000,"last_to_all_objects_ms":(max(marks.values())-last)*1000,"peak_rss_kib":peak,"queue_peak_frames":qmax,"admission_p95_ms":percentile([(admission[f["frame"]]-captured[f["frame"]])*1000 for f in frames],.95),"producer_blocked":blocked,"requests":requests,"completed":len(proof),"lost":2*n-len(proof),"duplicate":0,"wrong_session":0,"source_bytes":sum(o["bytes"] for o in meta.values()),"preview_bytes":sum(meta[f["preview"]]["bytes"] for f in frames),"proof_sha256":sha(json.dumps(proof,sort_keys=True).encode()),"records":records}
     finally:receiver.close()
 
 def main():
