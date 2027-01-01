@@ -145,7 +145,7 @@ class Engine:
             data,geom=self.engine.render(path,{"wb":recipe["wb"],"ev":recipe["ev"]})
             need(tuple(geom)==size,"NATIVE_GEOMETRY")
             self.engine.inspect(data,geom)
-        except (rawpy.LibRawDataError,rawpy.LibRawFileUnsupportedError) as e: raise Hold("RAW_CODEC_HOLD") from e
+        except (rawpy.LibRawDataError,rawpy.LibRawFileUnsupportedError,rawpy.LibRawIOError) as e: raise Hold("RAW_CODEC_HOLD") from e
         except ValueError as e:
             if isinstance(e,Hold):raise
             raise Hold("ENGINE_OR_METADATA_HOLD") from e
@@ -250,6 +250,8 @@ class Queue:
     def finish(self,db,j,p,fault=False):
         o=j["original"]; stage=self.out/(j["key"]+".stage"); final=self.out/(j["key"]+".jpg")
         start=mono()
+        expected={"version":1,"capture_id":j["capture_id"],"source_session_id":j["source_session_id"],"source_id":j["source_id"],"source_sha":o["source_sha"],"source_bytes":o["source_bytes"],"original_id":o["original_id"],"recipe":j["recipe_sha"],"contract_revision":j["contract_revision"],"category":j["category"],"main":j["main"],"selected":j["selected"],"job_key":j["key"],"engine":ENGINE_API,"engine_commit":PIN,"retouch":"OFF_UNQUALIFIED","quality":"HOLD_UNCALIBRATED","delivery_authorized":False}
+        need(all(type(p.get(k)) is type(v) and p.get(k)==v for k,v in expected.items()),"RECEIPT_BINDING_HOLD")
         read_stable(self.root,o["leaf"],MAX_BYTES,o["source_sha"],o["source_bytes"])
         chosen=final if final.exists() else stage
         actual=proof(file_body(chosen),p["geometry"],p["capture_exif"])
