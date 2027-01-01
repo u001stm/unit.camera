@@ -1,0 +1,201 @@
+{
+  "source_commit": "bb2586ad10bab4709ab013e8597f003de621a2f4",
+  "parent_scope": "remote proof readback all fields by job key; not independent rendering",
+  "scope": "actual pinned RC3 engine tiny synthetic DNG (192x128), 2 matched AB/BA runs per cohort, same prefix of generator; no actual school portrait quality or 5000px throughput claim",
+  "engine": "26bf7d1ceb998a10b6316ae040dc29fe7687a238",
+  "engine_lock": {
+    "numpy": "2.6.0",
+    "pillow": "13.0.0",
+    "rawpy": "0.28.0",
+    "tifffile": "2026.12.12"
+  },
+  "checks": [
+    {
+      "n": 3,
+      "order": [
+        "direct",
+        "queued"
+      ],
+      "source_distinct": 3,
+      "unchanged": 3,
+      "exact": 3,
+      "resume_rerenders": 0,
+      "queue_wall_s": 0.03404879599997912,
+      "direct_wall_s": 0.02755257100000108,
+      "p95": 0.011249655000028724,
+      "all_delivery_false": true
+    },
+    {
+      "n": 3,
+      "order": [
+        "queued",
+        "direct"
+      ],
+      "source_distinct": 3,
+      "unchanged": 3,
+      "exact": 3,
+      "resume_rerenders": 0,
+      "queue_wall_s": 0.02986394900005962,
+      "direct_wall_s": 0.022861536999926102,
+      "p95": 0.008797277799965286,
+      "all_delivery_false": true
+    },
+    {
+      "n": 10,
+      "order": [
+        "direct",
+        "queued"
+      ],
+      "source_distinct": 10,
+      "unchanged": 10,
+      "exact": 10,
+      "resume_rerenders": 0,
+      "queue_wall_s": 0.08850497400010227,
+      "direct_wall_s": 0.07510929899990515,
+      "p95": 0.007786643949998506,
+      "all_delivery_false": true
+    },
+    {
+      "n": 10,
+      "order": [
+        "queued",
+        "direct"
+      ],
+      "source_distinct": 10,
+      "unchanged": 10,
+      "exact": 10,
+      "resume_rerenders": 0,
+      "queue_wall_s": 0.15855261299998347,
+      "direct_wall_s": 0.07008378200009702,
+      "p95": 0.018049566500002334,
+      "all_delivery_false": true
+    },
+    {
+      "n": 20,
+      "order": [
+        "direct",
+        "queued"
+      ],
+      "source_distinct": 20,
+      "unchanged": 20,
+      "exact": 20,
+      "resume_rerenders": 0,
+      "queue_wall_s": 0.18489113600003293,
+      "direct_wall_s": 0.16373033900003975,
+      "p95": 0.008409873299996207,
+      "all_delivery_false": true
+    },
+    {
+      "n": 20,
+      "order": [
+        "queued",
+        "direct"
+      ],
+      "source_distinct": 20,
+      "unchanged": 20,
+      "exact": 20,
+      "resume_rerenders": 0,
+      "queue_wall_s": 0.19263681699999324,
+      "direct_wall_s": 0.16295239399994443,
+      "p95": 0.009395164349996321,
+      "all_delivery_false": true
+    },
+    {
+      "n": 100,
+      "order": [
+        "direct",
+        "queued"
+      ],
+      "source_distinct": 100,
+      "unchanged": 100,
+      "exact": 100,
+      "resume_rerenders": 0,
+      "queue_wall_s": 0.9357605490000651,
+      "direct_wall_s": 0.7375543680000192,
+      "p95": 0.0087913754000283,
+      "all_delivery_false": true
+    },
+    {
+      "n": 100,
+      "order": [
+        "queued",
+        "direct"
+      ],
+      "source_distinct": 100,
+      "unchanged": 100,
+      "exact": 100,
+      "resume_rerenders": 0,
+      "queue_wall_s": 0.9861869210000123,
+      "direct_wall_s": 0.7642645599999014,
+      "p95": 0.01043841504990155,
+      "all_delivery_false": true
+    }
+  ],
+  "exact": 266,
+  "unique_sources": 100,
+  "public_probes": {
+    "all_queue_rows": [
+      {
+        "reason": null,
+        "state": "READY"
+      },
+      {
+        "reason": null,
+        "state": "READY"
+      },
+      {
+        "reason": null,
+        "state": "READY"
+      },
+      {
+        "reason": "ENGINE_OR_METADATA_HOLD",
+        "state": "HOLD"
+      },
+      {
+        "reason": "MASTER_5000_SINGLE_ENCODE_HOLD",
+        "state": "HOLD"
+      }
+    ],
+    "cases": [
+      {
+        "bytes": 7489116,
+        "capture_id": "public-fixture-capture-0",
+        "ext": ".cr2",
+        "license": "CC0 1.0",
+        "metadata_probe": "HOLD • ExifTool explicit path required",
+        "name": "Canon EOS 20D",
+        "native_geometry": [
+          3522,
+          2348
+        ],
+        "sha": "db78660d48589130d99e0bc621424851eb0f84df052634fb5bc89c7a02fe7033",
+        "source_unchanged": true,
+        "state": "HOLD",
+        "typed_reason": "ENGINE_OR_METADATA_HOLD",
+        "url": "https://rawdb.dnglab.org/api/download/Canon/EOS%2020D/raw_modes/Canon%20EOS%2020D_ISO_800.CR2"
+      },
+      {
+        "bytes": 43286528,
+        "capture_id": "public-fixture-capture-1",
+        "ext": ".arw",
+        "license": "CC0 1.0",
+        "metadata_probe": null,
+        "name": "Sony ILCE-7RM2",
+        "native_geometry": [
+          7968,
+          5320
+        ],
+        "sha": "a606ebf1dcc6704f03f2966326c60a87dd6bdb3704464b3897c10349a10d3a19",
+        "source_unchanged": true,
+        "state": "HOLD",
+        "typed_reason": "MASTER_5000_SINGLE_ENCODE_HOLD",
+        "url": "https://rawdb.dnglab.org/api/download/Sony/ILCE-7RM2/raw_modes/ILCE-7RM2_ISO_100_12bits_Compressed%20RAW.ARW"
+      }
+    ],
+    "scope": "two previously downloaded CC0 RAW source preflight through real adapter; no public render promoted; fake binding for regression only",
+    "wall_s": 0.17259519700007786
+  },
+  "production": false,
+  "human": null,
+  "uploads": 0
+}
