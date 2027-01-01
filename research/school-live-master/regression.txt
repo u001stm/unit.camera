@@ -1,6 +1,7 @@
 test_all_contract_required_not_just_selected (__main__.Tests.test_all_contract_required_not_just_selected) ... ok
 test_corrupt_raw_codec_isolates (__main__.Tests.test_corrupt_raw_codec_isolates) ... ok
 test_crash_after_publish_resume (__main__.Tests.test_crash_after_publish_resume) ... ok
+test_duplicate_json_keys (__main__.Tests.test_duplicate_json_keys) ... ok
 test_duplicate_raw_same_preview_or_cross_session (__main__.Tests.test_duplicate_raw_same_preview_or_cross_session) ... ok
 test_exact_parity (__main__.Tests.test_exact_parity) ... ok
 test_explicit_not_required_false (__main__.Tests.test_explicit_not_required_false) ... ok
@@ -14,8 +15,9 @@ test_source_mutation_during_render_no_ready (__main__.Tests.test_source_mutation
 test_source_writes_after_ready_fail_revalidation (__main__.Tests.test_source_writes_after_ready_fail_revalidation) ... ok
 test_symlink_leaf_rejected (__main__.Tests.test_symlink_leaf_rejected) ... ok
 test_unknown_original_and_wrong_binding (__main__.Tests.test_unknown_original_and_wrong_binding) ... ok
+test_windows_alias_path_and_duplicate_leaf (__main__.Tests.test_windows_alias_path_and_duplicate_leaf) ... ok
 
 ----------------------------------------------------------------------
-Ran 16 tests in 1.294s
+Ran 18 tests in 1.271s
 
 OK
