@@ -1,0 +1,1391 @@
+{
+  "affinity": [
+    0
+  ],
+  "batches": [
+    {
+      "app_logical_file_reads_bytes": 576196,
+      "errors": [],
+      "exact_proxy": 1,
+      "expected": 1,
+      "max_ms": 42.145,
+      "method": "bounded",
+      "min_ms": 42.145,
+      "n": 1,
+      "p50_ms": 42.145,
+      "p95_ms": 42.145,
+      "repeat_input": false,
+      "samples": 1,
+      "unique": 1,
+      "wall_ms": 42.457812,
+      "wall_sum_ms": 42.145
+    },
+    {
+      "app_logical_file_reads_bytes": 43286528,
+      "errors": [],
+      "exact_proxy": 1,
+      "expected": 1,
+      "max_ms": 48.6907,
+      "method": "read_all",
+      "min_ms": 48.6907,
+      "n": 1,
+      "p50_ms": 48.6907,
+      "p95_ms": 48.6907,
+      "repeat_input": false,
+      "samples": 1,
+      "unique": 1,
+      "wall_ms": 48.895178,
+      "wall_sum_ms": 48.6907
+    },
+    {
+      "app_logical_file_reads_bytes": null,
+      "errors": [],
+      "exact_proxy": 1,
+      "expected": 1,
+      "max_ms": 40.6257,
+      "method": "libraw_thumbnail",
+      "min_ms": 40.6257,
+      "n": 1,
+      "p50_ms": 40.6257,
+      "p95_ms": 40.6257,
+      "repeat_input": false,
+      "samples": 1,
+      "unique": 1,
+      "wall_ms": 40.80941,
+      "wall_sum_ms": 40.6257
+    },
+    {
+      "app_logical_file_reads_bytes": 4708996,
+      "errors": [],
+      "exact_proxy": 10,
+      "expected": 10,
+      "max_ms": 44.1769,
+      "method": "bounded",
+      "min_ms": 37.5461,
+      "n": 10,
+      "p50_ms": 40.5619,
+      "p95_ms": 44.1769,
+      "repeat_input": true,
+      "samples": 10,
+      "unique": 5,
+      "wall_ms": 404.189261,
+      "wall_sum_ms": 403.8203
+    },
+    {
+      "app_logical_file_reads_bytes": 298234880,
+      "errors": [],
+      "exact_proxy": 10,
+      "expected": 10,
+      "max_ms": 65.0274,
+      "method": "read_all",
+      "min_ms": 40.0176,
+      "n": 10,
+      "p50_ms": 43.6306,
+      "p95_ms": 65.0274,
+      "repeat_input": true,
+      "samples": 10,
+      "unique": 5,
+      "wall_ms": 454.481436,
+      "wall_sum_ms": 454.198
+    },
+    {
+      "app_logical_file_reads_bytes": null,
+      "errors": [],
+      "exact_proxy": 10,
+      "expected": 10,
+      "max_ms": 44.1585,
+      "method": "libraw_thumbnail",
+      "min_ms": 38.2998,
+      "n": 10,
+      "p50_ms": 41.1822,
+      "p95_ms": 44.1585,
+      "repeat_input": true,
+      "samples": 10,
+      "unique": 5,
+      "wall_ms": 414.407069,
+      "wall_sum_ms": 414.0999
+    },
+    {
+      "app_logical_file_reads_bytes": 9417992,
+      "errors": [],
+      "exact_proxy": 20,
+      "expected": 20,
+      "max_ms": 75.4299,
+      "method": "bounded",
+      "min_ms": 38.793,
+      "n": 20,
+      "p50_ms": 43.3215,
+      "p95_ms": 57.1072,
+      "repeat_input": true,
+      "samples": 20,
+      "unique": 5,
+      "wall_ms": 915.008679,
+      "wall_sum_ms": 913.0974
+    },
+    {
+      "app_logical_file_reads_bytes": 596469760,
+      "errors": [],
+      "exact_proxy": 20,
+      "expected": 20,
+      "max_ms": 50.4686,
+      "method": "read_all",
+      "min_ms": 39.6319,
+      "n": 20,
+      "p50_ms": 44.787,
+      "p95_ms": 49.7688,
+      "repeat_input": true,
+      "samples": 20,
+      "unique": 5,
+      "wall_ms": 894.704874,
+      "wall_sum_ms": 894.3187
+    },
+    {
+      "app_logical_file_reads_bytes": null,
+      "errors": [],
+      "exact_proxy": 20,
+      "expected": 20,
+      "max_ms": 64.8388,
+      "method": "libraw_thumbnail",
+      "min_ms": 37.7845,
+      "n": 20,
+      "p50_ms": 42.5363,
+      "p95_ms": 48.339,
+      "repeat_input": true,
+      "samples": 20,
+      "unique": 5,
+      "wall_ms": 875.645191,
+      "wall_sum_ms": 874.7353
+    },
+    {
+      "app_logical_file_reads_bytes": 47089960,
+      "errors": [],
+      "exact_proxy": 100,
+      "expected": 100,
+      "max_ms": 58.267,
+      "method": "bounded",
+      "min_ms": 37.2278,
+      "n": 100,
+      "p50_ms": 42.7232,
+      "p95_ms": 53.6908,
+      "repeat_input": true,
+      "samples": 100,
+      "unique": 5,
+      "wall_ms": 4374.198107,
+      "wall_sum_ms": 4372.3445
+    },
+    {
+      "app_logical_file_reads_bytes": 2982348800,
+      "errors": [],
+      "exact_proxy": 100,
+      "expected": 100,
+      "max_ms": 61.4477,
+      "method": "read_all",
+      "min_ms": 39.641,
+      "n": 100,
+      "p50_ms": 45.7792,
+      "p95_ms": 52.3108,
+      "repeat_input": true,
+      "samples": 100,
+      "unique": 5,
+      "wall_ms": 4649.920053,
+      "wall_sum_ms": 4647.1942
+    },
+    {
+      "app_logical_file_reads_bytes": null,
+      "errors": [],
+      "exact_proxy": 100,
+      "expected": 100,
+      "max_ms": 58.9185,
+      "method": "libraw_thumbnail",
+      "min_ms": 38.2009,
+      "n": 100,
+      "p50_ms": 42.2087,
+      "p95_ms": 49.8701,
+      "repeat_input": true,
+      "samples": 100,
+      "unique": 5,
+      "wall_ms": 4277.709623,
+      "wall_sum_ms": 4276.478
+    }
+  ],
+  "cache": [
+    {
+      "camera": "Sony ILCE-7RM2",
+      "reuse": {
+        "max_ms": 3.2621,
+        "min_ms": 2.6293,
+        "p50_ms": 2.839,
+        "p95_ms": 3.2621,
+        "samples": 3,
+        "wall_sum_ms": 8.7304
+      },
+      "rgb_cache_bytes": 2880000,
+      "scope": "3 same-source renders, pinned identity recipe, one preview cache slot",
+      "source_sha": "a606ebf1dcc6704f03f2966326c60a87dd6bdb3704464b3897c10349a10d3a19",
+      "uncached": {
+        "max_ms": 44.5246,
+        "min_ms": 43.5335,
+        "p50_ms": 43.5931,
+        "p95_ms": 44.5246,
+        "samples": 3,
+        "wall_sum_ms": 131.6512
+      }
+    },
+    {
+      "camera": "Sony ILCE-7RM3",
+      "reuse": {
+        "max_ms": 11.5543,
+        "min_ms": 2.6257,
+        "p50_ms": 3.2894,
+        "p95_ms": 11.5543,
+        "samples": 3,
+        "wall_sum_ms": 17.4695
+      },
+      "rgb_cache_bytes": 2880000,
+      "scope": "3 same-source renders, pinned identity recipe, one preview cache slot",
+      "source_sha": "f1caa23068f7352abf883f249851e0011abc25fc7c24a5251f2e641f9da70761",
+      "uncached": {
+        "max_ms": 72.8349,
+        "min_ms": 39.599,
+        "p50_ms": 40.5452,
+        "p95_ms": 72.8349,
+        "samples": 3,
+        "wall_sum_ms": 152.9791
+      }
+    },
+    {
+      "camera": "Sony ILCE-7M2",
+      "reuse": {
+        "max_ms": 2.9664,
+        "min_ms": 2.7925,
+        "p50_ms": 2.8562,
+        "p95_ms": 2.9664,
+        "samples": 3,
+        "wall_sum_ms": 8.6151
+      },
+      "rgb_cache_bytes": 2880000,
+      "scope": "3 same-source renders, pinned identity recipe, one preview cache slot",
+      "source_sha": "c9a827adf0cd6fd14e47b1d6400c87ecc3e558642831e1ba34e310426ce01fd8",
+      "uncached": {
+        "max_ms": 41.4403,
+        "min_ms": 39.0683,
+        "p50_ms": 39.465,
+        "p95_ms": 41.4403,
+        "samples": 3,
+        "wall_sum_ms": 119.9736
+      }
+    },
+    {
+      "camera": "Sony ILCE-7S",
+      "reuse": {
+        "max_ms": 4.7971,
+        "min_ms": 3.2606,
+        "p50_ms": 3.5903,
+        "p95_ms": 4.7971,
+        "samples": 3,
+        "wall_sum_ms": 11.648
+      },
+      "rgb_cache_bytes": 2880000,
+      "scope": "3 same-source renders, pinned identity recipe, one preview cache slot",
+      "source_sha": "7cc338a0abc8fdad32d61006f1f8f412297b93e040c7efba572eb2bd8f8e8be2",
+      "uncached": {
+        "max_ms": 51.5699,
+        "min_ms": 43.4736,
+        "p50_ms": 44.6754,
+        "p95_ms": 51.5699,
+        "samples": 3,
+        "wall_sum_ms": 139.7189
+      }
+    },
+    {
+      "camera": "Sony ILCE-7",
+      "reuse": {
+        "max_ms": 5.5902,
+        "min_ms": 2.4748,
+        "p50_ms": 3.1465,
+        "p95_ms": 5.5902,
+        "samples": 3,
+        "wall_sum_ms": 11.2115
+      },
+      "rgb_cache_bytes": 2880000,
+      "scope": "3 same-source renders, pinned identity recipe, one preview cache slot",
+      "source_sha": "c242df04d4a0e246130600e102371d4aea2e7eeac35c1e65c4757191dcb7cd33",
+      "uncached": {
+        "max_ms": 50.6198,
+        "min_ms": 45.4774,
+        "p50_ms": 47.0684,
+        "p95_ms": 50.6198,
+        "samples": 3,
+        "wall_sum_ms": 143.1656
+      }
+    }
+  ],
+  "cpu_name": "AMD EPYC 9V74 80-Core Processor",
+  "gpu": {
+    "dri": false,
+    "nvidia0": false,
+    "state": "HOLD_NO_GPU_DEVICE"
+  },
+  "inputs": [
+    {
+      "bytes": 43286528,
+      "camera": "Sony ILCE-7RM2",
+      "sha": "a606ebf1dcc6704f03f2966326c60a87dd6bdb3704464b3897c10349a10d3a19",
+      "sha_audit_ms": 30.472352,
+      "status": "PINNED_CC0"
+    },
+    {
+      "bytes": 43014656,
+      "camera": "Sony ILCE-7RM3",
+      "sha": "f1caa23068f7352abf883f249851e0011abc25fc7c24a5251f2e641f9da70761",
+      "sha_audit_ms": 28.618448,
+      "status": "PINNED_CC0"
+    },
+    {
+      "bytes": 24739840,
+      "camera": "Sony ILCE-7M2",
+      "sha": "c9a827adf0cd6fd14e47b1d6400c87ecc3e558642831e1ba34e310426ce01fd8",
+      "sha_audit_ms": 16.157809,
+      "status": "PINNED_CC0"
+    },
+    {
+      "bytes": 13107200,
+      "camera": "Sony ILCE-7S",
+      "sha": "7cc338a0abc8fdad32d61006f1f8f412297b93e040c7efba572eb2bd8f8e8be2",
+      "sha_audit_ms": 8.869966,
+      "status": "PINNED_CC0"
+    },
+    {
+      "bytes": 24969216,
+      "camera": "Sony ILCE-7",
+      "sha": "c242df04d4a0e246130600e102371d4aea2e7eeac35c1e65c4757191dcb7cd33",
+      "sha_audit_ms": 15.976863,
+      "status": "PINNED_CC0"
+    }
+  ],
+  "measurements": [
+    {
+      "camera": "Sony ILCE-7RM2",
+      "canvas": [
+        1200,
+        800
+      ],
+      "display_source_wh": [
+        1616,
+        1080
+      ],
+      "elapsed_ms": 59.563449,
+      "embedded_exif_datetime_present": false,
+      "embedded_exif_model": null,
+      "encoded_wh": [
+        1616,
+        1080
+      ],
+      "fit_ms": 32.610285000000005,
+      "icc": "untagged_camera_proxy",
+      "jpeg_bytes": 564782,
+      "jpeg_sha": "3ba23ba5819a08b7c8ff00361c67ef4ec07dc9cfc9612c421fd7b8c6efff985e",
+      "logical_file_bytes": 576196,
+      "method": "bounded",
+      "offset": 146082,
+      "orientation_jpeg": null,
+      "orientation_tiff": 1,
+      "other_candidates_rejected": [
+        {
+          "bytes": 10962,
+          "offset": 38908,
+          "reason": "THUMBNAIL_TOO_SMALL"
+        }
+      ],
+      "parse_decode_ms": 24.586702,
+      "parser_read_bytes": 576196,
+      "phase": "first_call",
+      "pixels_sha": "059894e87b25ad7f1cac0805b1274729dd8db7c92ecaebd046e5adced84e1e7e",
+      "rect": [
+        1,
+        0,
+        1198,
+        800
+      ],
+      "source_sha": "a606ebf1dcc6704f03f2966326c60a87dd6bdb3704464b3897c10349a10d3a19",
+      "span_bytes": 564782
+    },
+    {
+      "camera": "Sony ILCE-7RM2",
+      "canvas": [
+        1200,
+        800
+      ],
+      "display_source_wh": [
+        1616,
+        1080
+      ],
+      "elapsed_ms": 148.472123,
+      "embedded_exif_datetime_present": false,
+      "embedded_exif_model": null,
+      "encoded_wh": [
+        1616,
+        1080
+      ],
+      "fit_ms": 34.427623999999994,
+      "icc": "untagged_camera_proxy",
+      "jpeg_bytes": 564782,
+      "jpeg_sha": "3ba23ba5819a08b7c8ff00361c67ef4ec07dc9cfc9612c421fd7b8c6efff985e",
+      "logical_file_bytes": 43286528,
+      "method": "read_all",
+      "offset": 146082,
+      "orientation_jpeg": null,
+      "orientation_tiff": 1,
+      "other_candidates_rejected": [
+        {
+          "bytes": 10962,
+          "offset": 38908,
+          "reason": "THUMBNAIL_TOO_SMALL"
+        }
+      ],
+      "parse_decode_ms": 110.573944,
+      "parser_read_bytes": 576196,
+      "phase": "first_call",
+      "pixels_sha": "059894e87b25ad7f1cac0805b1274729dd8db7c92ecaebd046e5adced84e1e7e",
+      "rect": [
+        1,
+        0,
+        1198,
+        800
+      ],
+      "source_sha": "a606ebf1dcc6704f03f2966326c60a87dd6bdb3704464b3897c10349a10d3a19",
+      "span_bytes": 564782
+    },
+    {
+      "camera": "Sony ILCE-7RM2",
+      "canvas": [
+        1200,
+        800
+      ],
+      "display_source_wh": [
+        1616,
+        1080
+      ],
+      "elapsed_ms": 53.344909,
+      "embedded_exif_datetime_present": false,
+      "embedded_exif_model": "ILCE-7RM2",
+      "encoded_wh": [
+        1616,
+        1080
+      ],
+      "fit_ms": 31.650896,
+      "icc": "untagged_camera_proxy",
+      "jpeg_bytes": 566168,
+      "jpeg_sha": "1b25cce61482471e0bbc39df8b5360c5decdd49840b7ec343f5f729f0617574d",
+      "logical_file_bytes": null,
+      "method": "libraw_thumbnail",
+      "orientation_jpeg": 1,
+      "orientation_tiff": 1,
+      "parse_decode_ms": 18.994607,
+      "phase": "first_call",
+      "pixels_sha": "059894e87b25ad7f1cac0805b1274729dd8db7c92ecaebd046e5adced84e1e7e",
+      "rect": [
+        1,
+        0,
+        1198,
+        800
+      ],
+      "source_sha": "a606ebf1dcc6704f03f2966326c60a87dd6bdb3704464b3897c10349a10d3a19"
+    },
+    {
+      "camera": "Sony ILCE-7RM2",
+      "canvas": [
+        1200,
+        800
+      ],
+      "display_source_wh": [
+        7968,
+        5320
+      ],
+      "elapsed_ms": 4390.934652,
+      "encoded_wh": null,
+      "fit_ms": 482.7522310000004,
+      "icc": "LibRaw_sRGB_render",
+      "logical_file_bytes": null,
+      "method": "full_ahd",
+      "parse_decode_ms": 3901.519442,
+      "phase": "first_call",
+      "pixels_sha": "f6733fafdb2e316cd1becc3f4db9954f6196d6431bd1eaea6e302a89e79032ec",
+      "rect": [
+        1,
+        0,
+        1199,
+        800
+      ],
+      "source_sha": "a606ebf1dcc6704f03f2966326c60a87dd6bdb3704464b3897c10349a10d3a19"
+    },
+    {
+      "camera": "Sony ILCE-7RM3",
+      "canvas": [
+        1200,
+        800
+      ],
+      "display_source_wh": [
+        1616,
+        1080
+      ],
+      "elapsed_ms": 41.489601,
+      "embedded_exif_datetime_present": false,
+      "embedded_exif_model": null,
+      "encoded_wh": [
+        1616,
+        1080
+      ],
+      "fit_ms": 31.206085,
+      "icc": "untagged_camera_proxy",
+      "jpeg_bytes": 305618,
+      "jpeg_sha": "254b76d0e0d6720a04ed4aee147874f00af4d0b17885e81eccfe425b87668d0c",
+      "logical_file_bytes": 313685,
+      "method": "bounded",
+      "offset": 147618,
+      "orientation_jpeg": null,
+      "orientation_tiff": 1,
+      "other_candidates_rejected": [
+        {
+          "bytes": 7639,
+          "offset": 43178,
+          "reason": "THUMBNAIL_TOO_SMALL"
+        }
+      ],
+      "parse_decode_ms": 7.829805,
+      "parser_read_bytes": 313685,
+      "phase": "first_call",
+      "pixels_sha": "57ebf589ad8b76c374f247d4449b7981f2b5d0273995b0bd9383edf96d4a126f",
+      "rect": [
+        1,
+        0,
+        1198,
+        800
+      ],
+      "source_sha": "f1caa23068f7352abf883f249851e0011abc25fc7c24a5251f2e641f9da70761",
+      "span_bytes": 305618
+    },
+    {
+      "camera": "Sony ILCE-7RM3",
+      "canvas": [
+        1200,
+        800
+      ],
+      "display_source_wh": [
+        1616,
+        1080
+      ],
+      "elapsed_ms": 54.892222,
+      "embedded_exif_datetime_present": false,
+      "embedded_exif_model": null,
+      "encoded_wh": [
+        1616,
+        1080
+      ],
+      "fit_ms": 30.363708000000003,
+      "icc": "untagged_camera_proxy",
+      "jpeg_bytes": 305618,
+      "jpeg_sha": "254b76d0e0d6720a04ed4aee147874f00af4d0b17885e81eccfe425b87668d0c",
+      "logical_file_bytes": 43014656,
+      "method": "read_all",
+      "offset": 147618,
+      "orientation_jpeg": null,
+      "orientation_tiff": 1,
+      "other_candidates_rejected": [
+        {
+          "bytes": 7639,
+          "offset": 43178,
+          "reason": "THUMBNAIL_TOO_SMALL"
+        }
+      ],
+      "parse_decode_ms": 21.637757,
+      "parser_read_bytes": 313685,
+      "phase": "first_call",
+      "pixels_sha": "57ebf589ad8b76c374f247d4449b7981f2b5d0273995b0bd9383edf96d4a126f",
+      "rect": [
+        1,
+        0,
+        1198,
+        800
+      ],
+      "source_sha": "f1caa23068f7352abf883f249851e0011abc25fc7c24a5251f2e641f9da70761",
+      "span_bytes": 305618
+    },
+    {
+      "camera": "Sony ILCE-7RM3",
+      "canvas": [
+        1200,
+        800
+      ],
+      "display_source_wh": [
+        1616,
+        1080
+      ],
+      "elapsed_ms": 45.211944,
+      "embedded_exif_datetime_present": false,
+      "embedded_exif_model": "ILCE-7RM3",
+      "encoded_wh": [
+        1616,
+        1080
+      ],
+      "fit_ms": 30.560390000000005,
+      "icc": "untagged_camera_proxy",
+      "jpeg_bytes": 307004,
+      "jpeg_sha": "c8e7444c33d860ce515c8441a3cd8da87a22eb092f1c005364a551d442871adc",
+      "logical_file_bytes": null,
+      "method": "libraw_thumbnail",
+      "orientation_jpeg": 1,
+      "orientation_tiff": 1,
+      "parse_decode_ms": 9.205971,
+      "phase": "first_call",
+      "pixels_sha": "57ebf589ad8b76c374f247d4449b7981f2b5d0273995b0bd9383edf96d4a126f",
+      "rect": [
+        1,
+        0,
+        1198,
+        800
+      ],
+      "source_sha": "f1caa23068f7352abf883f249851e0011abc25fc7c24a5251f2e641f9da70761"
+    },
+    {
+      "camera": "Sony ILCE-7RM3",
+      "canvas": [
+        1200,
+        800
+      ],
+      "display_source_wh": [
+        7968,
+        5320
+      ],
+      "elapsed_ms": 3639.956632,
+      "encoded_wh": null,
+      "fit_ms": 507.11389299999973,
+      "icc": "LibRaw_sRGB_render",
+      "logical_file_bytes": null,
+      "method": "full_ahd",
+      "parse_decode_ms": 3130.722181,
+      "phase": "first_call",
+      "pixels_sha": "eea5f176095749bf0a8cd755b6444bbcefaa1703df2354f65fda9fa76012e59f",
+      "rect": [
+        1,
+        0,
+        1199,
+        800
+      ],
+      "source_sha": "f1caa23068f7352abf883f249851e0011abc25fc7c24a5251f2e641f9da70761"
+    },
+    {
+      "camera": "Sony ILCE-7M2",
+      "canvas": [
+        1200,
+        800
+      ],
+      "display_source_wh": [
+        1616,
+        1080
+      ],
+      "elapsed_ms": 42.670183,
+      "embedded_exif_datetime_present": false,
+      "embedded_exif_model": null,
+      "encoded_wh": [
+        1616,
+        1080
+      ],
+      "fit_ms": 32.057049,
+      "icc": "untagged_camera_proxy",
+      "jpeg_bytes": 230972,
+      "jpeg_sha": "0846e88ec384686a4af4ec12be2795da7fc3eb8136302f3678014d73f3656226",
+      "logical_file_bytes": 236152,
+      "method": "bounded",
+      "offset": 139938,
+      "orientation_jpeg": null,
+      "orientation_tiff": 1,
+      "other_candidates_rejected": [
+        {
+          "bytes": 4776,
+          "offset": 38652,
+          "reason": "THUMBNAIL_TOO_SMALL"
+        }
+      ],
+      "parse_decode_ms": 8.051544,
+      "parser_read_bytes": 236152,
+      "phase": "first_call",
+      "pixels_sha": "9579b3368f8b981148d838262bc3af660432de7ed9512d3a45ceac381c9145f1",
+      "rect": [
+        1,
+        0,
+        1198,
+        800
+      ],
+      "source_sha": "c9a827adf0cd6fd14e47b1d6400c87ecc3e558642831e1ba34e310426ce01fd8",
+      "span_bytes": 230972
+    },
+    {
+      "camera": "Sony ILCE-7M2",
+      "canvas": [
+        1200,
+        800
+      ],
+      "display_source_wh": [
+        1616,
+        1080
+      ],
+      "elapsed_ms": 42.732891,
+      "embedded_exif_datetime_present": false,
+      "embedded_exif_model": null,
+      "encoded_wh": [
+        1616,
+        1080
+      ],
+      "fit_ms": 30.842607,
+      "icc": "untagged_camera_proxy",
+      "jpeg_bytes": 230972,
+      "jpeg_sha": "0846e88ec384686a4af4ec12be2795da7fc3eb8136302f3678014d73f3656226",
+      "logical_file_bytes": 24739840,
+      "method": "read_all",
+      "offset": 139938,
+      "orientation_jpeg": null,
+      "orientation_tiff": 1,
+      "other_candidates_rejected": [
+        {
+          "bytes": 4776,
+          "offset": 38652,
+          "reason": "THUMBNAIL_TOO_SMALL"
+        }
+      ],
+      "parse_decode_ms": 9.77223,
+      "parser_read_bytes": 236152,
+      "phase": "first_call",
+      "pixels_sha": "9579b3368f8b981148d838262bc3af660432de7ed9512d3a45ceac381c9145f1",
+      "rect": [
+        1,
+        0,
+        1198,
+        800
+      ],
+      "source_sha": "c9a827adf0cd6fd14e47b1d6400c87ecc3e558642831e1ba34e310426ce01fd8",
+      "span_bytes": 230972
+    },
+    {
+      "camera": "Sony ILCE-7M2",
+      "canvas": [
+        1200,
+        800
+      ],
+      "display_source_wh": [
+        1616,
+        1080
+      ],
+      "elapsed_ms": 41.951144,
+      "embedded_exif_datetime_present": false,
+      "embedded_exif_model": "ILCE-7M2",
+      "encoded_wh": [
+        1616,
+        1080
+      ],
+      "fit_ms": 31.009703000000002,
+      "icc": "untagged_camera_proxy",
+      "jpeg_bytes": 232358,
+      "jpeg_sha": "371618c6488f9695fa62bb93d876c3fa8da407f73c56594322daa9f9c8a27910",
+      "logical_file_bytes": null,
+      "method": "libraw_thumbnail",
+      "orientation_jpeg": 1,
+      "orientation_tiff": 1,
+      "parse_decode_ms": 8.601568,
+      "phase": "first_call",
+      "pixels_sha": "9579b3368f8b981148d838262bc3af660432de7ed9512d3a45ceac381c9145f1",
+      "rect": [
+        1,
+        0,
+        1198,
+        800
+      ],
+      "source_sha": "c9a827adf0cd6fd14e47b1d6400c87ecc3e558642831e1ba34e310426ce01fd8"
+    },
+    {
+      "camera": "Sony ILCE-7M2",
+      "canvas": [
+        1200,
+        800
+      ],
+      "display_source_wh": [
+        6024,
+        4024
+      ],
+      "elapsed_ms": 2131.980223,
+      "encoded_wh": null,
+      "fit_ms": 298.5919130000002,
+      "icc": "LibRaw_sRGB_render",
+      "logical_file_bytes": null,
+      "method": "full_ahd",
+      "parse_decode_ms": 1830.622297,
+      "phase": "first_call",
+      "pixels_sha": "6f06339f5c4a560a3150a6c9426b9969cb9653fb4f5e81a1744d156414e011af",
+      "rect": [
+        1,
+        0,
+        1199,
+        800
+      ],
+      "source_sha": "c9a827adf0cd6fd14e47b1d6400c87ecc3e558642831e1ba34e310426ce01fd8"
+    },
+    {
+      "camera": "Sony ILCE-7S",
+      "canvas": [
+        1200,
+        800
+      ],
+      "display_source_wh": [
+        1616,
+        1080
+      ],
+      "elapsed_ms": 43.878904,
+      "embedded_exif_datetime_present": false,
+      "embedded_exif_model": null,
+      "encoded_wh": [
+        1616,
+        1080
+      ],
+      "fit_ms": 30.677594,
+      "icc": "untagged_camera_proxy",
+      "jpeg_bytes": 742042,
+      "jpeg_sha": "39e778926c716e09361e6210a3e7aef1072779adb19c95265160f0e2de0a950d",
+      "logical_file_bytes": 750757,
+      "method": "bounded",
+      "offset": 143522,
+      "orientation_jpeg": null,
+      "orientation_tiff": 1,
+      "other_candidates_rejected": [
+        {
+          "bytes": 8311,
+          "offset": 38516,
+          "reason": "THUMBNAIL_TOO_SMALL"
+        }
+      ],
+      "parse_decode_ms": 10.952574,
+      "parser_read_bytes": 750757,
+      "phase": "first_call",
+      "pixels_sha": "ffb51145c4d14757434d327866c813b5dbe9bb5b44c2f96ae2023975c3c66361",
+      "rect": [
+        1,
+        0,
+        1198,
+        800
+      ],
+      "source_sha": "7cc338a0abc8fdad32d61006f1f8f412297b93e040c7efba572eb2bd8f8e8be2",
+      "span_bytes": 742042
+    },
+    {
+      "camera": "Sony ILCE-7S",
+      "canvas": [
+        1200,
+        800
+      ],
+      "display_source_wh": [
+        1616,
+        1080
+      ],
+      "elapsed_ms": 48.364085,
+      "embedded_exif_datetime_present": false,
+      "embedded_exif_model": null,
+      "encoded_wh": [
+        1616,
+        1080
+      ],
+      "fit_ms": 33.294335999999994,
+      "icc": "untagged_camera_proxy",
+      "jpeg_bytes": 742042,
+      "jpeg_sha": "39e778926c716e09361e6210a3e7aef1072779adb19c95265160f0e2de0a950d",
+      "logical_file_bytes": 13107200,
+      "method": "read_all",
+      "offset": 143522,
+      "orientation_jpeg": null,
+      "orientation_tiff": 1,
+      "other_candidates_rejected": [
+        {
+          "bytes": 8311,
+          "offset": 38516,
+          "reason": "THUMBNAIL_TOO_SMALL"
+        }
+      ],
+      "parse_decode_ms": 12.708581,
+      "parser_read_bytes": 750757,
+      "phase": "first_call",
+      "pixels_sha": "ffb51145c4d14757434d327866c813b5dbe9bb5b44c2f96ae2023975c3c66361",
+      "rect": [
+        1,
+        0,
+        1198,
+        800
+      ],
+      "source_sha": "7cc338a0abc8fdad32d61006f1f8f412297b93e040c7efba572eb2bd8f8e8be2",
+      "span_bytes": 742042
+    },
+    {
+      "camera": "Sony ILCE-7S",
+      "canvas": [
+        1200,
+        800
+      ],
+      "display_source_wh": [
+        1616,
+        1080
+      ],
+      "elapsed_ms": 44.185177,
+      "embedded_exif_datetime_present": false,
+      "embedded_exif_model": "ILCE-7S",
+      "encoded_wh": [
+        1616,
+        1080
+      ],
+      "fit_ms": 29.553771999999995,
+      "icc": "untagged_camera_proxy",
+      "jpeg_bytes": 743428,
+      "jpeg_sha": "23269e6c96e498fade8438a7e29906f23a7e9f5704e80883dd08257ce1d0f9df",
+      "logical_file_bytes": null,
+      "method": "libraw_thumbnail",
+      "orientation_jpeg": 1,
+      "orientation_tiff": 1,
+      "parse_decode_ms": 12.223252,
+      "phase": "first_call",
+      "pixels_sha": "ffb51145c4d14757434d327866c813b5dbe9bb5b44c2f96ae2023975c3c66361",
+      "rect": [
+        1,
+        0,
+        1198,
+        800
+      ],
+      "source_sha": "7cc338a0abc8fdad32d61006f1f8f412297b93e040c7efba572eb2bd8f8e8be2"
+    },
+    {
+      "camera": "Sony ILCE-7S",
+      "canvas": [
+        1200,
+        800
+      ],
+      "display_source_wh": [
+        4256,
+        2848
+      ],
+      "elapsed_ms": 1087.049665,
+      "encoded_wh": null,
+      "fit_ms": 155.00239299999998,
+      "icc": "LibRaw_sRGB_render",
+      "logical_file_bytes": null,
+      "method": "full_ahd",
+      "parse_decode_ms": 931.228701,
+      "phase": "first_call",
+      "pixels_sha": "64db7e74ff5ae244283e63abc222b8b33185becae6fa53e6ffdfbe82fbcb92be",
+      "rect": [
+        2,
+        0,
+        1198,
+        800
+      ],
+      "source_sha": "7cc338a0abc8fdad32d61006f1f8f412297b93e040c7efba572eb2bd8f8e8be2"
+    },
+    {
+      "camera": "Sony ILCE-7",
+      "canvas": [
+        1200,
+        800
+      ],
+      "display_source_wh": [
+        1616,
+        1080
+      ],
+      "elapsed_ms": 49.857078,
+      "embedded_exif_datetime_present": false,
+      "embedded_exif_model": null,
+      "encoded_wh": [
+        1616,
+        1080
+      ],
+      "fit_ms": 38.713002,
+      "icc": "untagged_camera_proxy",
+      "jpeg_bytes": 470682,
+      "jpeg_sha": "eb10423ad8df0c5f3163dbaf378f882e52922e62e57ee662b45598e662b090a3",
+      "logical_file_bytes": 477708,
+      "method": "bounded",
+      "offset": 141474,
+      "orientation_jpeg": null,
+      "orientation_tiff": 1,
+      "other_candidates_rejected": [
+        {
+          "bytes": 6622,
+          "offset": 38510,
+          "reason": "THUMBNAIL_TOO_SMALL"
+        }
+      ],
+      "parse_decode_ms": 8.937202,
+      "parser_read_bytes": 477708,
+      "phase": "first_call",
+      "pixels_sha": "0c465b924bdc8d20a2d02a11ef2835a1325d61a66e020396d00c0a8689a38920",
+      "rect": [
+        1,
+        0,
+        1198,
+        800
+      ],
+      "source_sha": "c242df04d4a0e246130600e102371d4aea2e7eeac35c1e65c4757191dcb7cd33",
+      "span_bytes": 470682
+    },
+    {
+      "camera": "Sony ILCE-7",
+      "canvas": [
+        1200,
+        800
+      ],
+      "display_source_wh": [
+        1616,
+        1080
+      ],
+      "elapsed_ms": 43.2847,
+      "embedded_exif_datetime_present": false,
+      "embedded_exif_model": null,
+      "encoded_wh": [
+        1616,
+        1080
+      ],
+      "fit_ms": 30.697188999999998,
+      "icc": "untagged_camera_proxy",
+      "jpeg_bytes": 470682,
+      "jpeg_sha": "eb10423ad8df0c5f3163dbaf378f882e52922e62e57ee662b45598e662b090a3",
+      "logical_file_bytes": 24969216,
+      "method": "read_all",
+      "offset": 141474,
+      "orientation_jpeg": null,
+      "orientation_tiff": 1,
+      "other_candidates_rejected": [
+        {
+          "bytes": 6622,
+          "offset": 38510,
+          "reason": "THUMBNAIL_TOO_SMALL"
+        }
+      ],
+      "parse_decode_ms": 10.123797,
+      "parser_read_bytes": 477708,
+      "phase": "first_call",
+      "pixels_sha": "0c465b924bdc8d20a2d02a11ef2835a1325d61a66e020396d00c0a8689a38920",
+      "rect": [
+        1,
+        0,
+        1198,
+        800
+      ],
+      "source_sha": "c242df04d4a0e246130600e102371d4aea2e7eeac35c1e65c4757191dcb7cd33",
+      "span_bytes": 470682
+    },
+    {
+      "camera": "Sony ILCE-7",
+      "canvas": [
+        1200,
+        800
+      ],
+      "display_source_wh": [
+        1616,
+        1080
+      ],
+      "elapsed_ms": 53.378873,
+      "embedded_exif_datetime_present": false,
+      "embedded_exif_model": "ILCE-7",
+      "encoded_wh": [
+        1616,
+        1080
+      ],
+      "fit_ms": 39.114841999999996,
+      "icc": "untagged_camera_proxy",
+      "jpeg_bytes": 472068,
+      "jpeg_sha": "156b2ad771e1064eab81315cf4d38fb713376ae9767225685b8584f04127bb98",
+      "logical_file_bytes": null,
+      "method": "libraw_thumbnail",
+      "orientation_jpeg": 1,
+      "orientation_tiff": 1,
+      "parse_decode_ms": 11.887345,
+      "phase": "first_call",
+      "pixels_sha": "0c465b924bdc8d20a2d02a11ef2835a1325d61a66e020396d00c0a8689a38920",
+      "rect": [
+        1,
+        0,
+        1198,
+        800
+      ],
+      "source_sha": "c242df04d4a0e246130600e102371d4aea2e7eeac35c1e65c4757191dcb7cd33"
+    },
+    {
+      "camera": "Sony ILCE-7",
+      "canvas": [
+        1200,
+        800
+      ],
+      "display_source_wh": [
+        6024,
+        4024
+      ],
+      "elapsed_ms": 2508.303377,
+      "encoded_wh": null,
+      "fit_ms": 290.487525,
+      "icc": "LibRaw_sRGB_render",
+      "logical_file_bytes": null,
+      "method": "full_ahd",
+      "parse_decode_ms": 2216.637258,
+      "phase": "first_call",
+      "pixels_sha": "d0edd9b9787a0b4a0f84def10ad76d00e631fc4cfbe80aa56bb235a3607e0975",
+      "rect": [
+        1,
+        0,
+        1199,
+        800
+      ],
+      "source_sha": "c242df04d4a0e246130600e102371d4aea2e7eeac35c1e65c4757191dcb7cd33"
+    }
+  ],
+  "peak_rss_kib": 611108,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "postflight": [
+    {
+      "sha": "a606ebf1dcc6704f03f2966326c60a87dd6bdb3704464b3897c10349a10d3a19",
+      "unchanged": true
+    },
+    {
+      "sha": "f1caa23068f7352abf883f249851e0011abc25fc7c24a5251f2e641f9da70761",
+      "unchanged": true
+    },
+    {
+      "sha": "c9a827adf0cd6fd14e47b1d6400c87ecc3e558642831e1ba34e310426ce01fd8",
+      "unchanged": true
+    },
+    {
+      "sha": "7cc338a0abc8fdad32d61006f1f8f412297b93e040c7efba572eb2bd8f8e8be2",
+      "unchanged": true
+    },
+    {
+      "sha": "c242df04d4a0e246130600e102371d4aea2e7eeac35c1e65c4757191dcb7cd33",
+      "unchanged": true
+    }
+  ],
+  "quality": [
+    {
+      "camera": "Sony ILCE-7RM2",
+      "equal_rect": true,
+      "exact_canvas": true,
+      "mae_rgb8": 0.0,
+      "max_abs_rgb8": 0,
+      "method": "read_all",
+      "overlap_wh": [
+        1197,
+        800
+      ],
+      "p95_abs_rgb8": 0.0,
+      "source_sha": "a606ebf1dcc6704f03f2966326c60a87dd6bdb3704464b3897c10349a10d3a19"
+    },
+    {
+      "camera": "Sony ILCE-7RM2",
+      "equal_rect": true,
+      "exact_canvas": true,
+      "mae_rgb8": 0.0,
+      "max_abs_rgb8": 0,
+      "method": "libraw_thumbnail",
+      "overlap_wh": [
+        1197,
+        800
+      ],
+      "p95_abs_rgb8": 0.0,
+      "source_sha": "a606ebf1dcc6704f03f2966326c60a87dd6bdb3704464b3897c10349a10d3a19"
+    },
+    {
+      "camera": "Sony ILCE-7RM2",
+      "equal_rect": false,
+      "exact_canvas": false,
+      "mae_rgb8": 57.4566,
+      "max_abs_rgb8": 241,
+      "method": "full_ahd",
+      "overlap_wh": [
+        1197,
+        800
+      ],
+      "p95_abs_rgb8": 133.0,
+      "source_sha": "a606ebf1dcc6704f03f2966326c60a87dd6bdb3704464b3897c10349a10d3a19"
+    },
+    {
+      "camera": "Sony ILCE-7RM3",
+      "equal_rect": true,
+      "exact_canvas": true,
+      "mae_rgb8": 0.0,
+      "max_abs_rgb8": 0,
+      "method": "read_all",
+      "overlap_wh": [
+        1197,
+        800
+      ],
+      "p95_abs_rgb8": 0.0,
+      "source_sha": "f1caa23068f7352abf883f249851e0011abc25fc7c24a5251f2e641f9da70761"
+    },
+    {
+      "camera": "Sony ILCE-7RM3",
+      "equal_rect": true,
+      "exact_canvas": true,
+      "mae_rgb8": 0.0,
+      "max_abs_rgb8": 0,
+      "method": "libraw_thumbnail",
+      "overlap_wh": [
+        1197,
+        800
+      ],
+      "p95_abs_rgb8": 0.0,
+      "source_sha": "f1caa23068f7352abf883f249851e0011abc25fc7c24a5251f2e641f9da70761"
+    },
+    {
+      "camera": "Sony ILCE-7RM3",
+      "equal_rect": false,
+      "exact_canvas": false,
+      "mae_rgb8": 58.4811,
+      "max_abs_rgb8": 201,
+      "method": "full_ahd",
+      "overlap_wh": [
+        1197,
+        800
+      ],
+      "p95_abs_rgb8": 82.0,
+      "source_sha": "f1caa23068f7352abf883f249851e0011abc25fc7c24a5251f2e641f9da70761"
+    },
+    {
+      "camera": "Sony ILCE-7M2",
+      "equal_rect": true,
+      "exact_canvas": true,
+      "mae_rgb8": 0.0,
+      "max_abs_rgb8": 0,
+      "method": "read_all",
+      "overlap_wh": [
+        1197,
+        800
+      ],
+      "p95_abs_rgb8": 0.0,
+      "source_sha": "c9a827adf0cd6fd14e47b1d6400c87ecc3e558642831e1ba34e310426ce01fd8"
+    },
+    {
+      "camera": "Sony ILCE-7M2",
+      "equal_rect": true,
+      "exact_canvas": true,
+      "mae_rgb8": 0.0,
+      "max_abs_rgb8": 0,
+      "method": "libraw_thumbnail",
+      "overlap_wh": [
+        1197,
+        800
+      ],
+      "p95_abs_rgb8": 0.0,
+      "source_sha": "c9a827adf0cd6fd14e47b1d6400c87ecc3e558642831e1ba34e310426ce01fd8"
+    },
+    {
+      "camera": "Sony ILCE-7M2",
+      "equal_rect": false,
+      "exact_canvas": false,
+      "mae_rgb8": 57.9019,
+      "max_abs_rgb8": 209,
+      "method": "full_ahd",
+      "overlap_wh": [
+        1197,
+        800
+      ],
+      "p95_abs_rgb8": 75.0,
+      "source_sha": "c9a827adf0cd6fd14e47b1d6400c87ecc3e558642831e1ba34e310426ce01fd8"
+    },
+    {
+      "camera": "Sony ILCE-7S",
+      "equal_rect": true,
+      "exact_canvas": true,
+      "mae_rgb8": 0.0,
+      "max_abs_rgb8": 0,
+      "method": "read_all",
+      "overlap_wh": [
+        1197,
+        800
+      ],
+      "p95_abs_rgb8": 0.0,
+      "source_sha": "7cc338a0abc8fdad32d61006f1f8f412297b93e040c7efba572eb2bd8f8e8be2"
+    },
+    {
+      "camera": "Sony ILCE-7S",
+      "equal_rect": true,
+      "exact_canvas": true,
+      "mae_rgb8": 0.0,
+      "max_abs_rgb8": 0,
+      "method": "libraw_thumbnail",
+      "overlap_wh": [
+        1197,
+        800
+      ],
+      "p95_abs_rgb8": 0.0,
+      "source_sha": "7cc338a0abc8fdad32d61006f1f8f412297b93e040c7efba572eb2bd8f8e8be2"
+    },
+    {
+      "camera": "Sony ILCE-7S",
+      "equal_rect": false,
+      "exact_canvas": false,
+      "mae_rgb8": 56.5714,
+      "max_abs_rgb8": 237,
+      "method": "full_ahd",
+      "overlap_wh": [
+        1196,
+        800
+      ],
+      "p95_abs_rgb8": 86.0,
+      "source_sha": "7cc338a0abc8fdad32d61006f1f8f412297b93e040c7efba572eb2bd8f8e8be2"
+    },
+    {
+      "camera": "Sony ILCE-7",
+      "equal_rect": true,
+      "exact_canvas": true,
+      "mae_rgb8": 0.0,
+      "max_abs_rgb8": 0,
+      "method": "read_all",
+      "overlap_wh": [
+        1197,
+        800
+      ],
+      "p95_abs_rgb8": 0.0,
+      "source_sha": "c242df04d4a0e246130600e102371d4aea2e7eeac35c1e65c4757191dcb7cd33"
+    },
+    {
+      "camera": "Sony ILCE-7",
+      "equal_rect": true,
+      "exact_canvas": true,
+      "mae_rgb8": 0.0,
+      "max_abs_rgb8": 0,
+      "method": "libraw_thumbnail",
+      "overlap_wh": [
+        1197,
+        800
+      ],
+      "p95_abs_rgb8": 0.0,
+      "source_sha": "c242df04d4a0e246130600e102371d4aea2e7eeac35c1e65c4757191dcb7cd33"
+    },
+    {
+      "camera": "Sony ILCE-7",
+      "equal_rect": false,
+      "exact_canvas": false,
+      "mae_rgb8": 58.6618,
+      "max_abs_rgb8": 254,
+      "method": "full_ahd",
+      "overlap_wh": [
+        1197,
+        800
+      ],
+      "p95_abs_rgb8": 83.0,
+      "source_sha": "c242df04d4a0e246130600e102371d4aea2e7eeac35c1e65c4757191dcb7cd33"
+    }
+  ],
+  "scope": "local Linux warm cache, bounded proxy only, no capture/transport/GPU",
+  "versions": {
+    "libraw": [
+      0,
+      22,
+      2
+    ],
+    "numpy": "2.3.5",
+    "pillow": "13.0.0",
+    "python": "3.12.16",
+    "rawpy": "0.28.0"
+  }
+}
