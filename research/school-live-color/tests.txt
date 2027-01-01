@@ -1,0 +1,27 @@
+test_calibrated_positive_and_metadata (__main__.ColorTest.test_calibrated_positive_and_metadata) ... ok
+test_capture_late_A_after_B (__main__.ColorTest.test_capture_late_A_after_B) ... ok
+test_changed_ev (__main__.ColorTest.test_changed_ev) ... ok
+test_clipping_after_encode (__main__.ColorTest.test_clipping_after_encode) ... ok
+test_colored_witness (__main__.ColorTest.test_colored_witness) ... ok
+test_creative_and_authored (__main__.ColorTest.test_creative_and_authored) ... ok
+test_identity_recipe (__main__.ColorTest.test_identity_recipe) ... ok
+test_independent_reference_required (__main__.ColorTest.test_independent_reference_required) ... ok
+test_low_clip_growth_after_encode (__main__.ColorTest.test_low_clip_growth_after_encode) ... ok
+test_missing_or_unconfirmed_roi (__main__.ColorTest.test_missing_or_unconfirmed_roi) ... ok
+test_missing_profile_and_rotation (__main__.ColorTest.test_missing_profile_and_rotation) ... ok
+test_mixed_reference_refused (__main__.ColorTest.test_mixed_reference_refused) ... ok
+test_overlapping_roi (__main__.ColorTest.test_overlapping_roi) ... ok
+test_self_declared_ticket_not_trusted (__main__.ColorTest.test_self_declared_ticket_not_trusted) ... ok
+test_skin_is_review_only_and_not_an_independent_edit (__main__.ColorTest.test_skin_is_review_only_and_not_an_independent_edit) ... ok
+test_source_hash_and_context (__main__.ColorTest.test_source_hash_and_context) ... ok
+test_summary_no_denominator_gaming (__main__.ColorTest.test_summary_no_denominator_gaming) ... ok
+test_swapped_reference (__main__.ColorTest.test_swapped_reference) ... ok
+test_tampered_calibration (__main__.ColorTest.test_tampered_calibration) ... ok
+test_truncated (__main__.ColorTest.test_truncated) ... ok
+test_uncalibrated_reference (__main__.ColorTest.test_uncalibrated_reference) ... ok
+test_wrong_generation_and_capture_event_sha (__main__.ColorTest.test_wrong_generation_and_capture_event_sha) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 1.314s
+
+OK
