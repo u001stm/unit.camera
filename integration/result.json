@@ -1,0 +1,1056 @@
+{
+  "scope": "GENERATED_LOCAL_ONLY",
+  "production": false,
+  "delivery_authorized": false,
+  "human_minutes": null,
+  "chromium": "149.0.7827.0",
+  "roster": {
+    "version": 1,
+    "mock": true,
+    "order": "fixture-order",
+    "shoot": "card",
+    "start": "2026-12-29T11:00:00+03:00",
+    "end": "2026-12-29T12:00:00+03:00",
+    "cameras": [
+      "fixture-camera"
+    ],
+    "rules": {
+      "portrait": {
+        "subject": "student",
+        "orientation": "any",
+        "count": 3,
+        "selection_3_1": true
+      }
+    },
+    "people": [
+      {
+        "id": "pupil1",
+        "role": "student",
+        "status": "present",
+        "categories": [
+          "portrait"
+        ]
+      },
+      {
+        "id": "absent2",
+        "role": "student",
+        "status": "absent",
+        "categories": []
+      }
+    ],
+    "groups": [],
+    "destination_scope": {
+      "provider": "mock-yandex",
+      "account": "fixture-account",
+      "policy_revision": "fixture-policy-v1",
+      "approval_id": "fixture-consent-v1",
+      "prefix": "disk:/mock-unit/fixture-order/"
+    },
+    "revision": "b4a1dd7fbb589ae27e4707c8fb0c6363744d0676ba1e9ed4307c969331661c5c"
+  },
+  "authority": {
+    "version": 1,
+    "mock": true,
+    "source": "mock-core-db-v1",
+    "order": "fixture-order",
+    "roster_revision": "b4a1dd7fbb589ae27e4707c8fb0c6363744d0676ba1e9ed4307c969331661c5c",
+    "destination_scope": {
+      "provider": "mock-yandex",
+      "account": "fixture-account",
+      "policy_revision": "fixture-policy-v1",
+      "approval_id": "fixture-consent-v1",
+      "prefix": "disk:/mock-unit/fixture-order/"
+    },
+    "sessions": [
+      {
+        "id": "29aafc469028a70e2f7556b0a53c38c7",
+        "subject_id": "pupil1",
+        "category": "portrait",
+        "order": "fixture-order",
+        "shoot": "card",
+        "roster_revision": "b4a1dd7fbb589ae27e4707c8fb0c6363744d0676ba1e9ed4307c969331661c5c",
+        "confirmed": true
+      }
+    ],
+    "captures": [
+      {
+        "version": 1,
+        "capture_id": "8d7d8cdc963a23b5b25f51abd001d16b",
+        "source_session_id": "29aafc469028a70e2f7556b0a53c38c7",
+        "source_sha": "1f3112c145f1a6daf20de66eb38b9ecbca5d73127c098a6cc4ba12ae5df5aaff",
+        "generation": "21a6e872c079e69a6e0bd0560d0d1db9",
+        "camera": "fixture-camera",
+        "capture_time": "2026-12-29T11:30:00+03:00",
+        "source_binding_verified": true
+      },
+      {
+        "version": 1,
+        "capture_id": "95c354c33e73a5c9501eec1dc0faa8a9",
+        "source_session_id": "29aafc469028a70e2f7556b0a53c38c7",
+        "source_sha": "552e1b192b84af7b10ecb6b9bd6301bfb69c0a854620a0f71af96cd93daa88cb",
+        "generation": "21a6e872c079e69a6e0bd0560d0d1db9",
+        "camera": "fixture-camera",
+        "capture_time": "2026-12-29T11:30:00+03:00",
+        "source_binding_verified": true
+      },
+      {
+        "version": 1,
+        "capture_id": "f42d67a9e0804ce2b2f17319d8872dfd",
+        "source_session_id": "29aafc469028a70e2f7556b0a53c38c7",
+        "source_sha": "cccf4453bfa66d05786216d0c3524c3ba298ef91c3bf4679da1280a7cdb489dd",
+        "generation": "21a6e872c079e69a6e0bd0560d0d1db9",
+        "camera": "fixture-camera",
+        "capture_time": "2026-12-29T11:30:00+03:00",
+        "source_binding_verified": true
+      },
+      {
+        "version": 1,
+        "capture_id": "4ff5c8068ddfde0f5c4155de5bdf13e0",
+        "source_session_id": "29aafc469028a70e2f7556b0a53c38c7",
+        "source_sha": "d9181d24806ede360d544a3ebd2c4c9e30c67e545238f8bb172693115841cbe0",
+        "generation": "21a6e872c079e69a6e0bd0560d0d1db9",
+        "camera": "fixture-camera",
+        "capture_time": "2026-12-29T11:30:00+03:00",
+        "source_binding_verified": true
+      }
+    ],
+    "selections": [
+      {
+        "source_session_id": "29aafc469028a70e2f7556b0a53c38c7",
+        "capture_ids": [
+          "8d7d8cdc963a23b5b25f51abd001d16b",
+          "f42d67a9e0804ce2b2f17319d8872dfd",
+          "4ff5c8068ddfde0f5c4155de5bdf13e0"
+        ],
+        "main": "f42d67a9e0804ce2b2f17319d8872dfd",
+        "confirmed": true,
+        "roster_revision": "b4a1dd7fbb589ae27e4707c8fb0c6363744d0676ba1e9ed4307c969331661c5c"
+      }
+    ],
+    "recipe_by_capture": {
+      "8d7d8cdc963a23b5b25f51abd001d16b": "d27745940b82d77420d9a52a8b718ecc776d820a5a3d6f7f8c062a335897e4c1",
+      "95c354c33e73a5c9501eec1dc0faa8a9": "d27745940b82d77420d9a52a8b718ecc776d820a5a3d6f7f8c062a335897e4c1",
+      "f42d67a9e0804ce2b2f17319d8872dfd": "d27745940b82d77420d9a52a8b718ecc776d820a5a3d6f7f8c062a335897e4c1",
+      "4ff5c8068ddfde0f5c4155de5bdf13e0": "d27745940b82d77420d9a52a8b718ecc776d820a5a3d6f7f8c062a335897e4c1"
+    }
+  },
+  "pairs": {
+    "8d7d8cdc963a23b5b25f51abd001d16b": {
+      "index": 0,
+      "chart_seed": 1000,
+      "preview_sha": "8b864f3f8b22872aff57d5f6b11707a31050051dd258fc7d791d23e64f598803",
+      "capture_time": "2026-12-29T11:30:00+03:00",
+      "original": {
+        "original_id": "raw-0",
+        "source_sha": "1f3112c145f1a6daf20de66eb38b9ecbca5d73127c098a6cc4ba12ae5df5aaff",
+        "leaf": "DSC_0001.DNG",
+        "source_bytes": 49648,
+        "capture_id": "8d7d8cdc963a23b5b25f51abd001d16b",
+        "source_session_id": "29aafc469028a70e2f7556b0a53c38c7",
+        "binding": "EXPLICIT_VERIFIED_SOURCE_RECORD"
+      },
+      "ticket": {
+        "schema": "unit.camera.preview-ticket/1",
+        "capture_id": "8d7d8cdc963a23b5b25f51abd001d16b",
+        "source_session_id": "29aafc469028a70e2f7556b0a53c38c7",
+        "generation": "21a6e872c079e69a6e0bd0560d0d1db9",
+        "issued_ns": 1317270568738,
+        "light_block_id": "L1",
+        "base_recipe_sha256": "dffe8596427fc50e8f64654a609af134d45552f18bbecef90b31135a9e7acaa0",
+        "calibration_sha256": "042551e5d099400805afcba4c4692127d5103cf4eb12f8eec15e195272dd3e68",
+        "reference_sha256": "0b553e1b444e0cef3657279f29a0e130057b5eaa338ee6f5c1ff7c174bed010d",
+        "camera_key": "fixture-camera",
+        "camera_profile_sha256": "4d5fd5739bc8977b9004af4061c14de70b37399e611c5515fa2d3b35a57e6364",
+        "icc_sha256": "883c969416a95e2a1ae8adb1afbc18c87c1f39ae976f6389720f996d96e597ce",
+        "geometry": [
+          1920,
+          1080
+        ],
+        "orientation": 1,
+        "receipt_sha256": "54dd4b6db66685409cb4abe75c180d80f5618628970d2b31134c630c6d75678b"
+      },
+      "expected_output": "889cbca3a1855736698210f758666a10cf2c5b945813ba819bd11bdb7bc035a7"
+    },
+    "95c354c33e73a5c9501eec1dc0faa8a9": {
+      "index": 1,
+      "chart_seed": 1001,
+      "preview_sha": "d8d791680e969c61850800d034b00206868adebb2dfde9efcf70d5de12f0313d",
+      "capture_time": "2026-12-29T11:30:00+03:00",
+      "original": {
+        "original_id": "raw-1",
+        "source_sha": "552e1b192b84af7b10ecb6b9bd6301bfb69c0a854620a0f71af96cd93daa88cb",
+        "leaf": "DSC_0002.DNG",
+        "source_bytes": 49648,
+        "capture_id": "95c354c33e73a5c9501eec1dc0faa8a9",
+        "source_session_id": "29aafc469028a70e2f7556b0a53c38c7",
+        "binding": "EXPLICIT_VERIFIED_SOURCE_RECORD"
+      },
+      "ticket": {
+        "schema": "unit.camera.preview-ticket/1",
+        "capture_id": "95c354c33e73a5c9501eec1dc0faa8a9",
+        "source_session_id": "29aafc469028a70e2f7556b0a53c38c7",
+        "generation": "21a6e872c079e69a6e0bd0560d0d1db9",
+        "issued_ns": 1317464872404,
+        "light_block_id": "L1",
+        "base_recipe_sha256": "dffe8596427fc50e8f64654a609af134d45552f18bbecef90b31135a9e7acaa0",
+        "calibration_sha256": "042551e5d099400805afcba4c4692127d5103cf4eb12f8eec15e195272dd3e68",
+        "reference_sha256": "0b553e1b444e0cef3657279f29a0e130057b5eaa338ee6f5c1ff7c174bed010d",
+        "camera_key": "fixture-camera",
+        "camera_profile_sha256": "4d5fd5739bc8977b9004af4061c14de70b37399e611c5515fa2d3b35a57e6364",
+        "icc_sha256": "883c969416a95e2a1ae8adb1afbc18c87c1f39ae976f6389720f996d96e597ce",
+        "geometry": [
+          1920,
+          1080
+        ],
+        "orientation": 1,
+        "receipt_sha256": "430e0f75f380c447eb34b98962f9b569c3b00d28dd1a3ce0043e3df24bf7406c"
+      },
+      "expected_output": "370f71c0be058256d6237c701817a63e716aeb78af23626426a8826b1605e6ee"
+    },
+    "f42d67a9e0804ce2b2f17319d8872dfd": {
+      "index": 2,
+      "chart_seed": 1002,
+      "preview_sha": "98cc75738138a9e5bd739ab3a9e908ef52ab4c2c88377d76292b37a7e7062c54",
+      "capture_time": "2026-12-29T11:30:00+03:00",
+      "original": {
+        "original_id": "raw-2",
+        "source_sha": "cccf4453bfa66d05786216d0c3524c3ba298ef91c3bf4679da1280a7cdb489dd",
+        "leaf": "DSC_0003.DNG",
+        "source_bytes": 49648,
+        "capture_id": "f42d67a9e0804ce2b2f17319d8872dfd",
+        "source_session_id": "29aafc469028a70e2f7556b0a53c38c7",
+        "binding": "EXPLICIT_VERIFIED_SOURCE_RECORD"
+      },
+      "ticket": {
+        "schema": "unit.camera.preview-ticket/1",
+        "capture_id": "f42d67a9e0804ce2b2f17319d8872dfd",
+        "source_session_id": "29aafc469028a70e2f7556b0a53c38c7",
+        "generation": "21a6e872c079e69a6e0bd0560d0d1db9",
+        "issued_ns": 1317616180273,
+        "light_block_id": "L1",
+        "base_recipe_sha256": "dffe8596427fc50e8f64654a609af134d45552f18bbecef90b31135a9e7acaa0",
+        "calibration_sha256": "042551e5d099400805afcba4c4692127d5103cf4eb12f8eec15e195272dd3e68",
+        "reference_sha256": "0b553e1b444e0cef3657279f29a0e130057b5eaa338ee6f5c1ff7c174bed010d",
+        "camera_key": "fixture-camera",
+        "camera_profile_sha256": "4d5fd5739bc8977b9004af4061c14de70b37399e611c5515fa2d3b35a57e6364",
+        "icc_sha256": "883c969416a95e2a1ae8adb1afbc18c87c1f39ae976f6389720f996d96e597ce",
+        "geometry": [
+          1920,
+          1080
+        ],
+        "orientation": 1,
+        "receipt_sha256": "3c8f4fe65fc5fdb6c0a86f347f4ea0dac28459296300ffb1c1ee21fd488adffb"
+      },
+      "expected_output": "0c7c24acbb9749d23d53884f1a8f49983944cf84c1fa823187adb5bd332e18e0"
+    },
+    "4ff5c8068ddfde0f5c4155de5bdf13e0": {
+      "index": 3,
+      "chart_seed": 1003,
+      "preview_sha": "4904fb2ec838b61369463d9a3668966b0a8693a97ea23a257437a87d14df4819",
+      "capture_time": "2026-12-29T11:30:00+03:00",
+      "original": {
+        "original_id": "raw-3",
+        "source_sha": "d9181d24806ede360d544a3ebd2c4c9e30c67e545238f8bb172693115841cbe0",
+        "leaf": "DSC_0004.DNG",
+        "source_bytes": 49648,
+        "capture_id": "4ff5c8068ddfde0f5c4155de5bdf13e0",
+        "source_session_id": "29aafc469028a70e2f7556b0a53c38c7",
+        "binding": "EXPLICIT_VERIFIED_SOURCE_RECORD"
+      },
+      "ticket": {
+        "schema": "unit.camera.preview-ticket/1",
+        "capture_id": "4ff5c8068ddfde0f5c4155de5bdf13e0",
+        "source_session_id": "29aafc469028a70e2f7556b0a53c38c7",
+        "generation": "21a6e872c079e69a6e0bd0560d0d1db9",
+        "issued_ns": 1317760180367,
+        "light_block_id": "L1",
+        "base_recipe_sha256": "dffe8596427fc50e8f64654a609af134d45552f18bbecef90b31135a9e7acaa0",
+        "calibration_sha256": "042551e5d099400805afcba4c4692127d5103cf4eb12f8eec15e195272dd3e68",
+        "reference_sha256": "0b553e1b444e0cef3657279f29a0e130057b5eaa338ee6f5c1ff7c174bed010d",
+        "camera_key": "fixture-camera",
+        "camera_profile_sha256": "4d5fd5739bc8977b9004af4061c14de70b37399e611c5515fa2d3b35a57e6364",
+        "icc_sha256": "883c969416a95e2a1ae8adb1afbc18c87c1f39ae976f6389720f996d96e597ce",
+        "geometry": [
+          1920,
+          1080
+        ],
+        "orientation": 1,
+        "receipt_sha256": "f242e0fef981044076e499c8880982da2cbee28658f9ebf23800cfc19006e97c"
+      },
+      "expected_output": "1c8fa0c34720c82a77b6f2b1d5ed27447dd98569eaea0b1429dd09206f851465"
+    }
+  },
+  "color": [
+    {
+      "schema": "unit.camera.preview-receipt/1",
+      "policy": "fixed-display-srgb-v1",
+      "status": "PREVIEW_CORRECTED_CANDIDATE",
+      "reasons": [],
+      "source_sha256": "8b864f3f8b22872aff57d5f6b11707a31050051dd258fc7d791d23e64f598803",
+      "output_sha256": "9944752f87e0692e11b8a5f65f4b382cb936eeb26d1d246ac8d2f21206ee63c9",
+      "calibration_sha256": "042551e5d099400805afcba4c4692127d5103cf4eb12f8eec15e195272dd3e68",
+      "capture_ticket_sha256": "54dd4b6db66685409cb4abe75c180d80f5618628970d2b31134c630c6d75678b",
+      "metrics": {
+        "white_B": 95.29411764705883,
+        "white_spread_p95": 2.0,
+        "white_hi_clip": 0.0,
+        "neutral_de00": 2.0043785986048904e-05,
+        "witness_de00": 1.1504308661692921,
+        "residual_EV": {
+          "neutral": 1.4426949695965583e-07,
+          "witness": 0.0014867733632696722,
+          "white": 0.011562444330707258
+        }
+      },
+      "skin_review": null,
+      "can_release": false,
+      "auto_apply_master": false,
+      "shadow_raw": {
+        "schema": "unit.raw.shadow-recipe/1.0",
+        "status": "HOLD",
+        "reason": "JPEG_DISPLAY_ONLY_REQUIRES_INDEPENDENT_CALIBRATED_RAW_EVIDENCE",
+        "controls": {
+          "exposure_ev": null,
+          "whites": null,
+          "temperature_k": null,
+          "tint": null
+        },
+        "can_release": false,
+        "auto_apply": false
+      }
+    },
+    {
+      "schema": "unit.camera.preview-receipt/1",
+      "policy": "fixed-display-srgb-v1",
+      "status": "PREVIEW_CORRECTED_CANDIDATE",
+      "reasons": [],
+      "source_sha256": "d8d791680e969c61850800d034b00206868adebb2dfde9efcf70d5de12f0313d",
+      "output_sha256": "58d18f8fd76f93932e2a908f2be41746987ad35fcc6810c3b5c1833fba2eb4d6",
+      "calibration_sha256": "042551e5d099400805afcba4c4692127d5103cf4eb12f8eec15e195272dd3e68",
+      "capture_ticket_sha256": "430e0f75f380c447eb34b98962f9b569c3b00d28dd1a3ce0043e3df24bf7406c",
+      "metrics": {
+        "white_B": 95.29411764705883,
+        "white_spread_p95": 2.0,
+        "white_hi_clip": 0.0,
+        "neutral_de00": 2.0043785986048904e-05,
+        "witness_de00": 1.1504308661692921,
+        "residual_EV": {
+          "neutral": 1.4426949695965583e-07,
+          "witness": 0.0014867733632696722,
+          "white": 0.011562444330707258
+        }
+      },
+      "skin_review": null,
+      "can_release": false,
+      "auto_apply_master": false,
+      "shadow_raw": {
+        "schema": "unit.raw.shadow-recipe/1.0",
+        "status": "HOLD",
+        "reason": "JPEG_DISPLAY_ONLY_REQUIRES_INDEPENDENT_CALIBRATED_RAW_EVIDENCE",
+        "controls": {
+          "exposure_ev": null,
+          "whites": null,
+          "temperature_k": null,
+          "tint": null
+        },
+        "can_release": false,
+        "auto_apply": false
+      }
+    },
+    {
+      "schema": "unit.camera.preview-receipt/1",
+      "policy": "fixed-display-srgb-v1",
+      "status": "PREVIEW_CORRECTED_CANDIDATE",
+      "reasons": [],
+      "source_sha256": "98cc75738138a9e5bd739ab3a9e908ef52ab4c2c88377d76292b37a7e7062c54",
+      "output_sha256": "b76ce678efeb29f7e01a5f6685028ac7b8c89ee552aa9d0360b7f0d8481ff97b",
+      "calibration_sha256": "042551e5d099400805afcba4c4692127d5103cf4eb12f8eec15e195272dd3e68",
+      "capture_ticket_sha256": "3c8f4fe65fc5fdb6c0a86f347f4ea0dac28459296300ffb1c1ee21fd488adffb",
+      "metrics": {
+        "white_B": 95.29411764705883,
+        "white_spread_p95": 2.0,
+        "white_hi_clip": 0.0,
+        "neutral_de00": 2.0043785986048904e-05,
+        "witness_de00": 1.1504308661692921,
+        "residual_EV": {
+          "neutral": 1.4426949695965583e-07,
+          "witness": 0.0014867733632696722,
+          "white": 0.011562444330707258
+        }
+      },
+      "skin_review": null,
+      "can_release": false,
+      "auto_apply_master": false,
+      "shadow_raw": {
+        "schema": "unit.raw.shadow-recipe/1.0",
+        "status": "HOLD",
+        "reason": "JPEG_DISPLAY_ONLY_REQUIRES_INDEPENDENT_CALIBRATED_RAW_EVIDENCE",
+        "controls": {
+          "exposure_ev": null,
+          "whites": null,
+          "temperature_k": null,
+          "tint": null
+        },
+        "can_release": false,
+        "auto_apply": false
+      }
+    },
+    {
+      "schema": "unit.camera.preview-receipt/1",
+      "policy": "fixed-display-srgb-v1",
+      "status": "PREVIEW_CORRECTED_CANDIDATE",
+      "reasons": [],
+      "source_sha256": "4904fb2ec838b61369463d9a3668966b0a8693a97ea23a257437a87d14df4819",
+      "output_sha256": "a93152c8c80f3e08ffc5d6c9f4c6e32b449d8d7029d86c40f1a865d340467c1f",
+      "calibration_sha256": "042551e5d099400805afcba4c4692127d5103cf4eb12f8eec15e195272dd3e68",
+      "capture_ticket_sha256": "f242e0fef981044076e499c8880982da2cbee28658f9ebf23800cfc19006e97c",
+      "metrics": {
+        "white_B": 95.29411764705883,
+        "white_spread_p95": 2.0,
+        "white_hi_clip": 0.0,
+        "neutral_de00": 2.0043785986048904e-05,
+        "witness_de00": 1.1504308661692921,
+        "residual_EV": {
+          "neutral": 1.4426949695965583e-07,
+          "witness": 0.0014867733632696722,
+          "white": 0.011562444330707258
+        }
+      },
+      "skin_review": null,
+      "can_release": false,
+      "auto_apply_master": false,
+      "shadow_raw": {
+        "schema": "unit.raw.shadow-recipe/1.0",
+        "status": "HOLD",
+        "reason": "JPEG_DISPLAY_ONLY_REQUIRES_INDEPENDENT_CALIBRATED_RAW_EVIDENCE",
+        "controls": {
+          "exposure_ev": null,
+          "whites": null,
+          "temperature_k": null,
+          "tint": null
+        },
+        "can_release": false,
+        "auto_apply": false
+      }
+    }
+  ],
+  "master_proofs": [
+    {
+      "bytes": 35427,
+      "capture_exif": {
+        "36867": "2026:12:29 11:30:00",
+        "36881": "+03:00"
+      },
+      "capture_id": "8d7d8cdc963a23b5b25f51abd001d16b",
+      "category": "portrait",
+      "contract_revision": "b4a1dd7fbb589ae27e4707c8fb0c6363744d0676ba1e9ed4307c969331661c5c",
+      "copy_s": 0.000903988000118261,
+      "delivery_authorized": false,
+      "engine": "0.1.2-win-exif-rc3",
+      "engine_commit": "26bf7d1ceb998a10b6316ae040dc29fe7687a238",
+      "exif_sha": "a7eaa46ea4cae2ff9157bc1dfddf4b40002b5d4ab9d67536abacc907d32239df",
+      "geometry": [
+        192,
+        128
+      ],
+      "icc_sha": "883c969416a95e2a1ae8adb1afbc18c87c1f39ae976f6389720f996d96e597ce",
+      "job_key": "1998ca5ccd1b175d09276a93b61c50e0fea712e10e3648f331c63770dab0123e",
+      "main": false,
+      "original_id": "raw-0",
+      "output_sha": "889cbca3a1855736698210f758666a10cf2c5b945813ba819bd11bdb7bc035a7",
+      "path": "1998ca5ccd1b175d09276a93b61c50e0fea712e10e3648f331c63770dab0123e.jpg",
+      "pixel_sha": "63234bb4d935db42e7e4b0162c726e5cf5ea0351b4da364c322d607040093be8",
+      "quality": "HOLD_UNCALIBRATED",
+      "recipe": "d27745940b82d77420d9a52a8b718ecc776d820a5a3d6f7f8c062a335897e4c1",
+      "render_inspect_s": 0.11231572900010178,
+      "retouch": "OFF_UNQUALIFIED",
+      "selected": true,
+      "source_bytes": 49648,
+      "source_id": "8b864f3f8b22872aff57d5f6b11707a31050051dd258fc7d791d23e64f598803",
+      "source_session_id": "29aafc469028a70e2f7556b0a53c38c7",
+      "source_sha": "1f3112c145f1a6daf20de66eb38b9ecbca5d73127c098a6cc4ba12ae5df5aaff",
+      "verify_publish_s": 0.0015145209999900544,
+      "version": 1,
+      "worker_s": 0.11375301499992929
+    },
+    {
+      "bytes": 35992,
+      "capture_exif": {
+        "36867": "2026:12:29 11:30:00",
+        "36881": "+03:00"
+      },
+      "capture_id": "95c354c33e73a5c9501eec1dc0faa8a9",
+      "category": "portrait",
+      "contract_revision": "b4a1dd7fbb589ae27e4707c8fb0c6363744d0676ba1e9ed4307c969331661c5c",
+      "copy_s": 0.00019338600009177753,
+      "delivery_authorized": false,
+      "engine": "0.1.2-win-exif-rc3",
+      "engine_commit": "26bf7d1ceb998a10b6316ae040dc29fe7687a238",
+      "exif_sha": "a7eaa46ea4cae2ff9157bc1dfddf4b40002b5d4ab9d67536abacc907d32239df",
+      "geometry": [
+        192,
+        128
+      ],
+      "icc_sha": "883c969416a95e2a1ae8adb1afbc18c87c1f39ae976f6389720f996d96e597ce",
+      "job_key": "c02e5d89a22dd2de10cc941efeecfd1fa915bc5822ec081adae3d45de9c3ad24",
+      "main": false,
+      "original_id": "raw-1",
+      "output_sha": "370f71c0be058256d6237c701817a63e716aeb78af23626426a8826b1605e6ee",
+      "path": "c02e5d89a22dd2de10cc941efeecfd1fa915bc5822ec081adae3d45de9c3ad24.jpg",
+      "pixel_sha": "622eb59b5c66a4b32fadb6e7a93907bda483cab8348821d83a30006c1836955c",
+      "quality": "HOLD_UNCALIBRATED",
+      "recipe": "d27745940b82d77420d9a52a8b718ecc776d820a5a3d6f7f8c062a335897e4c1",
+      "render_inspect_s": 0.019292447999987417,
+      "retouch": "OFF_UNQUALIFIED",
+      "selected": false,
+      "source_bytes": 49648,
+      "source_id": "d8d791680e969c61850800d034b00206868adebb2dfde9efcf70d5de12f0313d",
+      "source_session_id": "29aafc469028a70e2f7556b0a53c38c7",
+      "source_sha": "552e1b192b84af7b10ecb6b9bd6301bfb69c0a854620a0f71af96cd93daa88cb",
+      "verify_publish_s": 0.0009876320000330452,
+      "version": 1,
+      "worker_s": 0.019996198999933767
+    },
+    {
+      "bytes": 35124,
+      "capture_exif": {
+        "36867": "2026:12:29 11:30:00",
+        "36881": "+03:00"
+      },
+      "capture_id": "f42d67a9e0804ce2b2f17319d8872dfd",
+      "category": "portrait",
+      "contract_revision": "b4a1dd7fbb589ae27e4707c8fb0c6363744d0676ba1e9ed4307c969331661c5c",
+      "copy_s": 0.00020671599986599176,
+      "delivery_authorized": false,
+      "engine": "0.1.2-win-exif-rc3",
+      "engine_commit": "26bf7d1ceb998a10b6316ae040dc29fe7687a238",
+      "exif_sha": "a7eaa46ea4cae2ff9157bc1dfddf4b40002b5d4ab9d67536abacc907d32239df",
+      "geometry": [
+        192,
+        128
+      ],
+      "icc_sha": "883c969416a95e2a1ae8adb1afbc18c87c1f39ae976f6389720f996d96e597ce",
+      "job_key": "78bea164bf83a0a74bc2d605dcec77b3637cc45b8b9e66beaedc7f247bbe4f20",
+      "main": true,
+      "original_id": "raw-2",
+      "output_sha": "0c7c24acbb9749d23d53884f1a8f49983944cf84c1fa823187adb5bd332e18e0",
+      "path": "78bea164bf83a0a74bc2d605dcec77b3637cc45b8b9e66beaedc7f247bbe4f20.jpg",
+      "pixel_sha": "0487d88556ff573fa969a57e262709a7cd72c632592d94105de71715a2af6dd1",
+      "quality": "HOLD_UNCALIBRATED",
+      "recipe": "d27745940b82d77420d9a52a8b718ecc776d820a5a3d6f7f8c062a335897e4c1",
+      "render_inspect_s": 0.022481867999886163,
+      "retouch": "OFF_UNQUALIFIED",
+      "selected": true,
+      "source_bytes": 49648,
+      "source_id": "98cc75738138a9e5bd739ab3a9e908ef52ab4c2c88377d76292b37a7e7062c54",
+      "source_session_id": "29aafc469028a70e2f7556b0a53c38c7",
+      "source_sha": "cccf4453bfa66d05786216d0c3524c3ba298ef91c3bf4679da1280a7cdb489dd",
+      "verify_publish_s": 0.0010297740000169142,
+      "version": 1,
+      "worker_s": 0.022935189000008904
+    },
+    {
+      "bytes": 36632,
+      "capture_exif": {
+        "36867": "2026:12:29 11:30:00",
+        "36881": "+03:00"
+      },
+      "capture_id": "4ff5c8068ddfde0f5c4155de5bdf13e0",
+      "category": "portrait",
+      "contract_revision": "b4a1dd7fbb589ae27e4707c8fb0c6363744d0676ba1e9ed4307c969331661c5c",
+      "copy_s": 0.00020637499983422458,
+      "delivery_authorized": false,
+      "engine": "0.1.2-win-exif-rc3",
+      "engine_commit": "26bf7d1ceb998a10b6316ae040dc29fe7687a238",
+      "exif_sha": "a7eaa46ea4cae2ff9157bc1dfddf4b40002b5d4ab9d67536abacc907d32239df",
+      "geometry": [
+        192,
+        128
+      ],
+      "icc_sha": "883c969416a95e2a1ae8adb1afbc18c87c1f39ae976f6389720f996d96e597ce",
+      "job_key": "7855c594cd22c0cffff43d0ead074bfe210a8b91c640f2894aa8962ce8642fd0",
+      "main": false,
+      "original_id": "raw-3",
+      "output_sha": "1c8fa0c34720c82a77b6f2b1d5ed27447dd98569eaea0b1429dd09206f851465",
+      "path": "7855c594cd22c0cffff43d0ead074bfe210a8b91c640f2894aa8962ce8642fd0.jpg",
+      "pixel_sha": "2eae22f7fce951b59eb3d31c3a48e9e6ffeaf1ebe5324540b90b62626fd62618",
+      "quality": "HOLD_UNCALIBRATED",
+      "recipe": "d27745940b82d77420d9a52a8b718ecc776d820a5a3d6f7f8c062a335897e4c1",
+      "render_inspect_s": 0.009353510999972059,
+      "retouch": "OFF_UNQUALIFIED",
+      "selected": true,
+      "source_bytes": 49648,
+      "source_id": "4904fb2ec838b61369463d9a3668966b0a8693a97ea23a257437a87d14df4819",
+      "source_session_id": "29aafc469028a70e2f7556b0a53c38c7",
+      "source_sha": "d9181d24806ede360d544a3ebd2c4c9e30c67e545238f8bb172693115841cbe0",
+      "verify_publish_s": 0.0011561399999209243,
+      "version": 1,
+      "worker_s": 0.00973420399986935
+    }
+  ],
+  "queue_wall_s": 0.17635485000005247,
+  "delivery": {
+    "before_restart": [
+      "UNCERTAIN",
+      "VERIFIED",
+      "VERIFIED"
+    ],
+    "calls": [
+      {
+        "method": "GET",
+        "dest": "disk:/mock-unit/fixture-order/29aafc469028a70e2f7556b0a53c38c7/8d7d8cdc963a23b5b25f51abd001d16b.jpg",
+        "result": "404",
+        "bytes_received": 0,
+        "committed": false
+      },
+      {
+        "method": "PUT",
+        "dest": "disk:/mock-unit/fixture-order/29aafc469028a70e2f7556b0a53c38c7/8d7d8cdc963a23b5b25f51abd001d16b.jpg",
+        "result": "drop_after_commit",
+        "bytes_received": 35427,
+        "committed": true
+      },
+      {
+        "method": "GET",
+        "dest": "disk:/mock-unit/fixture-order/29aafc469028a70e2f7556b0a53c38c7/f42d67a9e0804ce2b2f17319d8872dfd.jpg",
+        "result": "404",
+        "bytes_received": 0,
+        "committed": false
+      },
+      {
+        "method": "PUT",
+        "dest": "disk:/mock-unit/fixture-order/29aafc469028a70e2f7556b0a53c38c7/f42d67a9e0804ce2b2f17319d8872dfd.jpg",
+        "result": "201",
+        "bytes_received": 35124,
+        "committed": true
+      },
+      {
+        "method": "GET",
+        "dest": "disk:/mock-unit/fixture-order/29aafc469028a70e2f7556b0a53c38c7/f42d67a9e0804ce2b2f17319d8872dfd.jpg",
+        "result": "200",
+        "bytes_received": 0,
+        "committed": false
+      },
+      {
+        "method": "GET",
+        "dest": "disk:/mock-unit/fixture-order/29aafc469028a70e2f7556b0a53c38c7/4ff5c8068ddfde0f5c4155de5bdf13e0.jpg",
+        "result": "404",
+        "bytes_received": 0,
+        "committed": false
+      },
+      {
+        "method": "PUT",
+        "dest": "disk:/mock-unit/fixture-order/29aafc469028a70e2f7556b0a53c38c7/4ff5c8068ddfde0f5c4155de5bdf13e0.jpg",
+        "result": "201",
+        "bytes_received": 36632,
+        "committed": true
+      },
+      {
+        "method": "GET",
+        "dest": "disk:/mock-unit/fixture-order/29aafc469028a70e2f7556b0a53c38c7/4ff5c8068ddfde0f5c4155de5bdf13e0.jpg",
+        "result": "200",
+        "bytes_received": 0,
+        "committed": false
+      },
+      {
+        "method": "GET",
+        "dest": "disk:/mock-unit/fixture-order/29aafc469028a70e2f7556b0a53c38c7/8d7d8cdc963a23b5b25f51abd001d16b.jpg",
+        "result": "200",
+        "bytes_received": 0,
+        "committed": false
+      }
+    ],
+    "originals": {
+      "disk:/mock-unit/fixture-order/29aafc469028a70e2f7556b0a53c38c7/8d7d8cdc963a23b5b25f51abd001d16b.jpg": {
+        "size": 35427,
+        "sha256": "889cbca3a1855736698210f758666a10cf2c5b945813ba819bd11bdb7bc035a7",
+        "stored_sha256": "889cbca3a1855736698210f758666a10cf2c5b945813ba819bd11bdb7bc035a7"
+      },
+      "disk:/mock-unit/fixture-order/29aafc469028a70e2f7556b0a53c38c7/f42d67a9e0804ce2b2f17319d8872dfd.jpg": {
+        "size": 35124,
+        "sha256": "0c7c24acbb9749d23d53884f1a8f49983944cf84c1fa823187adb5bd332e18e0",
+        "stored_sha256": "0c7c24acbb9749d23d53884f1a8f49983944cf84c1fa823187adb5bd332e18e0"
+      },
+      "disk:/mock-unit/fixture-order/29aafc469028a70e2f7556b0a53c38c7/4ff5c8068ddfde0f5c4155de5bdf13e0.jpg": {
+        "size": 36632,
+        "sha256": "1c8fa0c34720c82a77b6f2b1d5ed27447dd98569eaea0b1429dd09206f851465",
+        "stored_sha256": "1c8fa0c34720c82a77b6f2b1d5ed27447dd98569eaea0b1429dd09206f851465"
+      }
+    }
+  },
+  "manifest": {
+    "version": 1,
+    "mock": true,
+    "order": "fixture-order",
+    "shoot": "card",
+    "roster_revision": "b4a1dd7fbb589ae27e4707c8fb0c6363744d0676ba1e9ed4307c969331661c5c",
+    "sessions": [
+      {
+        "id": "29aafc469028a70e2f7556b0a53c38c7",
+        "subject_id": "pupil1",
+        "category": "portrait",
+        "order": "fixture-order",
+        "shoot": "card",
+        "roster_revision": "b4a1dd7fbb589ae27e4707c8fb0c6363744d0676ba1e9ed4307c969331661c5c",
+        "confirmed": true
+      }
+    ],
+    "captures": [
+      {
+        "version": 1,
+        "capture_id": "8d7d8cdc963a23b5b25f51abd001d16b",
+        "source_session_id": "29aafc469028a70e2f7556b0a53c38c7",
+        "source_sha": "1f3112c145f1a6daf20de66eb38b9ecbca5d73127c098a6cc4ba12ae5df5aaff",
+        "generation": "21a6e872c079e69a6e0bd0560d0d1db9",
+        "camera": "fixture-camera",
+        "capture_time": "2026-12-29T11:30:00+03:00",
+        "source_binding_verified": true
+      },
+      {
+        "version": 1,
+        "capture_id": "95c354c33e73a5c9501eec1dc0faa8a9",
+        "source_session_id": "29aafc469028a70e2f7556b0a53c38c7",
+        "source_sha": "552e1b192b84af7b10ecb6b9bd6301bfb69c0a854620a0f71af96cd93daa88cb",
+        "generation": "21a6e872c079e69a6e0bd0560d0d1db9",
+        "camera": "fixture-camera",
+        "capture_time": "2026-12-29T11:30:00+03:00",
+        "source_binding_verified": true
+      },
+      {
+        "version": 1,
+        "capture_id": "f42d67a9e0804ce2b2f17319d8872dfd",
+        "source_session_id": "29aafc469028a70e2f7556b0a53c38c7",
+        "source_sha": "cccf4453bfa66d05786216d0c3524c3ba298ef91c3bf4679da1280a7cdb489dd",
+        "generation": "21a6e872c079e69a6e0bd0560d0d1db9",
+        "camera": "fixture-camera",
+        "capture_time": "2026-12-29T11:30:00+03:00",
+        "source_binding_verified": true
+      },
+      {
+        "version": 1,
+        "capture_id": "4ff5c8068ddfde0f5c4155de5bdf13e0",
+        "source_session_id": "29aafc469028a70e2f7556b0a53c38c7",
+        "source_sha": "d9181d24806ede360d544a3ebd2c4c9e30c67e545238f8bb172693115841cbe0",
+        "generation": "21a6e872c079e69a6e0bd0560d0d1db9",
+        "camera": "fixture-camera",
+        "capture_time": "2026-12-29T11:30:00+03:00",
+        "source_binding_verified": true
+      }
+    ],
+    "selections": [
+      {
+        "source_session_id": "29aafc469028a70e2f7556b0a53c38c7",
+        "capture_ids": [
+          "8d7d8cdc963a23b5b25f51abd001d16b",
+          "f42d67a9e0804ce2b2f17319d8872dfd",
+          "4ff5c8068ddfde0f5c4155de5bdf13e0"
+        ],
+        "main": "f42d67a9e0804ce2b2f17319d8872dfd",
+        "confirmed": true,
+        "roster_revision": "b4a1dd7fbb589ae27e4707c8fb0c6363744d0676ba1e9ed4307c969331661c5c"
+      }
+    ],
+    "masters": [
+      {
+        "version": 1,
+        "mock": true,
+        "capture_id": "8d7d8cdc963a23b5b25f51abd001d16b",
+        "source_session_id": "29aafc469028a70e2f7556b0a53c38c7",
+        "source_sha": "1f3112c145f1a6daf20de66eb38b9ecbca5d73127c098a6cc4ba12ae5df5aaff",
+        "recipe": "d27745940b82d77420d9a52a8b718ecc776d820a5a3d6f7f8c062a335897e4c1",
+        "output_sha": "889cbca3a1855736698210f758666a10cf2c5b945813ba819bd11bdb7bc035a7",
+        "pixel_sha": "63234bb4d935db42e7e4b0162c726e5cf5ea0351b4da364c322d607040093be8",
+        "icc_sha": "883c969416a95e2a1ae8adb1afbc18c87c1f39ae976f6389720f996d96e597ce",
+        "bytes": 35427,
+        "dimensions": [
+          192,
+          128
+        ],
+        "orientation": 1,
+        "roster_revision": "b4a1dd7fbb589ae27e4707c8fb0c6363744d0676ba1e9ed4307c969331661c5c",
+        "state": "VERIFIED",
+        "quality_state": "VERIFIED",
+        "source_verified": true,
+        "capture_metadata_verified": true,
+        "full_decode_verified": true,
+        "quality_scope": "SYNTHETIC_BYTE_ORACLE_ONLY",
+        "delivery_authorized": false
+      },
+      {
+        "version": 1,
+        "mock": true,
+        "capture_id": "f42d67a9e0804ce2b2f17319d8872dfd",
+        "source_session_id": "29aafc469028a70e2f7556b0a53c38c7",
+        "source_sha": "cccf4453bfa66d05786216d0c3524c3ba298ef91c3bf4679da1280a7cdb489dd",
+        "recipe": "d27745940b82d77420d9a52a8b718ecc776d820a5a3d6f7f8c062a335897e4c1",
+        "output_sha": "0c7c24acbb9749d23d53884f1a8f49983944cf84c1fa823187adb5bd332e18e0",
+        "pixel_sha": "0487d88556ff573fa969a57e262709a7cd72c632592d94105de71715a2af6dd1",
+        "icc_sha": "883c969416a95e2a1ae8adb1afbc18c87c1f39ae976f6389720f996d96e597ce",
+        "bytes": 35124,
+        "dimensions": [
+          192,
+          128
+        ],
+        "orientation": 1,
+        "roster_revision": "b4a1dd7fbb589ae27e4707c8fb0c6363744d0676ba1e9ed4307c969331661c5c",
+        "state": "VERIFIED",
+        "quality_state": "VERIFIED",
+        "source_verified": true,
+        "capture_metadata_verified": true,
+        "full_decode_verified": true,
+        "quality_scope": "SYNTHETIC_BYTE_ORACLE_ONLY",
+        "delivery_authorized": false
+      },
+      {
+        "version": 1,
+        "mock": true,
+        "capture_id": "4ff5c8068ddfde0f5c4155de5bdf13e0",
+        "source_session_id": "29aafc469028a70e2f7556b0a53c38c7",
+        "source_sha": "d9181d24806ede360d544a3ebd2c4c9e30c67e545238f8bb172693115841cbe0",
+        "recipe": "d27745940b82d77420d9a52a8b718ecc776d820a5a3d6f7f8c062a335897e4c1",
+        "output_sha": "1c8fa0c34720c82a77b6f2b1d5ed27447dd98569eaea0b1429dd09206f851465",
+        "pixel_sha": "2eae22f7fce951b59eb3d31c3a48e9e6ffeaf1ebe5324540b90b62626fd62618",
+        "icc_sha": "883c969416a95e2a1ae8adb1afbc18c87c1f39ae976f6389720f996d96e597ce",
+        "bytes": 36632,
+        "dimensions": [
+          192,
+          128
+        ],
+        "orientation": 1,
+        "roster_revision": "b4a1dd7fbb589ae27e4707c8fb0c6363744d0676ba1e9ed4307c969331661c5c",
+        "state": "VERIFIED",
+        "quality_state": "VERIFIED",
+        "source_verified": true,
+        "capture_metadata_verified": true,
+        "full_decode_verified": true,
+        "quality_scope": "SYNTHETIC_BYTE_ORACLE_ONLY",
+        "delivery_authorized": false
+      }
+    ],
+    "receipts": [
+      {
+        "account": "fixture-account",
+        "approval_id": "fixture-consent-v1",
+        "bytes": 35427,
+        "capture_id": "8d7d8cdc963a23b5b25f51abd001d16b",
+        "category": "portrait",
+        "destination": "disk:/mock-unit/fixture-order/29aafc469028a70e2f7556b0a53c38c7/8d7d8cdc963a23b5b25f51abd001d16b.jpg",
+        "exif_sha256": "a7eaa46ea4cae2ff9157bc1dfddf4b40002b5d4ab9d67536abacc907d32239df",
+        "height": 128,
+        "icc_sha256": "883c969416a95e2a1ae8adb1afbc18c87c1f39ae976f6389720f996d96e597ce",
+        "idempotency_key": "48b9e284e6013fa2c9e057ad9a350455601b7d1eb94a2c50b08782fa9a246fad",
+        "key": "48b9e284e6013fa2c9e057ad9a350455601b7d1eb94a2c50b08782fa9a246fad",
+        "mock": true,
+        "output_sha": "889cbca3a1855736698210f758666a10cf2c5b945813ba819bd11bdb7bc035a7",
+        "output_sha256": "889cbca3a1855736698210f758666a10cf2c5b945813ba819bd11bdb7bc035a7",
+        "path": "disk:/mock-unit/fixture-order/29aafc469028a70e2f7556b0a53c38c7/8d7d8cdc963a23b5b25f51abd001d16b.jpg",
+        "pixel_sha256": "63234bb4d935db42e7e4b0162c726e5cf5ea0351b4da364c322d607040093be8",
+        "policy_revision": "fixture-policy-v1",
+        "provider": "mock-yandex",
+        "recipe": "d27745940b82d77420d9a52a8b718ecc776d820a5a3d6f7f8c062a335897e4c1",
+        "recipe_sha256": "d27745940b82d77420d9a52a8b718ecc776d820a5a3d6f7f8c062a335897e4c1",
+        "remote_bytes": 35427,
+        "remote_sha": "889cbca3a1855736698210f758666a10cf2c5b945813ba819bd11bdb7bc035a7",
+        "roster_revision": "b4a1dd7fbb589ae27e4707c8fb0c6363744d0676ba1e9ed4307c969331661c5c",
+        "schema": "unit.camera.outbox.v1",
+        "session_id": "29aafc469028a70e2f7556b0a53c38c7",
+        "source_session_id": "29aafc469028a70e2f7556b0a53c38c7",
+        "source_sha": "1f3112c145f1a6daf20de66eb38b9ecbca5d73127c098a6cc4ba12ae5df5aaff",
+        "source_sha256": "1f3112c145f1a6daf20de66eb38b9ecbca5d73127c098a6cc4ba12ae5df5aaff",
+        "state": "VERIFIED",
+        "verified_by": "full_original_GET",
+        "version": 1,
+        "width": 192
+      },
+      {
+        "account": "fixture-account",
+        "approval_id": "fixture-consent-v1",
+        "bytes": 35124,
+        "capture_id": "f42d67a9e0804ce2b2f17319d8872dfd",
+        "category": "portrait",
+        "destination": "disk:/mock-unit/fixture-order/29aafc469028a70e2f7556b0a53c38c7/f42d67a9e0804ce2b2f17319d8872dfd.jpg",
+        "exif_sha256": "a7eaa46ea4cae2ff9157bc1dfddf4b40002b5d4ab9d67536abacc907d32239df",
+        "height": 128,
+        "icc_sha256": "883c969416a95e2a1ae8adb1afbc18c87c1f39ae976f6389720f996d96e597ce",
+        "idempotency_key": "a4d9cc9e975419b9e227410ab5c3b5abc68f500154d6776908a50cb735b07abd",
+        "key": "a4d9cc9e975419b9e227410ab5c3b5abc68f500154d6776908a50cb735b07abd",
+        "mock": true,
+        "output_sha": "0c7c24acbb9749d23d53884f1a8f49983944cf84c1fa823187adb5bd332e18e0",
+        "output_sha256": "0c7c24acbb9749d23d53884f1a8f49983944cf84c1fa823187adb5bd332e18e0",
+        "path": "disk:/mock-unit/fixture-order/29aafc469028a70e2f7556b0a53c38c7/f42d67a9e0804ce2b2f17319d8872dfd.jpg",
+        "pixel_sha256": "0487d88556ff573fa969a57e262709a7cd72c632592d94105de71715a2af6dd1",
+        "policy_revision": "fixture-policy-v1",
+        "provider": "mock-yandex",
+        "recipe": "d27745940b82d77420d9a52a8b718ecc776d820a5a3d6f7f8c062a335897e4c1",
+        "recipe_sha256": "d27745940b82d77420d9a52a8b718ecc776d820a5a3d6f7f8c062a335897e4c1",
+        "remote_bytes": 35124,
+        "remote_sha": "0c7c24acbb9749d23d53884f1a8f49983944cf84c1fa823187adb5bd332e18e0",
+        "roster_revision": "b4a1dd7fbb589ae27e4707c8fb0c6363744d0676ba1e9ed4307c969331661c5c",
+        "schema": "unit.camera.outbox.v1",
+        "session_id": "29aafc469028a70e2f7556b0a53c38c7",
+        "source_session_id": "29aafc469028a70e2f7556b0a53c38c7",
+        "source_sha": "cccf4453bfa66d05786216d0c3524c3ba298ef91c3bf4679da1280a7cdb489dd",
+        "source_sha256": "cccf4453bfa66d05786216d0c3524c3ba298ef91c3bf4679da1280a7cdb489dd",
+        "state": "VERIFIED",
+        "verified_by": "full_original_GET",
+        "version": 1,
+        "width": 192
+      },
+      {
+        "account": "fixture-account",
+        "approval_id": "fixture-consent-v1",
+        "bytes": 36632,
+        "capture_id": "4ff5c8068ddfde0f5c4155de5bdf13e0",
+        "category": "portrait",
+        "destination": "disk:/mock-unit/fixture-order/29aafc469028a70e2f7556b0a53c38c7/4ff5c8068ddfde0f5c4155de5bdf13e0.jpg",
+        "exif_sha256": "a7eaa46ea4cae2ff9157bc1dfddf4b40002b5d4ab9d67536abacc907d32239df",
+        "height": 128,
+        "icc_sha256": "883c969416a95e2a1ae8adb1afbc18c87c1f39ae976f6389720f996d96e597ce",
+        "idempotency_key": "e369214bc270dd0cd0e8f932a221d66c16e880c55cd505872512f0dd1359c7a4",
+        "key": "e369214bc270dd0cd0e8f932a221d66c16e880c55cd505872512f0dd1359c7a4",
+        "mock": true,
+        "output_sha": "1c8fa0c34720c82a77b6f2b1d5ed27447dd98569eaea0b1429dd09206f851465",
+        "output_sha256": "1c8fa0c34720c82a77b6f2b1d5ed27447dd98569eaea0b1429dd09206f851465",
+        "path": "disk:/mock-unit/fixture-order/29aafc469028a70e2f7556b0a53c38c7/4ff5c8068ddfde0f5c4155de5bdf13e0.jpg",
+        "pixel_sha256": "2eae22f7fce951b59eb3d31c3a48e9e6ffeaf1ebe5324540b90b62626fd62618",
+        "policy_revision": "fixture-policy-v1",
+        "provider": "mock-yandex",
+        "recipe": "d27745940b82d77420d9a52a8b718ecc776d820a5a3d6f7f8c062a335897e4c1",
+        "recipe_sha256": "d27745940b82d77420d9a52a8b718ecc776d820a5a3d6f7f8c062a335897e4c1",
+        "remote_bytes": 36632,
+        "remote_sha": "1c8fa0c34720c82a77b6f2b1d5ed27447dd98569eaea0b1429dd09206f851465",
+        "roster_revision": "b4a1dd7fbb589ae27e4707c8fb0c6363744d0676ba1e9ed4307c969331661c5c",
+        "schema": "unit.camera.outbox.v1",
+        "session_id": "29aafc469028a70e2f7556b0a53c38c7",
+        "source_session_id": "29aafc469028a70e2f7556b0a53c38c7",
+        "source_sha": "d9181d24806ede360d544a3ebd2c4c9e30c67e545238f8bb172693115841cbe0",
+        "source_sha256": "d9181d24806ede360d544a3ebd2c4c9e30c67e545238f8bb172693115841cbe0",
+        "state": "VERIFIED",
+        "verified_by": "full_original_GET",
+        "version": 1,
+        "width": 192
+      }
+    ]
+  },
+  "draft": {
+    "version": 1,
+    "state": "DRAFT_READY",
+    "scope": "SYNTHETIC_MOCK_ONLY",
+    "manifest_digest": "ecb3925b09a55b04fbd3d64c809a00ad2a3bbedf50cd97ee73adb64126654141",
+    "roster_revision": "b4a1dd7fbb589ae27e4707c8fb0c6363744d0676ba1e9ed4307c969331661c5c",
+    "counts": {
+      "required_cells": 3,
+      "covered_cells": 3,
+      "verified_capture_refs": 3,
+      "exception_count": 0
+    },
+    "absent": [
+      "absent2"
+    ],
+    "errors": [],
+    "draft_refs": [
+      {
+        "capture_id": "4ff5c8068ddfde0f5c4155de5bdf13e0",
+        "source_session_id": "29aafc469028a70e2f7556b0a53c38c7",
+        "subject_id": "pupil1",
+        "category": "portrait",
+        "main": false,
+        "path": "disk:/mock-unit/fixture-order/29aafc469028a70e2f7556b0a53c38c7/4ff5c8068ddfde0f5c4155de5bdf13e0.jpg",
+        "output_sha": "1c8fa0c34720c82a77b6f2b1d5ed27447dd98569eaea0b1429dd09206f851465",
+        "bytes": 36632,
+        "recipe": "d27745940b82d77420d9a52a8b718ecc776d820a5a3d6f7f8c062a335897e4c1",
+        "source_sha": "d9181d24806ede360d544a3ebd2c4c9e30c67e545238f8bb172693115841cbe0",
+        "roster_revision": "b4a1dd7fbb589ae27e4707c8fb0c6363744d0676ba1e9ed4307c969331661c5c"
+      },
+      {
+        "capture_id": "8d7d8cdc963a23b5b25f51abd001d16b",
+        "source_session_id": "29aafc469028a70e2f7556b0a53c38c7",
+        "subject_id": "pupil1",
+        "category": "portrait",
+        "main": false,
+        "path": "disk:/mock-unit/fixture-order/29aafc469028a70e2f7556b0a53c38c7/8d7d8cdc963a23b5b25f51abd001d16b.jpg",
+        "output_sha": "889cbca3a1855736698210f758666a10cf2c5b945813ba819bd11bdb7bc035a7",
+        "bytes": 35427,
+        "recipe": "d27745940b82d77420d9a52a8b718ecc776d820a5a3d6f7f8c062a335897e4c1",
+        "source_sha": "1f3112c145f1a6daf20de66eb38b9ecbca5d73127c098a6cc4ba12ae5df5aaff",
+        "roster_revision": "b4a1dd7fbb589ae27e4707c8fb0c6363744d0676ba1e9ed4307c969331661c5c"
+      },
+      {
+        "capture_id": "f42d67a9e0804ce2b2f17319d8872dfd",
+        "source_session_id": "29aafc469028a70e2f7556b0a53c38c7",
+        "subject_id": "pupil1",
+        "category": "portrait",
+        "main": true,
+        "path": "disk:/mock-unit/fixture-order/29aafc469028a70e2f7556b0a53c38c7/f42d67a9e0804ce2b2f17319d8872dfd.jpg",
+        "output_sha": "0c7c24acbb9749d23d53884f1a8f49983944cf84c1fa823187adb5bd332e18e0",
+        "bytes": 35124,
+        "recipe": "d27745940b82d77420d9a52a8b718ecc776d820a5a3d6f7f8c062a335897e4c1",
+        "source_sha": "cccf4453bfa66d05786216d0c3524c3ba298ef91c3bf4679da1280a7cdb489dd",
+        "roster_revision": "b4a1dd7fbb589ae27e4707c8fb0c6363744d0676ba1e9ed4307c969331661c5c"
+      }
+    ],
+    "approval_required": true,
+    "external_submit_allowed": false,
+    "raw_delete_allowed": false,
+    "human_postprocess_seconds": null
+  },
+  "negative_cases": {
+    "color": {
+      "session": [
+        "CAPTURE_TICKET_EVENT_MISMATCH"
+      ],
+      "recipe": [
+        "CAPTURE_RECIPE_CHANGED"
+      ]
+    },
+    "report": {
+      "missing_revision": "NO_AUTHORITY",
+      "session": [
+        "CAPTURE_AUTHORITY_MISMATCH",
+        "CAPTURE_SESSION_OR_SOURCE_UNVERIFIED",
+        "SELECTION_COUNT_OR_ASSOCIATION",
+        "UNSELECTED_MASTER_OR_UPLOAD",
+        "UNSELECTED_MASTER_OR_UPLOAD",
+        "UNSELECTED_MASTER_OR_UPLOAD",
+        "REQUIRED_CELL_COVERAGE_MISMATCH",
+        "UNREFERENCED_REMOTE_OBJECT",
+        "UNREFERENCED_REMOTE_OBJECT",
+        "UNREFERENCED_REMOTE_OBJECT"
+      ],
+      "recipe": [
+        "MASTER_RECEIPT_UNVERIFIED_OR_MISMATCH",
+        "REMOTE_RECEIPT_MISMATCH",
+        "REQUIRED_CELL_COVERAGE_MISMATCH"
+      ],
+      "path": [
+        "DESTINATION_SCOPE_INVALID",
+        "REMOTE_RECEIPT_MISMATCH",
+        "REMOTE_READBACK_MISSING_OR_MISMATCH",
+        "REQUIRED_CELL_COVERAGE_MISMATCH",
+        "UNREFERENCED_REMOTE_OBJECT"
+      ],
+      "hash": [
+        "REMOTE_RECEIPT_MISMATCH",
+        "REQUIRED_CELL_COVERAGE_MISMATCH"
+      ],
+      "quality": [
+        "MASTER_RECEIPT_UNVERIFIED_OR_MISMATCH",
+        "REQUIRED_CELL_COVERAGE_MISMATCH"
+      ],
+      "readback": [
+        "REMOTE_READBACK_MISSING_OR_MISMATCH",
+        "REQUIRED_CELL_COVERAGE_MISMATCH"
+      ]
+    }
+  },
+  "ms": {
+    "generate_dng": 365.491,
+    "chart_generation_color_and_store": 899.931,
+    "automated_selection": 166.654,
+    "gallery_and_selection_including_shutdown": 1041.26,
+    "rc3_process_including_start": 516.151,
+    "oracle_lte_restart_readback_and_shutdown": 105.886,
+    "report_including_negative_checks": 3.054,
+    "end_to_end_including_browser": 3533.856
+  }
+}
