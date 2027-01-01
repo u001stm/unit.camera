@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict'),M=require('../dist/model.js');
-let s=M.initial(),q=M.active(s);assert.equal(q.frames.length,6);
-const last=q.frames.at(-1).id;assert.equal(M.receive(s,last).duplicate,true);assert.equal(q.frames.length,6);
+let s=M.initial(),q=M.active(s);assert.equal(q.frames.length,16);
+const last=q.frames.at(-1).id;assert.equal(M.receive(s,last).duplicate,true);assert.equal(q.frames.length,16);
 assert.throws(()=>M.receive(s,'S999-F001'),/другой/);assert.throws(()=>M.choose(s,'S999-F001'),/текущую/);
 assert.throws(()=>M.validate(s,'',''),/фотографию/);M.choose(s,q.frames[1].id);assert.throws(()=>M.validate(s,'','Иванов'),/имя/);
 M.submit(s,'  Тест ',' Ученик ');assert.equal(M.rows(s).length,1);assert.equal(M.submit(s,'Тест','Ученик').unchanged,true);
@@ -19,3 +19,4 @@ assert.equal(M.tickPipeline(t,now+10000),false);assert.equal(a.pipeline.stage,'q
 t=M.load(JSON.stringify(t));a=M.active(t);assert.equal(t.network,'offline');assert.equal(a.pipeline.stage,'queued_yandex');
 M.setNetwork(t,'lte');assert.equal(M.tickPipeline(t,now+3000),true);assert.equal(a.pipeline.stage,'mock_done');assert.equal(M.manifest(t).external_upload,false);assert.equal(M.rows(t)[0].pipeline_stage,'mock_done');assert.equal(M.rows(t).length,1);
 console.log('PASS: simulated local pipeline, offline pause, persisted resume, LTE completion, no external upload');
+let z=M.initial(),pinned=M.student(z),old=pinned.id;M.importFrames(z,['p1','p2','p3','p4'],old);const keys=pinned.frames.map(f=>f.id);M.toggleFavorite(z,keys[0],old);M.toggleFavorite(z,keys[1],old);M.toggleFavorite(z,keys[2],old);assert.equal(pinned.favorites.length,3);assert.throws(()=>M.toggleFavorite(z,keys[3],old),/трёх/);M.setMain(z,keys[2],old);assert.equal(pinned.selected,keys[2]);M.startCapture(z);assert.notEqual(M.active(z).id,old);assert.equal(M.student(z).id,old);M.receive(z);M.submit(z,'Демо','Пример',false,old);assert.equal(M.session(z,old).status,'queued');assert.equal(M.active(z).status,'draft');assert.equal(M.rows(z)[0].favorite_frame_ids.split(';').length,3);assert.throws(()=>M.toggleFavorite(z,keys[0],M.active(z).id),/сессию/);console.log('PASS: 3 favorites, main, immutable scope, parallel camera capture, separate export');
