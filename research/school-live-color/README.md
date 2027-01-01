@@ -1,0 +1,38 @@
+# UNIT.CAMERA School Live: fixed light-block JPEG display adapter (P0 candidate)
+
+**Scope: actual isolated software, synthetic non-person JPEGs only; production and physical camera/tablet remain HOLD.** Base `2c3e977a3d2fd3589745a3222888504d88dc38ba`. No changes outside this new folder, no main/UI/RAW engine changes.
+
+## Run
+Python 3.12.16; pinned requirements. In this folder, in an isolated environment with dependencies already satisfied:
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 nice -n 15 python -B test_preview.py
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 nice -n 15 python -B benchmark.py
+```
+Tests generate distinct no-person images in memory. Benchmark writes `results.json`, `measurements.csv`, a temporary source JPEG and reads source back unchanged; no uploads. Run in scratch if preserving checked-in evidence. Input is the already received bounded JPEG, not transport, not RAW, not UI or user time. First group follows one calibration, so not cold process startup. Host shared; sequential CPU process, nice 15, BLAS/OMP=1, no independent CPU isolation, GPU not requested. Timing is descriptive, no physical tablet SLA claim.
+
+## Core integration
+Core capture event pinned [event-v1.schema.json](https://github.com/u001stm/unit.camera/blob/ad36a842b4fb8bcad4781f11ccda072ed0d31e1d/p0/event-v1.schema.json). Keep capture identity and source receipt immutable. Register once per light block with `calibrate(reference_jpeg, verified_reference_context)`: requires explicit operator D65 neutral and independent witness calibration receipts, same material/subject plane, source-bound diffuse ROI, exact canonical ICC SHA, reference hashes, digital camera/profile/base-recipe IDs. In a physical setup actual authority, reference and optical state must be verified upstream. Cryptographic canonical JSON hash is integrity binding **not** signature, operator confirmation, material detection, or proof of camera mode.
+
+At shutter issue a `unit.camera.preview-ticket/1` (see fixtures `ticket_event`) with capture_id, source_session_id, generation, issued_ns, immutable light_block_id, camera_key/profile, base_recipe_sha256, expected reference/calibration digests, geometry/orientation and pinned ICC. Store sealed ticket and expected SHA in private authoritative local ledger; never trust self-declared client hashes, nor current session/global light. Capture transport separately retains source/RAW and original_id. When actual JPEG arrives, resolve historical ticket by capture_id from ledger, verify event.source_id == event.sha256 == actual JPEG digest, event.bytes/mime and issued ticket identity. Verified frame context maps source_session_id→session_id and pins source/jpeg SHA, light/profile/calibration/ROI/authority evidence. Interface JSON structure `integration.schema.json`; runtime additionally checks exact semantic bindings. Use:
+```python
+display_bytes, correction = capture_preview(event, jpeg_bytes, historical_ticket,
+    independently_verified_frame_evidence, stored_calibration,
+    expected_ticket_sha256=trusted_ledger_digest)
+# event's source_id, sha256, original_id, capture_id, session etc. remain unchanged
+projected = project_correction(event, correction)
+# display_bytes is never a new source ID or RAW master. Store separately via output_sha256.
+# None => quarantine, do not render; do not rebind late/different capture to current pupil.
+```
+Wrong/missing/swapped association or recipe binding: HOLD_CAPTURE_BINDING, no display bytes, immutable original remains in upstream transport quarantine. Valid historical association + unverified/light/ICC/geometry/calibration/quality: verified original JPEG returned byte-identical UNCHANGED_HOLD, not auto accepted. Invalid/corrupt JPEG: HOLD_INVALID_SOURCE, no display. If no adjustment, UNCHANGED_BASELINE. PREVIEW_CORRECTED_CANDIDATE still no release; persist output separately. Core should initially keep feature OFF for real unqualified capture events; synthetic demo can use it. Late A(L1) after B(L2) uses A's immutable ticket and calibration; A/B receipts never routed through current light. No automatic person matching. Per-frame verified ROI/scene witness evidence is mandatory for correction; no automatic ROI detection here, so if live school framing does not supply certified witness, safe unchanged. This is an engineering limit, not a zero-manual-time claim.
+
+## Mechanism and quality
+Exact owner-owned, pinned pre-existing numerical helpers (no conversion rewrite):
+- [school_numeric.py](https://github.com/u001stm/crcs.srt/blob/17364bb651f9e3187e710edb7062bfbccd300252/school_numeric.py): exact locked profile, ROI/linear Y/sRGB/neutral ΔE00.
+- [unit_raw_shadow_recipe.py](https://github.com/u001stm/crcs.srt/blob/17364bb651f9e3187e710edb7062bfbccd300252/unit_raw_shadow_recipe.py): robust five-tile patch/chroma/span logic; imported with original code intact.
+- [srgb.py](https://github.com/u001stm/crcs.srt/blob/17364bb651f9e3187e710edb7062bfbccd300252/srgb.py): pinned canonical ICC.
+- [numeric profile](https://github.com/u001stm/crcs.srt/blob/b484e9e8e4f6a217bfab1ff99fb8ad46fe2f4673/docs/SCHOOL-NUMERIC-PROFILE-V1.md), [bounded RAW correction](https://github.com/u001stm/crcs.srt/blob/17364bb651f9e3187e710edb7062bfbccd300252/docs/SCHOOL-BOUNDED-CORRECTION-V1.md) unchanged. Reused internal owner project code only; no new external source or ML data.
+
+Fixed channel gains in canonical **display-linear sRGB** derived from independently supplied calibrated neutral target, tested against separate white and calibrated witness before freezing. Envelope green ±0.5 EV, relative R/B ±0.20 log2, patch chroma/witness and headroom veto. Each current frame checks witness vs reference and same-light absolute/relative EV/chroma without chasing per-frame gain. One cached LUT concept, rebuilt from pinned gains and digest per call; Pillow C LUT, one separate Q95 4:4:4 display encode, independently decode and verify raw EXIF bytes, ICC and native geometry exact; reject any count increase in full-frame high OR low any-channel clipping. White B90–99, p95 spread≤3 codes, material clip≤1%, neutral/witness ΔE00≤2, per observation residual≤0.15 EV (stricter per-frame limit than block max0.5). Post-encode exact checks, no material confidence override. Optional verified appropriate skin evidence reports B/hue review only; no skin inference or independent skin recolor. Only orientation=1 and exact pinned ICC qualify; real other ICC/orientation fallback unchanged pending approved transform. No alteration of original, geometry or capture JPEG hash, no generated people or segmentation. JPEG after camera tone curve cannot infer camera WB, temperature, tint or real pretone exposure; `shadow_raw` is typed HOLD with null controls. Full RAW uses separate pre-tone calibrated existing crcs.srt pipeline. Display JPEG must never substitute the final 5000px Q100/4:4:4 master.
+
+## Important remaining gates
+Physically verify a real camera-rendered JPEG profile/EXIF, exact model, immutable light block per actual shutter, calibrated card/witness and changing-light negative. Unknown subject/ROI/profile -> unchanged, no forced corrections. Test authorized adult controlled block and retained baseline vs candidate visually, then disjoint independent held-out scenes and physical tablet CPU/storage; compare real QC and timing. No school/client photos or raw camera identity available, no actual human coverage/time measured. Need real calibration authority and correct session routing before enabling display candidate. No license/purchase/firmware/live upload, not release or actual school color approval.
