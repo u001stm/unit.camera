@@ -1,0 +1,195 @@
+{
+  "scope": "independent arithmetic over existing receipt hashes/manifest (not runtime rerun or UI QA)",
+  "manifest_objects": 200,
+  "arms": 20,
+  "total_frame_observations": 684,
+  "total_object_receipts": 1368,
+  "matched_groups": [
+    1,
+    10,
+    20,
+    100
+  ],
+  "summary": [
+    {
+      "n": 1,
+      "mode": "fifo",
+      "rep": 0,
+      "rate_Bps": 4194304,
+      "matched_proof": "ab5adce6d0fe8754f95bce84f9eb01f0707a519e90ec19b75c7085ad82320829",
+      "distinct_frames": 1,
+      "verified_objects": 2
+    },
+    {
+      "n": 1,
+      "mode": "priority",
+      "rep": 0,
+      "rate_Bps": 4194304,
+      "matched_proof": "ab5adce6d0fe8754f95bce84f9eb01f0707a519e90ec19b75c7085ad82320829",
+      "distinct_frames": 1,
+      "verified_objects": 2
+    },
+    {
+      "n": 1,
+      "mode": "priority",
+      "rep": 1,
+      "rate_Bps": 4194304,
+      "matched_proof": "ab5adce6d0fe8754f95bce84f9eb01f0707a519e90ec19b75c7085ad82320829",
+      "distinct_frames": 1,
+      "verified_objects": 2
+    },
+    {
+      "n": 1,
+      "mode": "fifo",
+      "rep": 1,
+      "rate_Bps": 4194304,
+      "matched_proof": "ab5adce6d0fe8754f95bce84f9eb01f0707a519e90ec19b75c7085ad82320829",
+      "distinct_frames": 1,
+      "verified_objects": 2
+    },
+    {
+      "n": 10,
+      "mode": "fifo",
+      "rep": 0,
+      "rate_Bps": 4194304,
+      "matched_proof": "d695062e22a5650c70f0a1f9c1c18b92dc75e4e116c04ac80e86dae17774662a",
+      "distinct_frames": 10,
+      "verified_objects": 20
+    },
+    {
+      "n": 10,
+      "mode": "priority",
+      "rep": 0,
+      "rate_Bps": 4194304,
+      "matched_proof": "d695062e22a5650c70f0a1f9c1c18b92dc75e4e116c04ac80e86dae17774662a",
+      "distinct_frames": 10,
+      "verified_objects": 20
+    },
+    {
+      "n": 10,
+      "mode": "priority",
+      "rep": 1,
+      "rate_Bps": 4194304,
+      "matched_proof": "d695062e22a5650c70f0a1f9c1c18b92dc75e4e116c04ac80e86dae17774662a",
+      "distinct_frames": 10,
+      "verified_objects": 20
+    },
+    {
+      "n": 10,
+      "mode": "fifo",
+      "rep": 1,
+      "rate_Bps": 4194304,
+      "matched_proof": "d695062e22a5650c70f0a1f9c1c18b92dc75e4e116c04ac80e86dae17774662a",
+      "distinct_frames": 10,
+      "verified_objects": 20
+    },
+    {
+      "n": 20,
+      "mode": "fifo",
+      "rep": 0,
+      "rate_Bps": 4194304,
+      "matched_proof": "5ac0d032ae585baf7f2f466937611ba49df5caa930b6a588ff41cfc2a07d679b",
+      "distinct_frames": 20,
+      "verified_objects": 40
+    },
+    {
+      "n": 20,
+      "mode": "priority",
+      "rep": 0,
+      "rate_Bps": 4194304,
+      "matched_proof": "5ac0d032ae585baf7f2f466937611ba49df5caa930b6a588ff41cfc2a07d679b",
+      "distinct_frames": 20,
+      "verified_objects": 40
+    },
+    {
+      "n": 20,
+      "mode": "priority",
+      "rep": 1,
+      "rate_Bps": 4194304,
+      "matched_proof": "5ac0d032ae585baf7f2f466937611ba49df5caa930b6a588ff41cfc2a07d679b",
+      "distinct_frames": 20,
+      "verified_objects": 40
+    },
+    {
+      "n": 20,
+      "mode": "fifo",
+      "rep": 1,
+      "rate_Bps": 4194304,
+      "matched_proof": "5ac0d032ae585baf7f2f466937611ba49df5caa930b6a588ff41cfc2a07d679b",
+      "distinct_frames": 20,
+      "verified_objects": 40
+    },
+    {
+      "n": 100,
+      "mode": "fifo",
+      "rep": 0,
+      "rate_Bps": 4194304,
+      "matched_proof": "0e84e4aadb676abbc57bc6869feeeb16cf8ae5bd9486f2a1e961bf2bc4f9b6af",
+      "distinct_frames": 100,
+      "verified_objects": 200
+    },
+    {
+      "n": 100,
+      "mode": "priority",
+      "rep": 0,
+      "rate_Bps": 4194304,
+      "matched_proof": "0e84e4aadb676abbc57bc6869feeeb16cf8ae5bd9486f2a1e961bf2bc4f9b6af",
+      "distinct_frames": 100,
+      "verified_objects": 200
+    },
+    {
+      "n": 100,
+      "mode": "priority",
+      "rep": 1,
+      "rate_Bps": 4194304,
+      "matched_proof": "0e84e4aadb676abbc57bc6869feeeb16cf8ae5bd9486f2a1e961bf2bc4f9b6af",
+      "distinct_frames": 100,
+      "verified_objects": 200
+    },
+    {
+      "n": 100,
+      "mode": "fifo",
+      "rep": 1,
+      "rate_Bps": 4194304,
+      "matched_proof": "0e84e4aadb676abbc57bc6869feeeb16cf8ae5bd9486f2a1e961bf2bc4f9b6af",
+      "distinct_frames": 100,
+      "verified_objects": 200
+    },
+    {
+      "n": 20,
+      "mode": "fifo",
+      "rep": 0,
+      "rate_Bps": 16777216,
+      "matched_proof": "5ac0d032ae585baf7f2f466937611ba49df5caa930b6a588ff41cfc2a07d679b",
+      "distinct_frames": 20,
+      "verified_objects": 40
+    },
+    {
+      "n": 20,
+      "mode": "priority",
+      "rep": 0,
+      "rate_Bps": 16777216,
+      "matched_proof": "5ac0d032ae585baf7f2f466937611ba49df5caa930b6a588ff41cfc2a07d679b",
+      "distinct_frames": 20,
+      "verified_objects": 40
+    },
+    {
+      "n": 20,
+      "mode": "separate-credit-priority",
+      "rep": 0,
+      "rate_Bps": 4194304,
+      "matched_proof": "5ac0d032ae585baf7f2f466937611ba49df5caa930b6a588ff41cfc2a07d679b",
+      "distinct_frames": 20,
+      "verified_objects": 40
+    },
+    {
+      "n": 100,
+      "mode": "separate-credit-priority",
+      "rep": 0,
+      "rate_Bps": 4194304,
+      "matched_proof": "0e84e4aadb676abbc57bc6869feeeb16cf8ae5bd9486f2a1e961bf2bc4f9b6af",
+      "distinct_frames": 100,
+      "verified_objects": 200
+    }
+  ]
+}
