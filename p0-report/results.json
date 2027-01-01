@@ -1,10 +1,11 @@
 {
-  "unit_tests_passed": 12,
+  "unit_tests_passed": 13,
   "version": 1,
   "scope": "synthetic metadata-only; independent opaque mock remote payload readback, no actual JPEG/RAW or identity",
   "runtime": "3.12.16",
   "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
   "co_load": "shared cloud CPU; serial process nice 15; no hardware/mobile/LTE measurements",
+  "matched_baseline": "read-only reconcile; candidate same reconcile plus WAL FULL durable commit; old UNIT.LAB JPEG decode gate not comparable",
   "timing_boundary": "reconcile only; separate SQLite WAL FULL prepare transaction; fixture creation, external truth generation, setup and reopen excluded",
   "runs": [
     {
@@ -14,24 +15,86 @@
       "expected_refs_per_run": 1,
       "oracle_refs_exact": 5,
       "validator_ms": [
-        0.12294,
-        0.174656,
-        0.104974,
-        0.103872,
-        0.17669
+        0.119165,
+        0.100838,
+        0.188828,
+        0.096562,
+        0.104103
       ],
-      "validator_p50_ms": 0.12294,
-      "validator_p95_ms": 0.17669,
+      "validator_p50_ms": 0.104103,
+      "validator_p95_ms": 0.188828,
       "sqlite_full_commit_ms": [
-        0.173926,
-        0.158082,
-        0.155759,
-        0.179243,
-        0.143171
+        0.213474,
+        0.147037,
+        0.147197,
+        0.170481,
+        0.14947
       ],
-      "sqlite_full_commit_p50_ms": 0.158082,
-      "sqlite_full_commit_p95_ms": 0.179243,
-      "exceptions_clean": 0
+      "sqlite_full_commit_p50_ms": 0.14947,
+      "sqlite_full_commit_p95_ms": 0.213474,
+      "exceptions_clean": 0,
+      "matched_pairs": [
+        {
+          "order": "mockorder-101",
+          "roster_revision": "f45c5fc9ef1901b5107a28a4cf0e732ca05694cf7515aac1a837b0cecaffd114",
+          "manifest_digest": "95e0c2b99918a11997ac158b66e02f22625c6e53deab64fe42a4162f8a979503",
+          "read_only_report_sha": "ae82dd2673c1fbc0ba4791ad967b930f54193f5547d2e8a15eefe5fa1e65488f",
+          "durable_report_sha": "ae82dd2673c1fbc0ba4791ad967b930f54193f5547d2e8a15eefe5fa1e65488f",
+          "independent_expected_refs_digest": "ecff36b5b7d4611d19b920173dfb4b4a30e0919ca49dea482a0e00d3a87c6ee4",
+          "actual_refs_digest": "ecff36b5b7d4611d19b920173dfb4b4a30e0919ca49dea482a0e00d3a87c6ee4",
+          "required_refs": 1,
+          "captured": 1,
+          "exact": true
+        },
+        {
+          "order": "mockorder-102",
+          "roster_revision": "a255732a1901e8af7bf51222e0c095ef240dfff8c206d4a20e24f64742d5fc2d",
+          "manifest_digest": "6b434599f0c4756700223532a0b65a821c5f7936bf4534d8858690b6f8dc2713",
+          "read_only_report_sha": "19189b638c96adc7b88384c458c55a1e3036648311ccb2c5491842ecc2aebc32",
+          "durable_report_sha": "19189b638c96adc7b88384c458c55a1e3036648311ccb2c5491842ecc2aebc32",
+          "independent_expected_refs_digest": "9e4d6e0f087754277594cb88138255fdf87bfa84c9662ddff77ab63fed6ac1d6",
+          "actual_refs_digest": "9e4d6e0f087754277594cb88138255fdf87bfa84c9662ddff77ab63fed6ac1d6",
+          "required_refs": 1,
+          "captured": 1,
+          "exact": true
+        },
+        {
+          "order": "mockorder-103",
+          "roster_revision": "d65990e36931171de06422262b33bd684b3ee5bde77c61e19588d43beb54da14",
+          "manifest_digest": "b7304f2415659966080f093e00cdc40244290370dd704751575c3b049c437f55",
+          "read_only_report_sha": "acbb818931e5235feed7892b1c39f001903b75e2bc38e9a5d8f46f57b3b28ef3",
+          "durable_report_sha": "acbb818931e5235feed7892b1c39f001903b75e2bc38e9a5d8f46f57b3b28ef3",
+          "independent_expected_refs_digest": "b69082b31401b2383013fd90f3a56763f15947155c20097a7765439b09d761b0",
+          "actual_refs_digest": "b69082b31401b2383013fd90f3a56763f15947155c20097a7765439b09d761b0",
+          "required_refs": 1,
+          "captured": 1,
+          "exact": true
+        },
+        {
+          "order": "mockorder-104",
+          "roster_revision": "8fe0498e9c88a470517d17cb6e6ee2f38fcf7a01bba2647b830ccf43adbb3fc5",
+          "manifest_digest": "4fea4b7a996fa705d6e23ecf87ee201113e0e3982d360d7be5dff262b884a558",
+          "read_only_report_sha": "710ae23d900818deab865aaa7bb4fdf8748161ab99faa019931ed30a35329f02",
+          "durable_report_sha": "710ae23d900818deab865aaa7bb4fdf8748161ab99faa019931ed30a35329f02",
+          "independent_expected_refs_digest": "f3b65c25c7cddd5b64528be0887252050bf2e4a046607af4455f2c73f1f3d87f",
+          "actual_refs_digest": "f3b65c25c7cddd5b64528be0887252050bf2e4a046607af4455f2c73f1f3d87f",
+          "required_refs": 1,
+          "captured": 1,
+          "exact": true
+        },
+        {
+          "order": "mockorder-105",
+          "roster_revision": "e1a9680adc155fa080ae385486e93b7a7cc9f0cb5142d4338995769ce5434291",
+          "manifest_digest": "20779ce07917b8c367aaa99672cf37acce3581b19c34e9fe7e5ae06a81582ab5",
+          "read_only_report_sha": "50d50a20bb91bc42b108eef9323b41608c444f5dd26d97dac099b2c6dba2a37f",
+          "durable_report_sha": "50d50a20bb91bc42b108eef9323b41608c444f5dd26d97dac099b2c6dba2a37f",
+          "independent_expected_refs_digest": "bda063a09ed9409cd47eee64e23b79f7e75c424e92f2621ebcda50e2d4c8ff31",
+          "actual_refs_digest": "bda063a09ed9409cd47eee64e23b79f7e75c424e92f2621ebcda50e2d4c8ff31",
+          "required_refs": 1,
+          "captured": 1,
+          "exact": true
+        }
+      ]
     },
     {
       "capture_count": 10,
@@ -40,24 +103,86 @@
       "expected_refs_per_run": 5,
       "oracle_refs_exact": 25,
       "validator_ms": [
-        0.287622,
-        0.470571,
-        0.250487,
-        0.251119,
-        0.355582
+        0.259432,
+        0.241947,
+        0.247304,
+        0.242727,
+        0.239813
       ],
-      "validator_p50_ms": 0.287622,
-      "validator_p95_ms": 0.470571,
+      "validator_p50_ms": 0.242727,
+      "validator_p95_ms": 0.259432,
       "sqlite_full_commit_ms": [
-        0.41595,
-        0.301733,
-        0.296495,
-        0.29305,
-        0.296495
+        0.357096,
+        0.412428,
+        0.306852,
+        0.296487,
+        0.298569
       ],
-      "sqlite_full_commit_p50_ms": 0.296495,
-      "sqlite_full_commit_p95_ms": 0.41595,
-      "exceptions_clean": 0
+      "sqlite_full_commit_p50_ms": 0.306852,
+      "sqlite_full_commit_p95_ms": 0.412428,
+      "exceptions_clean": 0,
+      "matched_pairs": [
+        {
+          "order": "mockorder-110",
+          "roster_revision": "549e42cbda9d9aaa856f445bc88152ed9c59f350c3c66bdeef10f0cb0a021376",
+          "manifest_digest": "05c52daf899f73d853dcc71de04f5509134812a1c5266f33226aa4279a0505aa",
+          "read_only_report_sha": "5932b102702dfaf47523411a66fa11c89a590725f002d208815049f05cca738f",
+          "durable_report_sha": "5932b102702dfaf47523411a66fa11c89a590725f002d208815049f05cca738f",
+          "independent_expected_refs_digest": "7e23e0530ee848057f6a6bad7921f4c9058ba427c2aad7c5deb5670853574c41",
+          "actual_refs_digest": "7e23e0530ee848057f6a6bad7921f4c9058ba427c2aad7c5deb5670853574c41",
+          "required_refs": 5,
+          "captured": 10,
+          "exact": true
+        },
+        {
+          "order": "mockorder-111",
+          "roster_revision": "f1c739baf72a4fbded2fc04c1a518a47eb7f2206f39748482f21a86085e78b34",
+          "manifest_digest": "890e7d5bce2f86718be3909c2d6f7cf1af363833aa99d2b8ecabb6e74f2c4b93",
+          "read_only_report_sha": "363ad3d8ffb5ba3df6624cb90fb5947f5f28ad417dcef0108bafc26b8e9e8e4d",
+          "durable_report_sha": "363ad3d8ffb5ba3df6624cb90fb5947f5f28ad417dcef0108bafc26b8e9e8e4d",
+          "independent_expected_refs_digest": "1b36876add411b94bb6d538e94352ca46464efd9efad26d9ee71abf94b56d9c5",
+          "actual_refs_digest": "1b36876add411b94bb6d538e94352ca46464efd9efad26d9ee71abf94b56d9c5",
+          "required_refs": 5,
+          "captured": 10,
+          "exact": true
+        },
+        {
+          "order": "mockorder-112",
+          "roster_revision": "c0f4b7451502444b4d8cdc6a7ab8e915ec725252398b9b6d4d0b329752a1d68b",
+          "manifest_digest": "7a09e82bd4ba28fbac74e364bdf7ee3546661263b411f030faff71fdf74a7061",
+          "read_only_report_sha": "27dd3cc03951a02783912490670f6f853049b6f5746cc8ec6698311991fa42ad",
+          "durable_report_sha": "27dd3cc03951a02783912490670f6f853049b6f5746cc8ec6698311991fa42ad",
+          "independent_expected_refs_digest": "052bf4bcc1be4898e720ff99fcdcfb6f5654e27c7a051f481c4fe3fa2e3490d1",
+          "actual_refs_digest": "052bf4bcc1be4898e720ff99fcdcfb6f5654e27c7a051f481c4fe3fa2e3490d1",
+          "required_refs": 5,
+          "captured": 10,
+          "exact": true
+        },
+        {
+          "order": "mockorder-113",
+          "roster_revision": "5ba7f51fdbd6ec119f2a5062291221e90cb988c5790639a3e253e571833fe109",
+          "manifest_digest": "48507d470373baab11705f35f15c769b48364d01d7d56160d145316376f076fe",
+          "read_only_report_sha": "22ccd213246f3580a2a53e24336bae80d2f3631ab4aaab540ea0e373ccad1f8b",
+          "durable_report_sha": "22ccd213246f3580a2a53e24336bae80d2f3631ab4aaab540ea0e373ccad1f8b",
+          "independent_expected_refs_digest": "86d0a41fecaa5854385ed2a1d5667a04a9c4ba70cd36a200a7b63f47743ae3f0",
+          "actual_refs_digest": "86d0a41fecaa5854385ed2a1d5667a04a9c4ba70cd36a200a7b63f47743ae3f0",
+          "required_refs": 5,
+          "captured": 10,
+          "exact": true
+        },
+        {
+          "order": "mockorder-114",
+          "roster_revision": "b9b4f3deaffdf083533227590d7b8032ca7c933adf27d97464245a3dae20e827",
+          "manifest_digest": "f2b74aa730b91600d5e5c4542f92cc4b4ee99b5b06461a617f04ffdc4239ac39",
+          "read_only_report_sha": "f9724c294873ce7dc5ce5b0bda5b01dfc1d929e1428914ea97ffe8a5a84b0a5a",
+          "durable_report_sha": "f9724c294873ce7dc5ce5b0bda5b01dfc1d929e1428914ea97ffe8a5a84b0a5a",
+          "independent_expected_refs_digest": "0422ed48f41a9ecc31662fdc1709093efc83e7fb8ac9eca87c2742c2d41a4c68",
+          "actual_refs_digest": "0422ed48f41a9ecc31662fdc1709093efc83e7fb8ac9eca87c2742c2d41a4c68",
+          "required_refs": 5,
+          "captured": 10,
+          "exact": true
+        }
+      ]
     },
     {
       "capture_count": 20,
@@ -66,24 +191,86 @@
       "expected_refs_per_run": 5,
       "oracle_refs_exact": 25,
       "validator_ms": [
-        0.482959,
-        0.304337,
-        0.332968,
-        0.302754,
-        0.301673
+        0.319961,
+        0.314113,
+        0.330987,
+        0.35962,
+        0.295105
       ],
-      "validator_p50_ms": 0.304337,
-      "validator_p95_ms": 0.482959,
+      "validator_p50_ms": 0.319961,
+      "validator_p95_ms": 0.35962,
       "sqlite_full_commit_ms": [
-        1.014959,
-        0.404243,
-        0.405325,
-        0.504701,
-        0.358436
+        0.349545,
+        0.351688,
+        0.347722,
+        0.397946,
+        0.371827
       ],
-      "sqlite_full_commit_p50_ms": 0.405325,
-      "sqlite_full_commit_p95_ms": 1.014959,
-      "exceptions_clean": 0
+      "sqlite_full_commit_p50_ms": 0.351688,
+      "sqlite_full_commit_p95_ms": 0.397946,
+      "exceptions_clean": 0,
+      "matched_pairs": [
+        {
+          "order": "mockorder-120",
+          "roster_revision": "8b4e272df65a5710a502c5dfdeeaf091ddb540ddfb09b290999f76d55d6c49d1",
+          "manifest_digest": "0d3cf71ab7e4846e430981b7ea1a3b6201c898d6c95bbb12b600ecdd0f0fb850",
+          "read_only_report_sha": "964ba8dc4c9f154f353618079586b0766ce5fff4de9418a8a46cd103f4334240",
+          "durable_report_sha": "964ba8dc4c9f154f353618079586b0766ce5fff4de9418a8a46cd103f4334240",
+          "independent_expected_refs_digest": "25ee526505ae8e92284056ab4d569930f6aa0fa01b3a8cc54b7bca0deefd3749",
+          "actual_refs_digest": "25ee526505ae8e92284056ab4d569930f6aa0fa01b3a8cc54b7bca0deefd3749",
+          "required_refs": 5,
+          "captured": 20,
+          "exact": true
+        },
+        {
+          "order": "mockorder-121",
+          "roster_revision": "4d818c9464b010431560c02e9bf986553be711b968c5786dcae08d1caf6603ae",
+          "manifest_digest": "4846546e3fb33dac397629493d7e30a8f4fbd8c36b1c377a984c1f71083d9682",
+          "read_only_report_sha": "63a3a91315c25a74b3cc8b7e5de244571d44023e667c00e2530253093805aacf",
+          "durable_report_sha": "63a3a91315c25a74b3cc8b7e5de244571d44023e667c00e2530253093805aacf",
+          "independent_expected_refs_digest": "1d9a50a68e47bf2b7f4930039237686b8ab0a95ef5ff21fc56886f8597024944",
+          "actual_refs_digest": "1d9a50a68e47bf2b7f4930039237686b8ab0a95ef5ff21fc56886f8597024944",
+          "required_refs": 5,
+          "captured": 20,
+          "exact": true
+        },
+        {
+          "order": "mockorder-122",
+          "roster_revision": "9fc76f344db55dcb0df5bd0bb1aefbb01215e021a98303fc8a04553855d82ab9",
+          "manifest_digest": "1d4ae8158b261e21d35b3968f203944a2535fdc64e6241813e1c09bc1867aeb7",
+          "read_only_report_sha": "65f1b82c7f4a04996f4feaec0440bf448409a51db7e690a902bd7e00b2269511",
+          "durable_report_sha": "65f1b82c7f4a04996f4feaec0440bf448409a51db7e690a902bd7e00b2269511",
+          "independent_expected_refs_digest": "8501d9c94d38362aaa20889db6e09e97dd3a5c951e5d0e5113d4458a345850a2",
+          "actual_refs_digest": "8501d9c94d38362aaa20889db6e09e97dd3a5c951e5d0e5113d4458a345850a2",
+          "required_refs": 5,
+          "captured": 20,
+          "exact": true
+        },
+        {
+          "order": "mockorder-123",
+          "roster_revision": "a00ac188c9c44c4bdf8ebda92d3b46c85cec469419e184cffe2f819a94c9f0d7",
+          "manifest_digest": "f8b0d0013e6c12399899ec637065c2cc067434b0f8192db5b2faeb42e81d25e8",
+          "read_only_report_sha": "cab7b2c6321542150d2e98d30a3c3fe217a65778ac48748cd512adc1bccb19f0",
+          "durable_report_sha": "cab7b2c6321542150d2e98d30a3c3fe217a65778ac48748cd512adc1bccb19f0",
+          "independent_expected_refs_digest": "049722e53fba43d25722fe3ce3d4f9c45f175c698891a8a1c3b788e78390a1df",
+          "actual_refs_digest": "049722e53fba43d25722fe3ce3d4f9c45f175c698891a8a1c3b788e78390a1df",
+          "required_refs": 5,
+          "captured": 20,
+          "exact": true
+        },
+        {
+          "order": "mockorder-124",
+          "roster_revision": "a2e2311bb464623aa3fbc48ffdd4ce7fae7429f299c5c338bb8370e9884bb487",
+          "manifest_digest": "54c94b30f5067b8dad002b2a34589aa7c8aefbdd37e632805d19ea421ff1fe13",
+          "read_only_report_sha": "1747189ea79414b1820d6e7bc70d54aea026a28eb5066074c1f2be7bcb4e3de1",
+          "durable_report_sha": "1747189ea79414b1820d6e7bc70d54aea026a28eb5066074c1f2be7bcb4e3de1",
+          "independent_expected_refs_digest": "17bbb481ed0bd01ce81efa0e8717e7ab7804fdf5b79048b0b31d504705e15899",
+          "actual_refs_digest": "17bbb481ed0bd01ce81efa0e8717e7ab7804fdf5b79048b0b31d504705e15899",
+          "required_refs": 5,
+          "captured": 20,
+          "exact": true
+        }
+      ]
     },
     {
       "capture_count": 100,
@@ -92,24 +279,86 @@
       "expected_refs_per_run": 29,
       "oracle_refs_exact": 145,
       "validator_ms": [
-        1.265386,
-        1.283072,
-        1.225478,
-        1.353476,
-        1.431681
+        1.338992,
+        1.333724,
+        1.440962,
+        1.259665,
+        1.257262
       ],
-      "validator_p50_ms": 1.283072,
-      "validator_p95_ms": 1.431681,
+      "validator_p50_ms": 1.333724,
+      "validator_p95_ms": 1.440962,
       "sqlite_full_commit_ms": [
-        1.402147,
-        1.399834,
-        1.47954,
-        2.229901,
-        1.470718
+        1.353804,
+        1.646575,
+        1.411138,
+        1.380302,
+        1.575941
       ],
-      "sqlite_full_commit_p50_ms": 1.470718,
-      "sqlite_full_commit_p95_ms": 2.229901,
-      "exceptions_clean": 0
+      "sqlite_full_commit_p50_ms": 1.411138,
+      "sqlite_full_commit_p95_ms": 1.646575,
+      "exceptions_clean": 0,
+      "matched_pairs": [
+        {
+          "order": "mockorder-200",
+          "roster_revision": "19f20c2ceb8b73844bbcd2bb9e3cf3b101fd20825390b1591e7e18e345f29529",
+          "manifest_digest": "bc6068e1c58251a2e82e13e11eb605b326dd55c35d339e25aa08059e7a9eb8d3",
+          "read_only_report_sha": "3205cd014f6a88e4ec8b8679ba7775149919b0c50d0f7e4a18840e0951465700",
+          "durable_report_sha": "3205cd014f6a88e4ec8b8679ba7775149919b0c50d0f7e4a18840e0951465700",
+          "independent_expected_refs_digest": "71be0703395c33e245c796a24142ca14dd6a43c252891bbc82faacdbf3fdae80",
+          "actual_refs_digest": "71be0703395c33e245c796a24142ca14dd6a43c252891bbc82faacdbf3fdae80",
+          "required_refs": 29,
+          "captured": 100,
+          "exact": true
+        },
+        {
+          "order": "mockorder-201",
+          "roster_revision": "064d64ba29025abfb1d1b923c9fac13cc896f466c3fcda721ef23ab1de6d58d1",
+          "manifest_digest": "7cab5b4d7e1dc0dbf691ff5dd34d12806b35b22f3c057d2781bfedf5f045748f",
+          "read_only_report_sha": "85ae467a05553b2901e4b801770ba538846e713c1eca4f8181ff253e7bf0ea8b",
+          "durable_report_sha": "85ae467a05553b2901e4b801770ba538846e713c1eca4f8181ff253e7bf0ea8b",
+          "independent_expected_refs_digest": "8821d88de003e022b04acdd2de57950b33ce412da8f20e58616039d62b107b21",
+          "actual_refs_digest": "8821d88de003e022b04acdd2de57950b33ce412da8f20e58616039d62b107b21",
+          "required_refs": 29,
+          "captured": 100,
+          "exact": true
+        },
+        {
+          "order": "mockorder-202",
+          "roster_revision": "143e6c079cc8a118a3c7f8e8741607613821e756d6277576ad4009ead5b766bb",
+          "manifest_digest": "009da001348fa4f496fa3cd512a7e5d08825771808ed7a0cd60e299441d9ba21",
+          "read_only_report_sha": "1a9108d7e25a4d74107b933b57d45c086016c5d13c807628ec637679d82c3024",
+          "durable_report_sha": "1a9108d7e25a4d74107b933b57d45c086016c5d13c807628ec637679d82c3024",
+          "independent_expected_refs_digest": "26bd7a6229b998c6d88fa14965e6a57e1340830daf6b9916ce96a15a738d4fc9",
+          "actual_refs_digest": "26bd7a6229b998c6d88fa14965e6a57e1340830daf6b9916ce96a15a738d4fc9",
+          "required_refs": 29,
+          "captured": 100,
+          "exact": true
+        },
+        {
+          "order": "mockorder-203",
+          "roster_revision": "dfda81a1e911f950c5f18195036fd1c15e1205afeb5faf638f5ea793f8827647",
+          "manifest_digest": "da1d80c5d89c619e70e50d9e7410f6df057d4705cc4d1a9cd2bc609f6ff1a9d0",
+          "read_only_report_sha": "7775a0d79fd7fde1ed92c8112de014e44a402195ec3fb5bef50b0a827b1b34a5",
+          "durable_report_sha": "7775a0d79fd7fde1ed92c8112de014e44a402195ec3fb5bef50b0a827b1b34a5",
+          "independent_expected_refs_digest": "d088903ca838701ca3dc61354ee49ef9c280b394f535967cf566b840b725dbd7",
+          "actual_refs_digest": "d088903ca838701ca3dc61354ee49ef9c280b394f535967cf566b840b725dbd7",
+          "required_refs": 29,
+          "captured": 100,
+          "exact": true
+        },
+        {
+          "order": "mockorder-204",
+          "roster_revision": "93515db9b67f6d117257c56430056196cbf0c4b853a9f72d2379b498375dd930",
+          "manifest_digest": "b7cd5f36c4fdadb195c8e06edf11d9d588ce62e336eadf9f6b1d6fd430257070",
+          "read_only_report_sha": "eeb163f53f9945b2f71a35aa647eb3eaf37c333c8f4cf682f718faef54f846ad",
+          "durable_report_sha": "eeb163f53f9945b2f71a35aa647eb3eaf37c333c8f4cf682f718faef54f846ad",
+          "independent_expected_refs_digest": "4c8036d5b0ded0f0ffd7246d84fc9221500b0c09061640fa7fe77e8ad993a1fe",
+          "actual_refs_digest": "4c8036d5b0ded0f0ffd7246d84fc9221500b0c09061640fa7fe77e8ad993a1fe",
+          "required_refs": 29,
+          "captured": 100,
+          "exact": true
+        }
+      ]
     },
     {
       "capture_count": 600,
@@ -118,24 +367,86 @@
       "expected_refs_per_run": 179,
       "oracle_refs_exact": 895,
       "validator_ms": [
-        8.408627,
-        27.385949,
-        7.889615,
-        7.397483,
-        9.80768
+        8.653283,
+        7.982485,
+        6.961791,
+        7.745446,
+        8.878124
       ],
-      "validator_p50_ms": 8.408627,
-      "validator_p95_ms": 27.385949,
+      "validator_p50_ms": 7.982485,
+      "validator_p95_ms": 8.878124,
       "sqlite_full_commit_ms": [
-        8.253779,
-        14.548395,
-        9.150505,
-        7.814635,
-        14.999616
+        7.655403,
+        7.384685,
+        8.974907,
+        7.609015,
+        7.356914
       ],
-      "sqlite_full_commit_p50_ms": 9.150505,
-      "sqlite_full_commit_p95_ms": 14.999616,
-      "exceptions_clean": 0
+      "sqlite_full_commit_p50_ms": 7.609015,
+      "sqlite_full_commit_p95_ms": 8.974907,
+      "exceptions_clean": 0,
+      "matched_pairs": [
+        {
+          "order": "mockorder-700",
+          "roster_revision": "2994343607e5243d3c5f3aa30d672017477c5157803640f14cb23c605cd02d08",
+          "manifest_digest": "35386c967f82ba052480ffde390fa3e54582f636b10abfa6c5c6d3372826ca2b",
+          "read_only_report_sha": "fcf0b5de7b21068c6fb87e88ff483c3dd82467884b21102d4ac7444352f99638",
+          "durable_report_sha": "fcf0b5de7b21068c6fb87e88ff483c3dd82467884b21102d4ac7444352f99638",
+          "independent_expected_refs_digest": "1a39944d1b30be5bcec573285c2dc559c99e650008561be4b04d9039fc815470",
+          "actual_refs_digest": "1a39944d1b30be5bcec573285c2dc559c99e650008561be4b04d9039fc815470",
+          "required_refs": 179,
+          "captured": 600,
+          "exact": true
+        },
+        {
+          "order": "mockorder-701",
+          "roster_revision": "f743c00e72ac2c304a63d3c8c24b9d0f89379a2dc164bda39fa69f425369a7e5",
+          "manifest_digest": "ecaff263faad3c5acee5cdf137189cb281b16033021bb92791bb0e5f0837a211",
+          "read_only_report_sha": "010abc1da76e2dc557807ff1aa4d21e51dfc7fa81742671c66eb96db23bf42f6",
+          "durable_report_sha": "010abc1da76e2dc557807ff1aa4d21e51dfc7fa81742671c66eb96db23bf42f6",
+          "independent_expected_refs_digest": "aec8c180d66ae97fc8d4f2627b3ca5bab1e0ca3a46604f75d37fcd81da435333",
+          "actual_refs_digest": "aec8c180d66ae97fc8d4f2627b3ca5bab1e0ca3a46604f75d37fcd81da435333",
+          "required_refs": 179,
+          "captured": 600,
+          "exact": true
+        },
+        {
+          "order": "mockorder-702",
+          "roster_revision": "a885c06bb0694fd2c2add4ac6396a4a6644b47705211cc410559ef371e4ba0f9",
+          "manifest_digest": "c507dbe37277cc7becbdf768340b94c50dd3f123bd335c1a2fe47c583c7e6a09",
+          "read_only_report_sha": "caa7af1654c1f5415625e8fb3f667d202038187f9bc13016c1644b08462a2c6c",
+          "durable_report_sha": "caa7af1654c1f5415625e8fb3f667d202038187f9bc13016c1644b08462a2c6c",
+          "independent_expected_refs_digest": "2724d3e655037e4bd458b844f554d78b335e050425be0b3dea7e6792db0291a4",
+          "actual_refs_digest": "2724d3e655037e4bd458b844f554d78b335e050425be0b3dea7e6792db0291a4",
+          "required_refs": 179,
+          "captured": 600,
+          "exact": true
+        },
+        {
+          "order": "mockorder-703",
+          "roster_revision": "646e2b0863e496e6e9bcda88d56f45f915834922e34a7a3d4f86c3c443cfefe4",
+          "manifest_digest": "2ed84e7d91d5ca8bbdda97e7d77821d099c8e8cdf0475ef88b0f67488ebb3167",
+          "read_only_report_sha": "5e328b9f67885e98264540bc94c2d5658f21ae031a0da975edcff4839745bac0",
+          "durable_report_sha": "5e328b9f67885e98264540bc94c2d5658f21ae031a0da975edcff4839745bac0",
+          "independent_expected_refs_digest": "cec0426d9f7238893f17f0a88c67ac0c28114e0b832dc490bb6dbf5e30741213",
+          "actual_refs_digest": "cec0426d9f7238893f17f0a88c67ac0c28114e0b832dc490bb6dbf5e30741213",
+          "required_refs": 179,
+          "captured": 600,
+          "exact": true
+        },
+        {
+          "order": "mockorder-704",
+          "roster_revision": "5935a86624e2d08ea99df3b0093a18cb743a75c32e6581f3426613799998bcff",
+          "manifest_digest": "adc7c003267f590d073aba917d817a0ec9406b38f0dc6c8ed9a9d0f28ba1a1e6",
+          "read_only_report_sha": "0e1ac738735fe2030e4562d2ea015e0186dd782ec7539d3dd405c7570d604495",
+          "durable_report_sha": "0e1ac738735fe2030e4562d2ea015e0186dd782ec7539d3dd405c7570d604495",
+          "independent_expected_refs_digest": "f8e92fa3e2a5e6cdb7b3273e6a2e08d1b650f5a5aeec191e0865f68bfcc09828",
+          "actual_refs_digest": "f8e92fa3e2a5e6cdb7b3273e6a2e08d1b650f5a5aeec191e0865f68bfcc09828",
+          "required_refs": 179,
+          "captured": 600,
+          "exact": true
+        }
+      ]
     },
     {
       "capture_count": 1000,
@@ -144,24 +455,86 @@
       "expected_refs_per_run": 299,
       "oracle_refs_exact": 1495,
       "validator_ms": [
-        14.602213,
-        13.464174,
-        11.942641,
-        12.667415,
-        12.210264
+        17.845519,
+        13.596612,
+        12.08082,
+        13.165428,
+        13.554601
       ],
-      "validator_p50_ms": 12.667415,
-      "validator_p95_ms": 14.602213,
+      "validator_p50_ms": 13.554601,
+      "validator_p95_ms": 17.845519,
       "sqlite_full_commit_ms": [
-        14.232772,
-        14.049511,
-        13.048905,
-        12.575789,
-        13.978268
+        13.657863,
+        12.590461,
+        14.543037,
+        13.19479,
+        12.789093
       ],
-      "sqlite_full_commit_p50_ms": 13.978268,
-      "sqlite_full_commit_p95_ms": 14.232772,
-      "exceptions_clean": 0
+      "sqlite_full_commit_p50_ms": 13.19479,
+      "sqlite_full_commit_p95_ms": 14.543037,
+      "exceptions_clean": 0,
+      "matched_pairs": [
+        {
+          "order": "mockorder-1100",
+          "roster_revision": "453f9956125e4140606458878902acabb15eaf0520d49db6642e8e51e110b80a",
+          "manifest_digest": "010a06ef87d270224ca99928626cdc691e1aa8e069877828598b235a9329676b",
+          "read_only_report_sha": "99d20202f33b48df77a1fffda0bbb62659a06c7cd9cdded43d048adec85c13d4",
+          "durable_report_sha": "99d20202f33b48df77a1fffda0bbb62659a06c7cd9cdded43d048adec85c13d4",
+          "independent_expected_refs_digest": "c0ebf92c2a894567c8f19c1612c832f48b53e1bccb78c2811621efe795e860a1",
+          "actual_refs_digest": "c0ebf92c2a894567c8f19c1612c832f48b53e1bccb78c2811621efe795e860a1",
+          "required_refs": 299,
+          "captured": 1000,
+          "exact": true
+        },
+        {
+          "order": "mockorder-1101",
+          "roster_revision": "771e211d7eec3016573a38192cf0ceecfae1306cb60b1e96a34ad8b856fabba7",
+          "manifest_digest": "8e65a8f941e2ed74d80c2a34c8459f48ebc1918ac03d844c987296f61341a076",
+          "read_only_report_sha": "2f1246526f0de978ddc3932fdff9c546fe6f2a979a9b0098bb1ebd0234a18f83",
+          "durable_report_sha": "2f1246526f0de978ddc3932fdff9c546fe6f2a979a9b0098bb1ebd0234a18f83",
+          "independent_expected_refs_digest": "fd771baa7dcc04df6cd6e9a960d93686042725ae2ffbab29eace060df2ae099a",
+          "actual_refs_digest": "fd771baa7dcc04df6cd6e9a960d93686042725ae2ffbab29eace060df2ae099a",
+          "required_refs": 299,
+          "captured": 1000,
+          "exact": true
+        },
+        {
+          "order": "mockorder-1102",
+          "roster_revision": "b0aa9d5b37fbdca104071560f644459b2bad756c03a6b74c77f30dc24d826762",
+          "manifest_digest": "15cc2c69631f0c33fcf80a51a5eb8b43075af6d8a14e47042e537bcbd36183a7",
+          "read_only_report_sha": "3501422a0102db23f04a531c96b44d5e4adafcacc5bd6c51f2403ed7916965ce",
+          "durable_report_sha": "3501422a0102db23f04a531c96b44d5e4adafcacc5bd6c51f2403ed7916965ce",
+          "independent_expected_refs_digest": "72958e8c1f70a7f1263ba6dfbd7ae27b88c4e15f94c7c59a3efdeffd70522258",
+          "actual_refs_digest": "72958e8c1f70a7f1263ba6dfbd7ae27b88c4e15f94c7c59a3efdeffd70522258",
+          "required_refs": 299,
+          "captured": 1000,
+          "exact": true
+        },
+        {
+          "order": "mockorder-1103",
+          "roster_revision": "d1d4bcc2a7d626be5b3d0b6871b39e2738517fe6cd3152d8f37849265be1b3d5",
+          "manifest_digest": "baedb1d1333f3b14160bdeb5f54ccabcadaeddb55298cbe8b6c4aa1337b50886",
+          "read_only_report_sha": "48ebbc8e5c7e60c72d89b9a086fd40dab6a8e5d300ec368df7bfae5fe6b044ae",
+          "durable_report_sha": "48ebbc8e5c7e60c72d89b9a086fd40dab6a8e5d300ec368df7bfae5fe6b044ae",
+          "independent_expected_refs_digest": "b6a58da4f87930f86ecbfdbd877e1f7745329a989156d8ba84fdbcd082e838a2",
+          "actual_refs_digest": "b6a58da4f87930f86ecbfdbd877e1f7745329a989156d8ba84fdbcd082e838a2",
+          "required_refs": 299,
+          "captured": 1000,
+          "exact": true
+        },
+        {
+          "order": "mockorder-1104",
+          "roster_revision": "d4b8497233ad858fe5a59cb48c52d99c3c0a9e0a76aa479d9603c516639dffe0",
+          "manifest_digest": "347f801fdf7730d5e219a423eaf699fc6be5d7c41b7768dfb9d67350c7da822d",
+          "read_only_report_sha": "73de9480e1445adbdda71d173d2c0767e5ce7b046a2bc0dfda3f00c95791aa47",
+          "durable_report_sha": "73de9480e1445adbdda71d173d2c0767e5ce7b046a2bc0dfda3f00c95791aa47",
+          "independent_expected_refs_digest": "f3618681e34c23e54b5c81754b045c6bd6fa1d6ee4c7cab196ad584831b8121c",
+          "actual_refs_digest": "f3618681e34c23e54b5c81754b045c6bd6fa1d6ee4c7cab196ad584831b8121c",
+          "required_refs": 299,
+          "captured": 1000,
+          "exact": true
+        }
+      ]
     }
   ],
   "faults": [
