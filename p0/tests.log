@@ -14,7 +14,17 @@ test_roster (test_p0.Case.test_roster) ... ok
 test_rpc (test_p0.Case.test_rpc) ... ok
 
 ----------------------------------------------------------------------
-Ran 14 tests in 2.383s
+Ran 14 tests in 2.460s
 
 OK
-blocked reader next session + ticket ms 0.104
+blocked reader next session + ticket ms 0.179
+PASS CLI browser handover, revoked URL, 3/1 and 4 mock receipts
+android-all-14-robolectric-10818077.jar: OK
+annotations-13.0.jar: OK
+kotlin-compiler-2.1.10.jar: OK
+kotlin-reflect-2.1.10.jar: OK
+kotlin-script-runtime-2.1.10.jar: OK
+kotlin-stdlib-2.1.10.jar: OK
+kotlinx-coroutines-core-jvm-1.6.4.jar: OK
+trove4j-1.0.20200330.jar: OK
+4 host checks passed

@@ -49,7 +49,7 @@ def decode(b):
 
 def profile(b, block, trusted):
     im = decode(b)
-    if not trusted or not block or not im.info.get("icc_profile"):
+    if trusted is not True or not block or im.info.get("icc_profile") != srgb():
         return None
     roi = (300, 20, 800, 70)
     if im.width < 800 or im.height < 70:

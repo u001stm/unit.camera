@@ -19,6 +19,7 @@ class PC:
     kind = "pc-manual"
 
     def __init__(self, folder, name, digest):
+        check(not Path(folder).is_symlink())
         self.folder = Path(folder).resolve(strict=True)
         self.name = name
         self.digest = digest
@@ -96,11 +97,18 @@ class Sony:
         check(not self.stop.is_set())
         port, path = self.validate(url)
         con = http.client.HTTPConnection(self.ip, port, timeout=3)
-        timer = threading.Timer(
-            8, lambda: con.sock and con.sock.shutdown(socket.SHUT_RDWR)
-        )
+        con.connect()
+        # HTTP/1.0 detaches the socket from the connection during getresponse.
+        sock = con.sock
+
+        def abort():
+            try:
+                sock.shutdown(socket.SHUT_RDWR)
+            except OSError:
+                pass
+
+        timer = threading.Timer(8, abort)
         try:
-            con.connect()
             timer.start()
             con.request(
                 "POST" if payload else "GET",

@@ -108,7 +108,25 @@ if __name__ == "__main__":
     st = Store("local.db")
     kiosk = Kiosk(st, 8765)
     from transport import Sony, PC
-    from core import sha
+    from pipeline import MockDisk, plan, prepare, pump, draft, SyntheticMaster, Roster
+    from concurrent.futures import ThreadPoolExecutor
+
+    disk = MockDisk()
+    workers = ThreadPoolExecutor(1)
+    roster = Roster("mock", 1, tuple(range(1, 1000)), True)
+    active = None
+
+    def process(s):
+        try:
+            plan(st, s, True)
+            prepare(st, s, SyntheticMaster())
+            pump(st, disk)
+            result = draft(st, s, disk, True)
+            output = Path("draft-" + s + ".json")
+            output.write_text(json.dumps(result, indent=2))
+            print(output, flush=True)
+        except Exception as err:
+            print("Draft HOLD", type(err).__name__, flush=True)
 
     cam = Simulator()
     cam.i = st.q("select count(*) from tickets").fetchone()[0]
@@ -116,7 +134,7 @@ if __name__ == "__main__":
     sessions = [r[0] for r in st.q("select id from sessions order by rowid")]
     print("new N | shoot | show N (session index) | list | confirm N | quit")
     print(
-        "verify N | import N filename.jpg sha256 | sony IP ports_csv CONSENT | stop | chart | reset"
+        "verify N id1 id2 id3 main | draft N | import N filename.jpg sha256 | sony IP ports_csv CONSENT | stop | chart | reset"
     )
 
     def session(n):
@@ -127,8 +145,11 @@ if __name__ == "__main__":
         try:
             cmd, *args = line.split()
             if cmd == "new":
-                sessions.append(st.start(int(args[0])))
+                active = roster.open(st, int(args[0]))
+                sessions.append(active)
                 print("Session", len(sessions))
+            elif cmd == "draft":
+                workers.submit(process, session(args[0]))
             elif cmd == "show":
                 print(kiosk.show(session(args[0])))
             elif cmd == "list":
@@ -165,9 +186,11 @@ if __name__ == "__main__":
             elif cmd == "import":
                 pc = PC("inbox", args[1], args[2])
                 pc.connect(True)
-                print(shoot(st, session(args[0]), pc))
+                check(active == session(args[0]))
+                print(shoot(st, active, pc))
             elif cmd == "shoot":
-                print(shoot(st, sessions[-1], cam))
+                check(active)
+                print(shoot(st, active, cam))
             elif cmd == "quit":
                 break
             else:

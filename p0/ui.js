@@ -14,6 +14,16 @@ function clearAll(){
  save.disabled=true
 }
 window.onpagehide=clearAll
+// Check revocation independently of pending image downloads.
+async function heartbeat(){
+ if(!alive)return
+ try{
+  const r=await fetch('/gallery',{headers:{Authorization:'Bearer '+key},signal:AbortSignal.timeout(2500)})
+  if(!r.ok)throw Error()
+  await r.json()
+  setTimeout(heartbeat,800)
+ }catch{clearAll()}
+}
 dialog.querySelector('button').onclick=()=>dialog.close()
 async function get(path,body){
  const r=await fetch(path,{headers:{Authorization:'Bearer '+key},method:body?'POST':'GET',body})
@@ -29,7 +39,7 @@ function render(){
   star.disabled=locked||!yes
   star.className=main===id?'on':''
  }
- if(alive)msg.textContent=locked?'Подтверждено':ids.length+' / 3'+(dirty?' · изменения':'')
+ if(dirty)save.textContent='Сохранить';if(alive)msg.textContent=locked?'Подтверждено':ids.length+' / 3'+(dirty?' · изменения':'')
 }
 async function poll(){
  try{
@@ -61,4 +71,6 @@ save.onclick=async()=>{
  try{await get('/gallery',JSON.stringify({ids,main}));dirty=false;save.textContent='Сохранено'}
  catch{clearAll()}
 }
-if(key)poll();else clearAll()
+if(key){poll();setTimeout(heartbeat,800)}else clearAll()
+// A new fragment in the same tab must drop the previous document and its key.
+window.addEventListener('hashchange',()=>{ clearAll(); location.reload() })
