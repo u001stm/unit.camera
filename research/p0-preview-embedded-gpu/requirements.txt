@@ -1,0 +1,4 @@
+rawpy==0.28.0
+Pillow==13.0.0
+numpy==2.3.5
+tifffile==2026.12.12
