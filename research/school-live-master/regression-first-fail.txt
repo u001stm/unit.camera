@@ -1,0 +1,30 @@
+test_all_contract_required_not_just_selected (__main__.Tests.test_all_contract_required_not_just_selected) ... ok
+test_corrupt_raw_codec_isolates (__main__.Tests.test_corrupt_raw_codec_isolates) ... FAIL
+test_crash_after_publish_resume (__main__.Tests.test_crash_after_publish_resume) ... ok
+test_duplicate_raw_same_preview_or_cross_session (__main__.Tests.test_duplicate_raw_same_preview_or_cross_session) ... ok
+test_exact_parity (__main__.Tests.test_exact_parity) ... ok
+test_explicit_not_required_false (__main__.Tests.test_explicit_not_required_false) ... ok
+test_nonbaseline_correction_not_applied (__main__.Tests.test_nonbaseline_correction_not_applied) ... ok
+test_resume_no_rerender_and_existing_mismatch (__main__.Tests.test_resume_no_rerender_and_existing_mismatch) ... ok
+test_retry_source_restored_and_immutable_job (__main__.Tests.test_retry_source_restored_and_immutable_job) ... ok
+test_selection_constraints (__main__.Tests.test_selection_constraints) ... ok
+test_source_mismatch_isolates (__main__.Tests.test_source_mismatch_isolates) ... ok
+test_source_writes_after_ready_fail_revalidation (__main__.Tests.test_source_writes_after_ready_fail_revalidation) ... ok
+test_symlink_leaf_rejected (__main__.Tests.test_symlink_leaf_rejected) ... ok
+test_unknown_original_and_wrong_binding (__main__.Tests.test_unknown_original_and_wrong_binding) ... ok
+
+======================================================================
+FAIL: test_corrupt_raw_codec_isolates (__main__.Tests.test_corrupt_raw_codec_isolates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a780a6cb744f/camera-master-alt/test_master.py", line 95, in test_corrupt_raw_codec_isolates
+    self.assertEqual(r["rows"][0]["reason"],"RAW_CODEC_HOLD")
+AssertionError: 'WORKER_LibRawIOError' != 'RAW_CODEC_HOLD'
+- WORKER_LibRawIOError
++ RAW_CODEC_HOLD
+
+
+----------------------------------------------------------------------
+Ran 14 tests in 1.261s
+
+FAILED (failures=1)
