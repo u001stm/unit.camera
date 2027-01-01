@@ -45,6 +45,27 @@ def idem(s, recipe, output, dest):
     # idempotency recipes need an explicitly versioned converter; do not guess.
     return digest([s,recipe,output,dest])
 
+def from_outbox_readback(order, trusted_scope, observed):
+    """Map independently collected LTE mock readback dictionary to v1 truth.
+
+    Scope must come from trusted provider configuration/authority, not from a
+    receipt or untrusted client. Refuse mismatched stored/computed SHA or scope.
+    The caller must independently obtain this map after full original GET.
+    This does not authenticate the provider or turn an upload receipt into truth.
+    """
+    if (not isid(order) or not isinstance(trusted_scope,dict) or trusted_scope.get("provider")!="mock-yandex"
+        or trusted_scope.get("prefix")!=f"disk:/mock-unit/{order}/" or any(not isid(trusted_scope.get(k)) for k in ("account","policy_revision","approval_id"))
+        or not isinstance(observed,dict)):
+        raise ValueError("READBACK_SCOPE")
+    objects=[]
+    for path,v in sorted(observed.items()):
+        if (not isinstance(path,str) or not PATH.fullmatch(path) or not path.startswith(trusted_scope["prefix"])
+            or not isinstance(v,dict) or not issha(v.get("sha256")) or v.get("stored_sha256")!=v.get("sha256") or not positive(v.get("size"))):
+            raise ValueError("READBACK_PARITY")
+        objects.append({"path":path,"bytes":v["size"],"sha":v["sha256"],"state":"VERIFIED",
+                        **{k:trusted_scope[k] for k in ("account","policy_revision","approval_id")}})
+    return {"version":VERSION,"mock":True,"order":order,"destination_scope":trusted_scope,"objects":objects}
+
 def reconcile(roster, expected_revision, manifest, remote_truth, authority):
     """Return fail-closed draft only after independent mock remote parity.
     Inputs must come from read-only trusted adapters, not kiosk/client payloads.
