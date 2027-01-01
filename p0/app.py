@@ -107,11 +107,22 @@ if __name__ == "__main__":
     os.umask(0o077)
     st = Store("local.db")
     kiosk = Kiosk(st, 8765)
+    from transport import Sony, PC
+    from core import sha
+
     cam = Simulator()
     cam.i = st.q("select count(*) from tickets").fetchone()[0]
     cam.connect(True)
     sessions = [r[0] for r in st.q("select id from sessions order by rowid")]
     print("new N | shoot | show N (session index) | list | confirm N | quit")
+    print(
+        "verify N | import N filename.jpg sha256 | sony IP ports_csv CONSENT | stop | chart | reset"
+    )
+
+    def session(n):
+        check(1 <= int(n) <= len(sessions))
+        return sessions[int(n) - 1]
+
     for line in sys.stdin:
         try:
             cmd, *args = line.split()
@@ -119,7 +130,7 @@ if __name__ == "__main__":
                 sessions.append(st.start(int(args[0])))
                 print("Session", len(sessions))
             elif cmd == "show":
-                print(kiosk.show(sessions[int(args[0]) - 1]))
+                print(kiosk.show(session(args[0])))
             elif cmd == "list":
                 for j, s in enumerate(sessions):
                     print(
@@ -130,7 +141,31 @@ if __name__ == "__main__":
                         st.gallery(s),
                     )
             elif cmd == "confirm":
-                st.confirm(sessions[int(args[0]) - 1])
+                st.confirm(session(args[0]))
+            elif cmd == "verify":
+                st.choose(session(args[0]), args[1:4], args[4])
+            elif cmd == "chart":
+                check(isinstance(cam, Simulator))
+                from core import fixture
+
+                st.block = "fixture"
+                st.light = profile(fixture(0), st.block, True)
+            elif cmd == "reset":
+                st.block = st.light = None
+            elif cmd == "stop":
+                cam.disconnect()
+                st.generation = uid()
+            elif cmd == "sony":
+                check(args[2] == "CONSENT")
+                cam.disconnect()
+                st.generation = uid()
+                st.block = st.light = None
+                cam = Sony(args[0], list(map(int, args[1].split(","))))
+                print(cam.connect(True))
+            elif cmd == "import":
+                pc = PC("inbox", args[1], args[2])
+                pc.connect(True)
+                print(shoot(st, session(args[0]), pc))
             elif cmd == "shoot":
                 print(shoot(st, sessions[-1], cam))
             elif cmd == "quit":

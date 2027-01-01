@@ -1,0 +1,81 @@
+{
+  "draft": true,
+  "submitted": false,
+  "order": "mock",
+  "revision": 1,
+  "row": 1,
+  "portrait": {
+    "ids": [
+      "a0aa4fbbea4113d0001f00b33385fa60",
+      "f42e8706ccd562558d27756a71add8b7",
+      "dbe6a73577204f6ac2bf9f4992a8b77c"
+    ],
+    "main": "f42e8706ccd562558d27756a71add8b7"
+  },
+  "receipts": [
+    {
+      "version": 1,
+      "capture_id": "a0aa4fbbea4113d0001f00b33385fa60",
+      "source_session_id": "ab690be63d4a910ab3df4a8dd1e461c6",
+      "source_sha": "e6f00cd27c92e0cca45d7260248ebced242fd01c949b155b8d103bf6a73cb796",
+      "bytes": 81624,
+      "output_sha": "ac940c6d667d764e3fc4c031636c18902f7ca30d35bf4d525a4aecfeb7817f03",
+      "remote_bytes": 81624,
+      "remote_sha": "ac940c6d667d764e3fc4c031636c18902f7ca30d35bf4d525a4aecfeb7817f03",
+      "recipe": "dafaf6a967832d2eb14c5559adcf1533810cfc92427e4ce053ac8586eca66fb6",
+      "path": "disk:/mock-unit/mock/ab690be63d4a910ab3df4a8dd1e461c6/a0aa4fbbea4113d0001f00b33385fa60.jpg",
+      "state": "VERIFIED",
+      "idempotency_key": "99e59523662b7ee0deb560f73113fc9c5dadbb828051dd1a69debc3e2b553aeb",
+      "mock": true
+    },
+    {
+      "version": 1,
+      "capture_id": "f42e8706ccd562558d27756a71add8b7",
+      "source_session_id": "ab690be63d4a910ab3df4a8dd1e461c6",
+      "source_sha": "1bd8ae2092324e778c25a86be6649ec1d7f4305b1c4afe21ad810acd806cb8fd",
+      "bytes": 79709,
+      "output_sha": "c6fbf37207c707c4810286b7bac26754b407f3083b8a063f12d7c8100c861355",
+      "remote_bytes": 79709,
+      "remote_sha": "c6fbf37207c707c4810286b7bac26754b407f3083b8a063f12d7c8100c861355",
+      "recipe": "dafaf6a967832d2eb14c5559adcf1533810cfc92427e4ce053ac8586eca66fb6",
+      "path": "disk:/mock-unit/mock/ab690be63d4a910ab3df4a8dd1e461c6/f42e8706ccd562558d27756a71add8b7.jpg",
+      "state": "VERIFIED",
+      "idempotency_key": "c5276f57dca30a942d244a72b76e44e3a0b723ee1f52b208589c3d5479948d4d",
+      "mock": true
+    },
+    {
+      "version": 1,
+      "capture_id": "dbe6a73577204f6ac2bf9f4992a8b77c",
+      "source_session_id": "ab690be63d4a910ab3df4a8dd1e461c6",
+      "source_sha": "37d9f46fe009d38b920c38371dcfc201858613fae26e7fa6b010217d56b3456f",
+      "bytes": 82724,
+      "output_sha": "4a2667f633e363130d151b41493ce556635d22935b288afb41b08a3c60c199eb",
+      "remote_bytes": 82724,
+      "remote_sha": "4a2667f633e363130d151b41493ce556635d22935b288afb41b08a3c60c199eb",
+      "recipe": "dafaf6a967832d2eb14c5559adcf1533810cfc92427e4ce053ac8586eca66fb6",
+      "path": "disk:/mock-unit/mock/ab690be63d4a910ab3df4a8dd1e461c6/dbe6a73577204f6ac2bf9f4992a8b77c.jpg",
+      "state": "VERIFIED",
+      "idempotency_key": "e6690810b9030645e777f71e85ae3723f80195497bee02dfb7253b74fe67e6e1",
+      "mock": true
+    },
+    {
+      "version": 1,
+      "capture_id": "722b6fe19397e253bb0f64e5aee7601d",
+      "source_session_id": "ab690be63d4a910ab3df4a8dd1e461c6",
+      "source_sha": "01bde50689e6ee36290cf5f488f1b5a88d26fcb4d6cb44291ae01b67d3e902d5",
+      "bytes": 75297,
+      "output_sha": "2f2dc74ef588f26a094f1065519f4accc41350f822e5fdc72f3a4ff573a382bf",
+      "remote_bytes": 75297,
+      "remote_sha": "2f2dc74ef588f26a094f1065519f4accc41350f822e5fdc72f3a4ff573a382bf",
+      "recipe": "dafaf6a967832d2eb14c5559adcf1533810cfc92427e4ce053ac8586eca66fb6",
+      "path": "disk:/mock-unit/mock/ab690be63d4a910ab3df4a8dd1e461c6/722b6fe19397e253bb0f64e5aee7601d.jpg",
+      "state": "VERIFIED",
+      "idempotency_key": "1f249ab82f23480f7273d5e44a23081db52843ae428fa1ce236f4c74ef922003",
+      "mock": true
+    }
+  ],
+  "machine_ms": 213.09805000009874,
+  "human_minutes": null,
+  "retouch": false,
+  "raw": false
+}
