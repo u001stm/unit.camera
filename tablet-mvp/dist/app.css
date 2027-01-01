@@ -92,3 +92,16 @@ body[data-role=student]>main{max-width:none;padding:0;margin:0;width:100%;min-he
 body[data-role=student] #photographerRole{font-size:0;width:44px;min-height:44px;padding:0;display:grid;place-items:center}
 body[data-role=student] #photographerRole::after{content:"⋯";font-size:24px;font-weight:700;line-height:1}
 body[data-role=student]>.masthead .roles{padding:0}
+
+/* V6: image gestures replace the separate magnifier control. */
+#studentView #gallery,#studentView .frame{touch-action:none}
+#studentView .frame .selected-dot{pointer-events:auto}
+#studentView .frame .selected-dot svg,#studentView .frame .selected-dot svg *{pointer-events:none}
+#studentView .frame[aria-pressed=true]{box-shadow:none!important}
+#zoomDialog .zoom-stage{touch-action:none}
+#zoomDialog .zoom-bottom{justify-content:flex-end}
+body[data-role=student]>.masthead{right:14px;top:9px}
+#studentView .choose-hint{position:absolute!important;width:1px;height:1px;padding:0;margin:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+#studentView .choose-bar{padding-inline:14px}
+#studentView #reviewButton{width:100%;flex:1;min-height:52px}
+#studentView .frame-shell .main-choice{min-height:44px;padding-inline:10px;font-size:11px}
