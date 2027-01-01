@@ -1,0 +1,561 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "UNIT CAMERA display-only color adapter boundary",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/frame"
+    },
+    {
+      "$ref": "#/$defs/ticket"
+    },
+    {
+      "$ref": "#/$defs/receipt"
+    },
+    {
+      "$ref": "#/$defs/reference"
+    },
+    {
+      "$ref": "#/$defs/calibration"
+    }
+  ],
+  "$defs": {
+    "sha": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]{1,80}$"
+    },
+    "roi": {
+      "type": "object",
+      "required": [
+        "rect",
+        "operator_confirmed",
+        "diffuse_only",
+        "same_material_and_subject_plane"
+      ],
+      "properties": {
+        "rect": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "operator_confirmed": {
+          "const": true
+        },
+        "diffuse_only": {
+          "const": true
+        },
+        "same_material_and_subject_plane": {
+          "const": true
+        },
+        "owner_B87_appropriate": {
+          "type": "boolean"
+        }
+      }
+    },
+    "frame": {
+      "type": "object",
+      "required": [
+        "schema",
+        "source_sha256",
+        "jpeg_sha256",
+        "camera_key",
+        "camera_profile_sha256",
+        "base_recipe_sha256",
+        "light_block_id",
+        "icc_sha256",
+        "geometry",
+        "orientation",
+        "capture_id",
+        "session_id",
+        "metadata_receipt_sha256",
+        "authority_receipt_sha256",
+        "intent",
+        "authored_settings",
+        "operator_confirmed_normal_light",
+        "metadata_verified",
+        "same_light_verified",
+        "rois",
+        "reference_sha256",
+        "calibration_sha256"
+      ],
+      "properties": {
+        "schema": {
+          "const": "unit.camera.preview-frame/1"
+        },
+        "source_sha256": {
+          "$ref": "#/$defs/sha"
+        },
+        "jpeg_sha256": {
+          "$ref": "#/$defs/sha"
+        },
+        "camera_key": {
+          "$ref": "#/$defs/id"
+        },
+        "camera_profile_sha256": {
+          "$ref": "#/$defs/sha"
+        },
+        "base_recipe_sha256": {
+          "$ref": "#/$defs/sha"
+        },
+        "light_block_id": {
+          "$ref": "#/$defs/id"
+        },
+        "icc_sha256": {
+          "$ref": "#/$defs/sha"
+        },
+        "geometry": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "orientation": {
+          "const": 1
+        },
+        "capture_id": {
+          "$ref": "#/$defs/id"
+        },
+        "session_id": {
+          "$ref": "#/$defs/id"
+        },
+        "metadata_receipt_sha256": {
+          "$ref": "#/$defs/sha"
+        },
+        "authority_receipt_sha256": {
+          "$ref": "#/$defs/sha"
+        },
+        "intent": {
+          "const": "NORMAL_SCHOOL"
+        },
+        "authored_settings": {
+          "const": false
+        },
+        "operator_confirmed_normal_light": {
+          "const": true
+        },
+        "metadata_verified": {
+          "const": true
+        },
+        "same_light_verified": {
+          "const": true
+        },
+        "rois": {
+          "type": "object",
+          "required": [
+            "neutral",
+            "witness",
+            "white"
+          ],
+          "properties": {
+            "neutral": {
+              "$ref": "#/$defs/roi"
+            },
+            "witness": {
+              "$ref": "#/$defs/roi"
+            },
+            "white": {
+              "$ref": "#/$defs/roi"
+            },
+            "skin": {
+              "$ref": "#/$defs/roi"
+            }
+          },
+          "additionalProperties": false
+        },
+        "reference_sha256": {
+          "$ref": "#/$defs/sha"
+        },
+        "calibration_sha256": {
+          "$ref": "#/$defs/sha"
+        }
+      }
+    },
+    "ticket": {
+      "type": "object",
+      "required": [
+        "schema",
+        "capture_id",
+        "source_session_id",
+        "generation",
+        "issued_ns",
+        "light_block_id",
+        "base_recipe_sha256",
+        "calibration_sha256",
+        "reference_sha256",
+        "camera_key",
+        "camera_profile_sha256",
+        "icc_sha256",
+        "geometry",
+        "orientation",
+        "receipt_sha256"
+      ],
+      "properties": {
+        "schema": {
+          "const": "unit.camera.preview-ticket/1"
+        },
+        "capture_id": {
+          "$ref": "#/$defs/id"
+        },
+        "source_session_id": {
+          "$ref": "#/$defs/id"
+        },
+        "generation": {
+          "$ref": "#/$defs/id"
+        },
+        "issued_ns": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "light_block_id": {
+          "$ref": "#/$defs/id"
+        },
+        "base_recipe_sha256": {
+          "$ref": "#/$defs/sha"
+        },
+        "calibration_sha256": {
+          "$ref": "#/$defs/sha"
+        },
+        "reference_sha256": {
+          "$ref": "#/$defs/sha"
+        },
+        "camera_key": {
+          "$ref": "#/$defs/id"
+        },
+        "camera_profile_sha256": {
+          "$ref": "#/$defs/sha"
+        },
+        "icc_sha256": {
+          "$ref": "#/$defs/sha"
+        },
+        "geometry": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "orientation": {
+          "const": 1
+        },
+        "receipt_sha256": {
+          "$ref": "#/$defs/sha"
+        }
+      }
+    },
+    "receipt": {
+      "type": "object",
+      "required": [
+        "schema",
+        "policy",
+        "status",
+        "source_sha256",
+        "output_sha256",
+        "can_release",
+        "auto_apply_master",
+        "shadow_raw",
+        "reasons"
+      ],
+      "properties": {
+        "schema": {
+          "const": "unit.camera.preview-receipt/1"
+        },
+        "policy": {
+          "const": "fixed-display-srgb-v1"
+        },
+        "status": {
+          "enum": [
+            "PREVIEW_CORRECTED_CANDIDATE",
+            "UNCHANGED_BASELINE",
+            "UNCHANGED_HOLD",
+            "HOLD_INVALID_SOURCE",
+            "HOLD_CAPTURE_BINDING"
+          ]
+        },
+        "source_sha256": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/sha"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "output_sha256": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/sha"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "can_release": {
+          "const": false
+        },
+        "auto_apply_master": {
+          "const": false
+        },
+        "shadow_raw": {
+          "type": "object"
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "reference": {
+      "type": "object",
+      "required": [
+        "schema",
+        "source_sha256",
+        "jpeg_sha256",
+        "camera_key",
+        "camera_profile_sha256",
+        "base_recipe_sha256",
+        "light_block_id",
+        "icc_sha256",
+        "geometry",
+        "orientation",
+        "capture_id",
+        "session_id",
+        "metadata_receipt_sha256",
+        "authority_receipt_sha256",
+        "intent",
+        "authored_settings",
+        "operator_confirmed_normal_light",
+        "metadata_verified",
+        "same_light_verified",
+        "rois",
+        "independent_D65_calibration_confirmed",
+        "calibration_evidence_sha256",
+        "targets"
+      ],
+      "properties": {
+        "schema": {
+          "const": "unit.camera.preview-reference/1"
+        },
+        "source_sha256": {
+          "$ref": "#/$defs/sha"
+        },
+        "jpeg_sha256": {
+          "$ref": "#/$defs/sha"
+        },
+        "camera_key": {
+          "$ref": "#/$defs/id"
+        },
+        "camera_profile_sha256": {
+          "$ref": "#/$defs/sha"
+        },
+        "base_recipe_sha256": {
+          "$ref": "#/$defs/sha"
+        },
+        "light_block_id": {
+          "$ref": "#/$defs/id"
+        },
+        "icc_sha256": {
+          "$ref": "#/$defs/sha"
+        },
+        "geometry": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "orientation": {
+          "const": 1
+        },
+        "capture_id": {
+          "$ref": "#/$defs/id"
+        },
+        "session_id": {
+          "$ref": "#/$defs/id"
+        },
+        "metadata_receipt_sha256": {
+          "$ref": "#/$defs/sha"
+        },
+        "authority_receipt_sha256": {
+          "$ref": "#/$defs/sha"
+        },
+        "intent": {
+          "const": "NORMAL_SCHOOL"
+        },
+        "authored_settings": {
+          "const": false
+        },
+        "operator_confirmed_normal_light": {
+          "const": true
+        },
+        "metadata_verified": {
+          "const": true
+        },
+        "same_light_verified": {
+          "const": true
+        },
+        "rois": {
+          "type": "object",
+          "required": [
+            "neutral",
+            "witness",
+            "white"
+          ],
+          "properties": {
+            "neutral": {
+              "$ref": "#/$defs/roi"
+            },
+            "witness": {
+              "$ref": "#/$defs/roi"
+            },
+            "white": {
+              "$ref": "#/$defs/roi"
+            },
+            "skin": {
+              "$ref": "#/$defs/roi"
+            }
+          },
+          "additionalProperties": false
+        },
+        "independent_D65_calibration_confirmed": {
+          "const": true
+        },
+        "calibration_evidence_sha256": {
+          "$ref": "#/$defs/sha"
+        },
+        "targets": {
+          "type": "object",
+          "required": [
+            "neutral_Lstar",
+            "witness_Lstar"
+          ],
+          "properties": {
+            "neutral_Lstar": {
+              "type": "number",
+              "minimum": 15,
+              "maximum": 96
+            },
+            "witness_Lstar": {
+              "type": "number",
+              "minimum": 15,
+              "maximum": 96
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "calibration": {
+      "type": "object",
+      "required": [
+        "schema",
+        "policy",
+        "camera_key",
+        "camera_profile_sha256",
+        "base_recipe_sha256",
+        "light_block_id",
+        "icc_sha256",
+        "geometry",
+        "orientation",
+        "reference_sha256",
+        "reference_context_sha256",
+        "calibration_evidence_sha256",
+        "authority_receipt_sha256",
+        "reference_linear_rgb",
+        "targets",
+        "display_linear_gains",
+        "lut_sha256",
+        "reference_quality",
+        "can_release",
+        "auto_apply",
+        "receipt_sha256"
+      ],
+      "properties": {
+        "schema": {
+          "const": "unit.camera.preview-calibration/1"
+        },
+        "policy": {
+          "const": "fixed-display-srgb-v1"
+        },
+        "can_release": {
+          "const": false
+        },
+        "auto_apply": {
+          "const": false
+        },
+        "display_linear_gains": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 2
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "camera_key": {
+          "$ref": "#/$defs/id"
+        },
+        "camera_profile_sha256": {
+          "$ref": "#/$defs/sha"
+        },
+        "base_recipe_sha256": {
+          "$ref": "#/$defs/sha"
+        },
+        "light_block_id": {
+          "$ref": "#/$defs/id"
+        },
+        "icc_sha256": {
+          "$ref": "#/$defs/sha"
+        },
+        "geometry": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "orientation": {
+          "const": 1
+        },
+        "reference_sha256": {
+          "$ref": "#/$defs/sha"
+        },
+        "authority_receipt_sha256": {
+          "$ref": "#/$defs/sha"
+        },
+        "reference_context_sha256": {
+          "$ref": "#/$defs/sha"
+        },
+        "calibration_evidence_sha256": {
+          "$ref": "#/$defs/sha"
+        },
+        "lut_sha256": {
+          "$ref": "#/$defs/sha"
+        },
+        "receipt_sha256": {
+          "$ref": "#/$defs/sha"
+        }
+      }
+    }
+  }
+}
