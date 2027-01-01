@@ -1,0 +1,32 @@
+Sony ILCE-7RM2 bounded 59.56
+Sony ILCE-7RM2 read_all 148.47
+Sony ILCE-7RM2 libraw_thumbnail 53.34
+Sony ILCE-7RM2 full_ahd 4390.93
+Sony ILCE-7RM3 bounded 41.49
+Sony ILCE-7RM3 read_all 54.89
+Sony ILCE-7RM3 libraw_thumbnail 45.21
+Sony ILCE-7RM3 full_ahd 3639.96
+Sony ILCE-7M2 bounded 42.67
+Sony ILCE-7M2 read_all 42.73
+Sony ILCE-7M2 libraw_thumbnail 41.95
+Sony ILCE-7M2 full_ahd 2131.98
+Sony ILCE-7S bounded 43.88
+Sony ILCE-7S read_all 48.36
+Sony ILCE-7S libraw_thumbnail 44.19
+Sony ILCE-7S full_ahd 1087.05
+Sony ILCE-7 bounded 49.86
+Sony ILCE-7 read_all 43.28
+Sony ILCE-7 libraw_thumbnail 53.38
+Sony ILCE-7 full_ahd 2508.3
+batch 1 bounded exact 1 wall 42.457812
+batch 1 read_all exact 1 wall 48.895178
+batch 1 libraw_thumbnail exact 1 wall 40.80941
+batch 10 bounded exact 10 wall 404.189261
+batch 10 read_all exact 10 wall 454.481436
+batch 10 libraw_thumbnail exact 10 wall 414.407069
+batch 20 bounded exact 20 wall 915.008679
+batch 20 read_all exact 20 wall 894.704874
+batch 20 libraw_thumbnail exact 20 wall 875.645191
+batch 100 bounded exact 100 wall 4374.198107
+batch 100 read_all exact 100 wall 4649.920053
+batch 100 libraw_thumbnail exact 100 wall 4277.709623
