@@ -1,0 +1,972 @@
+{
+  "unit_tests_passed": 12,
+  "version": 1,
+  "scope": "synthetic metadata-only; independent opaque mock remote payload readback, no actual JPEG/RAW or identity",
+  "runtime": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "co_load": "shared cloud CPU; serial process nice 15; no hardware/mobile/LTE measurements",
+  "timing_boundary": "reconcile only; separate SQLite WAL FULL prepare transaction; fixture creation, external truth generation, setup and reopen excluded",
+  "runs": [
+    {
+      "capture_count": 1,
+      "unique_capture_records_across_runs": 5,
+      "run_count": 5,
+      "expected_refs_per_run": 1,
+      "oracle_refs_exact": 5,
+      "validator_ms": [
+        0.12294,
+        0.174656,
+        0.104974,
+        0.103872,
+        0.17669
+      ],
+      "validator_p50_ms": 0.12294,
+      "validator_p95_ms": 0.17669,
+      "sqlite_full_commit_ms": [
+        0.173926,
+        0.158082,
+        0.155759,
+        0.179243,
+        0.143171
+      ],
+      "sqlite_full_commit_p50_ms": 0.158082,
+      "sqlite_full_commit_p95_ms": 0.179243,
+      "exceptions_clean": 0
+    },
+    {
+      "capture_count": 10,
+      "unique_capture_records_across_runs": 50,
+      "run_count": 5,
+      "expected_refs_per_run": 5,
+      "oracle_refs_exact": 25,
+      "validator_ms": [
+        0.287622,
+        0.470571,
+        0.250487,
+        0.251119,
+        0.355582
+      ],
+      "validator_p50_ms": 0.287622,
+      "validator_p95_ms": 0.470571,
+      "sqlite_full_commit_ms": [
+        0.41595,
+        0.301733,
+        0.296495,
+        0.29305,
+        0.296495
+      ],
+      "sqlite_full_commit_p50_ms": 0.296495,
+      "sqlite_full_commit_p95_ms": 0.41595,
+      "exceptions_clean": 0
+    },
+    {
+      "capture_count": 20,
+      "unique_capture_records_across_runs": 100,
+      "run_count": 5,
+      "expected_refs_per_run": 5,
+      "oracle_refs_exact": 25,
+      "validator_ms": [
+        0.482959,
+        0.304337,
+        0.332968,
+        0.302754,
+        0.301673
+      ],
+      "validator_p50_ms": 0.304337,
+      "validator_p95_ms": 0.482959,
+      "sqlite_full_commit_ms": [
+        1.014959,
+        0.404243,
+        0.405325,
+        0.504701,
+        0.358436
+      ],
+      "sqlite_full_commit_p50_ms": 0.405325,
+      "sqlite_full_commit_p95_ms": 1.014959,
+      "exceptions_clean": 0
+    },
+    {
+      "capture_count": 100,
+      "unique_capture_records_across_runs": 500,
+      "run_count": 5,
+      "expected_refs_per_run": 29,
+      "oracle_refs_exact": 145,
+      "validator_ms": [
+        1.265386,
+        1.283072,
+        1.225478,
+        1.353476,
+        1.431681
+      ],
+      "validator_p50_ms": 1.283072,
+      "validator_p95_ms": 1.431681,
+      "sqlite_full_commit_ms": [
+        1.402147,
+        1.399834,
+        1.47954,
+        2.229901,
+        1.470718
+      ],
+      "sqlite_full_commit_p50_ms": 1.470718,
+      "sqlite_full_commit_p95_ms": 2.229901,
+      "exceptions_clean": 0
+    },
+    {
+      "capture_count": 600,
+      "unique_capture_records_across_runs": 3000,
+      "run_count": 5,
+      "expected_refs_per_run": 179,
+      "oracle_refs_exact": 895,
+      "validator_ms": [
+        8.408627,
+        27.385949,
+        7.889615,
+        7.397483,
+        9.80768
+      ],
+      "validator_p50_ms": 8.408627,
+      "validator_p95_ms": 27.385949,
+      "sqlite_full_commit_ms": [
+        8.253779,
+        14.548395,
+        9.150505,
+        7.814635,
+        14.999616
+      ],
+      "sqlite_full_commit_p50_ms": 9.150505,
+      "sqlite_full_commit_p95_ms": 14.999616,
+      "exceptions_clean": 0
+    },
+    {
+      "capture_count": 1000,
+      "unique_capture_records_across_runs": 5000,
+      "run_count": 5,
+      "expected_refs_per_run": 299,
+      "oracle_refs_exact": 1495,
+      "validator_ms": [
+        14.602213,
+        13.464174,
+        11.942641,
+        12.667415,
+        12.210264
+      ],
+      "validator_p50_ms": 12.667415,
+      "validator_p95_ms": 14.602213,
+      "sqlite_full_commit_ms": [
+        14.232772,
+        14.049511,
+        13.048905,
+        12.575789,
+        13.978268
+      ],
+      "sqlite_full_commit_p50_ms": 13.978268,
+      "sqlite_full_commit_p95_ms": 14.232772,
+      "exceptions_clean": 0
+    }
+  ],
+  "faults": [
+    {
+      "seed": 1,
+      "fault": "wrong_association",
+      "expected": "CAPTURE_AUTHORITY_MISMATCH",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 1,
+      "fault": "coordinated_wrong_association",
+      "expected": "SESSION_AUTHORITY_MISMATCH",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 1,
+      "fault": "duplicate_capture",
+      "expected": "CAPTURE_DUPLICATE",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 1,
+      "fault": "duplicate_source",
+      "expected": "CAPTURE_SOURCE_DUPLICATE_OR_INVALID",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 1,
+      "fault": "three_not_distinct",
+      "expected": "SELECTION_COUNT_OR_ASSOCIATION",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 1,
+      "fault": "main_foreign",
+      "expected": "SELECTION_MAIN_MISSING_OR_FOREIGN",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 1,
+      "fault": "stale_roster",
+      "expected": "ROSTER_REVISION_STALE_OR_UNVERIFIED",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 1,
+      "fault": "missing_group",
+      "expected": "REQUIRED_CELL_SELECTION_MISSING",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 1,
+      "fault": "portrait_landscape",
+      "expected": "CATEGORY_ORIENTATION_MISMATCH",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 1,
+      "fault": "group_vertical",
+      "expected": "CATEGORY_ORIENTATION_MISMATCH",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 1,
+      "fault": "group_membership",
+      "expected": "GROUP_MEMBERSHIP_MISMATCH",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 1,
+      "fault": "absent_capture",
+      "expected": "SESSION_ASSOCIATION_UNVERIFIED",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 1,
+      "fault": "consent_denied",
+      "expected": "CONSENT_DENIED",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 1,
+      "fault": "upload_incomplete",
+      "expected": "REMOTE_RECEIPT_MISSING",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 1,
+      "fault": "receipt_wrong_hash",
+      "expected": "REMOTE_RECEIPT_MISMATCH",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 1,
+      "fault": "remote_readback_changed",
+      "expected": "REMOTE_READBACK_MISSING_OR_MISMATCH",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 1,
+      "fault": "remote_size_changed",
+      "expected": "REMOTE_READBACK_MISSING_OR_MISMATCH",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 1,
+      "fault": "remote_extra",
+      "expected": "UNREFERENCED_REMOTE_OBJECT",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 1,
+      "fault": "unselected_upload",
+      "expected": "UNSELECTED_MASTER_OR_UPLOAD",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 1,
+      "fault": "unverified_master",
+      "expected": "MASTER_RECEIPT_UNVERIFIED_OR_MISMATCH",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 1,
+      "fault": "wrong_generation",
+      "expected": "CAPTURE_AUTHORITY_MISMATCH",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 1,
+      "fault": "unknown_time",
+      "expected": "CAPTURE_TIME_CAMERA_UNVERIFIED",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 1,
+      "fault": "camera_clock_wrong",
+      "expected": "CAPTURE_OUTSIDE_SHOOT",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 1,
+      "fault": "idempotency_key_changed",
+      "expected": "REMOTE_RECEIPT_MISMATCH",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 1,
+      "fault": "foreign_dest",
+      "expected": "DESTINATION_SCOPE_INVALID",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 1,
+      "fault": "duplicate_destination",
+      "expected": "DUPLICATE_DESTINATION",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 1,
+      "fault": "duplicate_output",
+      "expected": "DUPLICATE_OUTPUT_SHA",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 1,
+      "fault": "stale_selection",
+      "expected": "SELECTION_NOT_CONFIRMED_OR_STALE",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 1,
+      "fault": "missing_offset",
+      "expected": "CAPTURE_TIME_CAMERA_UNVERIFIED",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 1,
+      "fault": "not_mock",
+      "expected": "INVALID_VERSION_OR_SCOPE",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 1,
+      "fault": "malformed",
+      "expected": "MASTER_RECEIPT_UNVERIFIED_OR_MISMATCH",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 1,
+      "fault": "master_source_swapped",
+      "expected": "MASTER_RECEIPT_UNVERIFIED_OR_MISMATCH",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 1,
+      "fault": "malformed_claim",
+      "expected": "REMOTE_RECEIPT_MISMATCH",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 1,
+      "fault": "authority_missing",
+      "expected": "CAPTURE_AUTHORITY_MISMATCH",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 1,
+      "fault": "foreign_policy",
+      "expected": "REMOTE_RECEIPT_MISMATCH",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 1,
+      "fault": "remote_foreign_account",
+      "expected": "REMOTE_READBACK_MISSING_OR_MISMATCH",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 1,
+      "fault": "wrong_approved_recipe",
+      "expected": "MASTER_RECEIPT_UNVERIFIED_OR_MISMATCH",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 1,
+      "fault": "stale_receipt_roster",
+      "expected": "REMOTE_RECEIPT_MISMATCH",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 2,
+      "fault": "wrong_association",
+      "expected": "CAPTURE_AUTHORITY_MISMATCH",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 2,
+      "fault": "coordinated_wrong_association",
+      "expected": "SESSION_AUTHORITY_MISMATCH",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 2,
+      "fault": "duplicate_capture",
+      "expected": "CAPTURE_DUPLICATE",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 2,
+      "fault": "duplicate_source",
+      "expected": "CAPTURE_SOURCE_DUPLICATE_OR_INVALID",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 2,
+      "fault": "three_not_distinct",
+      "expected": "SELECTION_COUNT_OR_ASSOCIATION",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 2,
+      "fault": "main_foreign",
+      "expected": "SELECTION_MAIN_MISSING_OR_FOREIGN",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 2,
+      "fault": "stale_roster",
+      "expected": "ROSTER_REVISION_STALE_OR_UNVERIFIED",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 2,
+      "fault": "missing_group",
+      "expected": "REQUIRED_CELL_SELECTION_MISSING",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 2,
+      "fault": "portrait_landscape",
+      "expected": "CATEGORY_ORIENTATION_MISMATCH",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 2,
+      "fault": "group_vertical",
+      "expected": "CATEGORY_ORIENTATION_MISMATCH",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 2,
+      "fault": "group_membership",
+      "expected": "GROUP_MEMBERSHIP_MISMATCH",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 2,
+      "fault": "absent_capture",
+      "expected": "SESSION_ASSOCIATION_UNVERIFIED",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 2,
+      "fault": "consent_denied",
+      "expected": "CONSENT_DENIED",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 2,
+      "fault": "upload_incomplete",
+      "expected": "REMOTE_RECEIPT_MISSING",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 2,
+      "fault": "receipt_wrong_hash",
+      "expected": "REMOTE_RECEIPT_MISMATCH",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 2,
+      "fault": "remote_readback_changed",
+      "expected": "REMOTE_READBACK_MISSING_OR_MISMATCH",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 2,
+      "fault": "remote_size_changed",
+      "expected": "REMOTE_READBACK_MISSING_OR_MISMATCH",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 2,
+      "fault": "remote_extra",
+      "expected": "UNREFERENCED_REMOTE_OBJECT",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 2,
+      "fault": "unselected_upload",
+      "expected": "UNSELECTED_MASTER_OR_UPLOAD",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 2,
+      "fault": "unverified_master",
+      "expected": "MASTER_RECEIPT_UNVERIFIED_OR_MISMATCH",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 2,
+      "fault": "wrong_generation",
+      "expected": "CAPTURE_AUTHORITY_MISMATCH",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 2,
+      "fault": "unknown_time",
+      "expected": "CAPTURE_TIME_CAMERA_UNVERIFIED",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 2,
+      "fault": "camera_clock_wrong",
+      "expected": "CAPTURE_OUTSIDE_SHOOT",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 2,
+      "fault": "idempotency_key_changed",
+      "expected": "REMOTE_RECEIPT_MISMATCH",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 2,
+      "fault": "foreign_dest",
+      "expected": "DESTINATION_SCOPE_INVALID",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 2,
+      "fault": "duplicate_destination",
+      "expected": "DUPLICATE_DESTINATION",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 2,
+      "fault": "duplicate_output",
+      "expected": "DUPLICATE_OUTPUT_SHA",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 2,
+      "fault": "stale_selection",
+      "expected": "SELECTION_NOT_CONFIRMED_OR_STALE",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 2,
+      "fault": "missing_offset",
+      "expected": "CAPTURE_TIME_CAMERA_UNVERIFIED",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 2,
+      "fault": "not_mock",
+      "expected": "INVALID_VERSION_OR_SCOPE",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 2,
+      "fault": "malformed",
+      "expected": "MASTER_RECEIPT_UNVERIFIED_OR_MISMATCH",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 2,
+      "fault": "master_source_swapped",
+      "expected": "MASTER_RECEIPT_UNVERIFIED_OR_MISMATCH",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 2,
+      "fault": "malformed_claim",
+      "expected": "REMOTE_RECEIPT_MISMATCH",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 2,
+      "fault": "authority_missing",
+      "expected": "CAPTURE_AUTHORITY_MISMATCH",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 2,
+      "fault": "foreign_policy",
+      "expected": "REMOTE_RECEIPT_MISMATCH",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 2,
+      "fault": "remote_foreign_account",
+      "expected": "REMOTE_READBACK_MISSING_OR_MISMATCH",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 2,
+      "fault": "wrong_approved_recipe",
+      "expected": "MASTER_RECEIPT_UNVERIFIED_OR_MISMATCH",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 2,
+      "fault": "stale_receipt_roster",
+      "expected": "REMOTE_RECEIPT_MISMATCH",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 3,
+      "fault": "wrong_association",
+      "expected": "CAPTURE_AUTHORITY_MISMATCH",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 3,
+      "fault": "coordinated_wrong_association",
+      "expected": "SESSION_AUTHORITY_MISMATCH",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 3,
+      "fault": "duplicate_capture",
+      "expected": "CAPTURE_DUPLICATE",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 3,
+      "fault": "duplicate_source",
+      "expected": "CAPTURE_SOURCE_DUPLICATE_OR_INVALID",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 3,
+      "fault": "three_not_distinct",
+      "expected": "SELECTION_COUNT_OR_ASSOCIATION",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 3,
+      "fault": "main_foreign",
+      "expected": "SELECTION_MAIN_MISSING_OR_FOREIGN",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 3,
+      "fault": "stale_roster",
+      "expected": "ROSTER_REVISION_STALE_OR_UNVERIFIED",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 3,
+      "fault": "missing_group",
+      "expected": "REQUIRED_CELL_SELECTION_MISSING",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 3,
+      "fault": "portrait_landscape",
+      "expected": "CATEGORY_ORIENTATION_MISMATCH",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 3,
+      "fault": "group_vertical",
+      "expected": "CATEGORY_ORIENTATION_MISMATCH",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 3,
+      "fault": "group_membership",
+      "expected": "GROUP_MEMBERSHIP_MISMATCH",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 3,
+      "fault": "absent_capture",
+      "expected": "SESSION_ASSOCIATION_UNVERIFIED",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 3,
+      "fault": "consent_denied",
+      "expected": "CONSENT_DENIED",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 3,
+      "fault": "upload_incomplete",
+      "expected": "REMOTE_RECEIPT_MISSING",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 3,
+      "fault": "receipt_wrong_hash",
+      "expected": "REMOTE_RECEIPT_MISMATCH",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 3,
+      "fault": "remote_readback_changed",
+      "expected": "REMOTE_READBACK_MISSING_OR_MISMATCH",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 3,
+      "fault": "remote_size_changed",
+      "expected": "REMOTE_READBACK_MISSING_OR_MISMATCH",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 3,
+      "fault": "remote_extra",
+      "expected": "UNREFERENCED_REMOTE_OBJECT",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 3,
+      "fault": "unselected_upload",
+      "expected": "UNSELECTED_MASTER_OR_UPLOAD",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 3,
+      "fault": "unverified_master",
+      "expected": "MASTER_RECEIPT_UNVERIFIED_OR_MISMATCH",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 3,
+      "fault": "wrong_generation",
+      "expected": "CAPTURE_AUTHORITY_MISMATCH",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 3,
+      "fault": "unknown_time",
+      "expected": "CAPTURE_TIME_CAMERA_UNVERIFIED",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 3,
+      "fault": "camera_clock_wrong",
+      "expected": "CAPTURE_OUTSIDE_SHOOT",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 3,
+      "fault": "idempotency_key_changed",
+      "expected": "REMOTE_RECEIPT_MISMATCH",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 3,
+      "fault": "foreign_dest",
+      "expected": "DESTINATION_SCOPE_INVALID",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 3,
+      "fault": "duplicate_destination",
+      "expected": "DUPLICATE_DESTINATION",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 3,
+      "fault": "duplicate_output",
+      "expected": "DUPLICATE_OUTPUT_SHA",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 3,
+      "fault": "stale_selection",
+      "expected": "SELECTION_NOT_CONFIRMED_OR_STALE",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 3,
+      "fault": "missing_offset",
+      "expected": "CAPTURE_TIME_CAMERA_UNVERIFIED",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 3,
+      "fault": "not_mock",
+      "expected": "INVALID_VERSION_OR_SCOPE",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 3,
+      "fault": "malformed",
+      "expected": "MASTER_RECEIPT_UNVERIFIED_OR_MISMATCH",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 3,
+      "fault": "master_source_swapped",
+      "expected": "MASTER_RECEIPT_UNVERIFIED_OR_MISMATCH",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 3,
+      "fault": "malformed_claim",
+      "expected": "REMOTE_RECEIPT_MISMATCH",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 3,
+      "fault": "authority_missing",
+      "expected": "CAPTURE_AUTHORITY_MISMATCH",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 3,
+      "fault": "foreign_policy",
+      "expected": "REMOTE_RECEIPT_MISMATCH",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 3,
+      "fault": "remote_foreign_account",
+      "expected": "REMOTE_READBACK_MISSING_OR_MISMATCH",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 3,
+      "fault": "wrong_approved_recipe",
+      "expected": "MASTER_RECEIPT_UNVERIFIED_OR_MISMATCH",
+      "held": true,
+      "draft_count": 0
+    },
+    {
+      "seed": 3,
+      "fault": "stale_receipt_roster",
+      "expected": "REMOTE_RECEIPT_MISMATCH",
+      "held": true,
+      "draft_count": 0
+    }
+  ],
+  "faults_held": 114,
+  "human_postprocess_seconds": null,
+  "external_submit_allowed": false,
+  "native_portal": "HOLD",
+  "sqlite_version": "3.55.0"
+}
