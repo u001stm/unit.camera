@@ -628,5 +628,5 @@ if __name__ == "__main__":
             result = run(Path(d), browser)
             browser.close()
     result["ms"] = clock
-    Path("result.json").write_text(json.dumps(result, indent=2) + "\n")
+    Path("replay.json").write_text(json.dumps(result, indent=2) + "\n")
     print(result["draft"]["state"], clock)
