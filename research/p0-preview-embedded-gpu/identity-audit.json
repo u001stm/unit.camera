@@ -1,0 +1,102 @@
+[
+  {
+    "sha": "a606ebf1dcc6704f03f2966326c60a87dd6bdb3704464b3897c10349a10d3a19",
+    "camera": "Sony ILCE-7RM2",
+    "tiff_model": "ILCE-7RM2",
+    "tiff_model_match": true,
+    "tiff_orientation": 1,
+    "tiff_capture_date_present": true,
+    "direct": {
+      "model": null,
+      "orientation": null,
+      "capture_date_present": false,
+      "icc": false
+    },
+    "libraw_wrapped": {
+      "model": "ILCE-7RM2",
+      "orientation": 1,
+      "capture_date_present": false,
+      "icc": false
+    }
+  },
+  {
+    "sha": "f1caa23068f7352abf883f249851e0011abc25fc7c24a5251f2e641f9da70761",
+    "camera": "Sony ILCE-7RM3",
+    "tiff_model": "ILCE-7RM3",
+    "tiff_model_match": true,
+    "tiff_orientation": 1,
+    "tiff_capture_date_present": true,
+    "direct": {
+      "model": null,
+      "orientation": null,
+      "capture_date_present": false,
+      "icc": false
+    },
+    "libraw_wrapped": {
+      "model": "ILCE-7RM3",
+      "orientation": 1,
+      "capture_date_present": false,
+      "icc": false
+    }
+  },
+  {
+    "sha": "c9a827adf0cd6fd14e47b1d6400c87ecc3e558642831e1ba34e310426ce01fd8",
+    "camera": "Sony ILCE-7M2",
+    "tiff_model": "ILCE-7M2",
+    "tiff_model_match": true,
+    "tiff_orientation": 1,
+    "tiff_capture_date_present": true,
+    "direct": {
+      "model": null,
+      "orientation": null,
+      "capture_date_present": false,
+      "icc": false
+    },
+    "libraw_wrapped": {
+      "model": "ILCE-7M2",
+      "orientation": 1,
+      "capture_date_present": false,
+      "icc": false
+    }
+  },
+  {
+    "sha": "7cc338a0abc8fdad32d61006f1f8f412297b93e040c7efba572eb2bd8f8e8be2",
+    "camera": "Sony ILCE-7S",
+    "tiff_model": "ILCE-7S",
+    "tiff_model_match": true,
+    "tiff_orientation": 1,
+    "tiff_capture_date_present": true,
+    "direct": {
+      "model": null,
+      "orientation": null,
+      "capture_date_present": false,
+      "icc": false
+    },
+    "libraw_wrapped": {
+      "model": "ILCE-7S",
+      "orientation": 1,
+      "capture_date_present": false,
+      "icc": false
+    }
+  },
+  {
+    "sha": "c242df04d4a0e246130600e102371d4aea2e7eeac35c1e65c4757191dcb7cd33",
+    "camera": "Sony ILCE-7",
+    "tiff_model": "ILCE-7",
+    "tiff_model_match": true,
+    "tiff_orientation": 1,
+    "tiff_capture_date_present": true,
+    "direct": {
+      "model": null,
+      "orientation": null,
+      "capture_date_present": false,
+      "icc": false
+    },
+    "libraw_wrapped": {
+      "model": "ILCE-7",
+      "orientation": 1,
+      "capture_date_present": false,
+      "icc": false
+    }
+  }
+]
