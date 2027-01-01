@@ -1,0 +1,710 @@
+{
+  "roster": {
+    "version": 1,
+    "mock": true,
+    "order": "mockorder-1001",
+    "shoot": "mock-shoot",
+    "start": "2027-01-01T08:30:00+03:00",
+    "end": "2027-01-01T12:30:00+03:00",
+    "cameras": [
+      "mock-camera"
+    ],
+    "rules": {
+      "portrait": {
+        "subject": "student",
+        "orientation": "portrait",
+        "count": 3,
+        "selection_3_1": true
+      },
+      "teacher": {
+        "subject": "teacher",
+        "orientation": "portrait",
+        "count": 1,
+        "selection_3_1": false
+      },
+      "class_group": {
+        "subject": "group",
+        "orientation": "landscape",
+        "count": 1,
+        "selection_3_1": false
+      }
+    },
+    "people": [
+      {
+        "id": "pupil-0",
+        "role": "student",
+        "status": "present",
+        "categories": [
+          "portrait"
+        ]
+      },
+      {
+        "id": "teacher-0",
+        "role": "teacher",
+        "status": "present",
+        "categories": [
+          "teacher"
+        ]
+      },
+      {
+        "id": "absent-0",
+        "role": "student",
+        "status": "absent",
+        "categories": []
+      }
+    ],
+    "groups": [
+      {
+        "id": "group-0",
+        "category": "class_group",
+        "members": [
+          "pupil-0"
+        ]
+      }
+    ],
+    "destination_scope": {
+      "provider": "mock-yandex",
+      "prefix": "disk:/mock-unit/mockorder-1001/",
+      "account": "fixture-account",
+      "policy_revision": "fixture-policy-v1",
+      "approval_id": "fixture-consent-v1"
+    },
+    "revision": "440a0bf58a618396b36b817c28755e24e7498b3ed456c9ab43c002df809b57af"
+  },
+  "manifest": {
+    "version": 1,
+    "mock": true,
+    "order": "mockorder-1001",
+    "shoot": "mock-shoot",
+    "roster_revision": "440a0bf58a618396b36b817c28755e24e7498b3ed456c9ab43c002df809b57af",
+    "sessions": [
+      {
+        "id": "session-0",
+        "subject_id": "pupil-0",
+        "category": "portrait",
+        "order": "mockorder-1001",
+        "shoot": "mock-shoot",
+        "roster_revision": "440a0bf58a618396b36b817c28755e24e7498b3ed456c9ab43c002df809b57af",
+        "confirmed": true
+      },
+      {
+        "id": "session-1",
+        "subject_id": "teacher-0",
+        "category": "teacher",
+        "order": "mockorder-1001",
+        "shoot": "mock-shoot",
+        "roster_revision": "440a0bf58a618396b36b817c28755e24e7498b3ed456c9ab43c002df809b57af",
+        "confirmed": true
+      },
+      {
+        "id": "session-2",
+        "subject_id": "group-0",
+        "category": "class_group",
+        "order": "mockorder-1001",
+        "shoot": "mock-shoot",
+        "roster_revision": "440a0bf58a618396b36b817c28755e24e7498b3ed456c9ab43c002df809b57af",
+        "confirmed": true,
+        "members": [
+          "pupil-0"
+        ]
+      }
+    ],
+    "captures": [
+      {
+        "version": 1,
+        "capture_id": "capture-0",
+        "source_session_id": "session-0",
+        "source_sha": "c13fa9d1cd05d572241b323596a8a58a686a938672234c974858d1c4dc6f8f27",
+        "source_binding_verified": true,
+        "generation": "generation-1",
+        "camera": "mock-camera",
+        "capture_time": "2027-01-01T09:00:00+03:00"
+      },
+      {
+        "version": 1,
+        "capture_id": "capture-1",
+        "source_session_id": "session-0",
+        "source_sha": "345443a0f0dbf01b6e3eda7db9b7f22ad0d8f20456b6563b0f2ae6c3d97ea888",
+        "source_binding_verified": true,
+        "generation": "generation-1",
+        "camera": "mock-camera",
+        "capture_time": "2027-01-01T09:00:00+03:00"
+      },
+      {
+        "version": 1,
+        "capture_id": "capture-2",
+        "source_session_id": "session-0",
+        "source_sha": "9a416699f23e3e93fa5af056b48459cd27e6be793ece6949479677aede566d3d",
+        "source_binding_verified": true,
+        "generation": "generation-1",
+        "camera": "mock-camera",
+        "capture_time": "2027-01-01T09:00:00+03:00"
+      },
+      {
+        "version": 1,
+        "capture_id": "capture-3",
+        "source_session_id": "session-0",
+        "source_sha": "9da226fcca5f007537e9a644df289fe9027d5449eba31a23a3abd8ea9c22c962",
+        "source_binding_verified": true,
+        "generation": "generation-1",
+        "camera": "mock-camera",
+        "capture_time": "2027-01-01T09:00:00+03:00"
+      },
+      {
+        "version": 1,
+        "capture_id": "capture-4",
+        "source_session_id": "session-0",
+        "source_sha": "5b587e4ea5a1c546d8c457417ccf9b726e187e5f08087a7b7c88ebfaa19f7330",
+        "source_binding_verified": true,
+        "generation": "generation-1",
+        "camera": "mock-camera",
+        "capture_time": "2027-01-01T09:00:00+03:00"
+      },
+      {
+        "version": 1,
+        "capture_id": "capture-5",
+        "source_session_id": "session-0",
+        "source_sha": "7eab5aa00b4b06790790523e4ea4c62781e217944757c20924affc5919dbeb7c",
+        "source_binding_verified": true,
+        "generation": "generation-1",
+        "camera": "mock-camera",
+        "capture_time": "2027-01-01T09:00:00+03:00"
+      },
+      {
+        "version": 1,
+        "capture_id": "capture-6",
+        "source_session_id": "session-0",
+        "source_sha": "9cf06501f7614b60c45cf3c8706c8704bf776983826a2320afc6d5957272c22d",
+        "source_binding_verified": true,
+        "generation": "generation-1",
+        "camera": "mock-camera",
+        "capture_time": "2027-01-01T09:00:00+03:00"
+      },
+      {
+        "version": 1,
+        "capture_id": "capture-7",
+        "source_session_id": "session-0",
+        "source_sha": "0318d5a905bb6cb175a201dbe7d4b7fbf5d44dbb360beb152890a6fd5bd64e3e",
+        "source_binding_verified": true,
+        "generation": "generation-1",
+        "camera": "mock-camera",
+        "capture_time": "2027-01-01T09:00:00+03:00"
+      },
+      {
+        "version": 1,
+        "capture_id": "capture-8",
+        "source_session_id": "session-1",
+        "source_sha": "f740e55aaba055e06ec201dfcf6612ed5870c3d07ccacc9ceec1947f6d69b669",
+        "source_binding_verified": true,
+        "generation": "generation-1",
+        "camera": "mock-camera",
+        "capture_time": "2027-01-01T09:00:00+03:00"
+      },
+      {
+        "version": 1,
+        "capture_id": "capture-9",
+        "source_session_id": "session-2",
+        "source_sha": "d304fcf483e7193133c6fb92d56685674af66927db23248db3ad297994280025",
+        "source_binding_verified": true,
+        "generation": "generation-1",
+        "camera": "mock-camera",
+        "capture_time": "2027-01-01T09:00:00+03:00"
+      }
+    ],
+    "selections": [
+      {
+        "source_session_id": "session-0",
+        "capture_ids": [
+          "capture-0",
+          "capture-1",
+          "capture-2"
+        ],
+        "main": "capture-0",
+        "confirmed": true,
+        "roster_revision": "440a0bf58a618396b36b817c28755e24e7498b3ed456c9ab43c002df809b57af"
+      },
+      {
+        "source_session_id": "session-1",
+        "capture_ids": [
+          "capture-8"
+        ],
+        "main": null,
+        "confirmed": true,
+        "roster_revision": "440a0bf58a618396b36b817c28755e24e7498b3ed456c9ab43c002df809b57af"
+      },
+      {
+        "source_session_id": "session-2",
+        "capture_ids": [
+          "capture-9"
+        ],
+        "main": null,
+        "confirmed": true,
+        "roster_revision": "440a0bf58a618396b36b817c28755e24e7498b3ed456c9ab43c002df809b57af"
+      }
+    ],
+    "masters": [
+      {
+        "version": 1,
+        "mock": true,
+        "capture_id": "capture-0",
+        "source_session_id": "session-0",
+        "source_sha": "c13fa9d1cd05d572241b323596a8a58a686a938672234c974858d1c4dc6f8f27",
+        "output_sha": "6e4e8b6544c29fad3fd62bb28fc7fe85777af05fc6bb9e2e810a942b7f0df993",
+        "recipe": "af915f2051962836b02a71f23d75eaa0bf56218fdc37987f8175ca418bb96d7f",
+        "pixel_sha": "0229ab4c51271e602f6e9fab7ee7e5709a222672c14e7835a7b8a4e884321efc",
+        "icc_sha": "1e9735e6f157a2396619e80631d2c166c9babd6fb38b19bc3bffd057807b9187",
+        "roster_revision": "440a0bf58a618396b36b817c28755e24e7498b3ed456c9ab43c002df809b57af",
+        "state": "VERIFIED",
+        "quality_state": "VERIFIED",
+        "bytes": 40,
+        "dimensions": [
+          3333,
+          5000
+        ],
+        "orientation": 1,
+        "source_verified": true,
+        "capture_metadata_verified": true,
+        "full_decode_verified": true
+      },
+      {
+        "version": 1,
+        "mock": true,
+        "capture_id": "capture-1",
+        "source_session_id": "session-0",
+        "source_sha": "345443a0f0dbf01b6e3eda7db9b7f22ad0d8f20456b6563b0f2ae6c3d97ea888",
+        "output_sha": "74e3c963b1f2e204b0b900acf18e6dcb312fde56064d2159f9277ee7f5d36718",
+        "recipe": "af915f2051962836b02a71f23d75eaa0bf56218fdc37987f8175ca418bb96d7f",
+        "pixel_sha": "299e7565ab9bc5dc91b5fbfc7c0b3a1d3fdba771a9518598f812c976f8977363",
+        "icc_sha": "1e9735e6f157a2396619e80631d2c166c9babd6fb38b19bc3bffd057807b9187",
+        "roster_revision": "440a0bf58a618396b36b817c28755e24e7498b3ed456c9ab43c002df809b57af",
+        "state": "VERIFIED",
+        "quality_state": "VERIFIED",
+        "bytes": 40,
+        "dimensions": [
+          3333,
+          5000
+        ],
+        "orientation": 1,
+        "source_verified": true,
+        "capture_metadata_verified": true,
+        "full_decode_verified": true
+      },
+      {
+        "version": 1,
+        "mock": true,
+        "capture_id": "capture-2",
+        "source_session_id": "session-0",
+        "source_sha": "9a416699f23e3e93fa5af056b48459cd27e6be793ece6949479677aede566d3d",
+        "output_sha": "875469d96f1ff746debde17e737382084fef6d447fa845ef365448b6d0fe2588",
+        "recipe": "af915f2051962836b02a71f23d75eaa0bf56218fdc37987f8175ca418bb96d7f",
+        "pixel_sha": "abb338d3bf6e81cf6147db065b98e031a01daaa9cc02eccf387317ce187b15ab",
+        "icc_sha": "1e9735e6f157a2396619e80631d2c166c9babd6fb38b19bc3bffd057807b9187",
+        "roster_revision": "440a0bf58a618396b36b817c28755e24e7498b3ed456c9ab43c002df809b57af",
+        "state": "VERIFIED",
+        "quality_state": "VERIFIED",
+        "bytes": 40,
+        "dimensions": [
+          3333,
+          5000
+        ],
+        "orientation": 1,
+        "source_verified": true,
+        "capture_metadata_verified": true,
+        "full_decode_verified": true
+      },
+      {
+        "version": 1,
+        "mock": true,
+        "capture_id": "capture-8",
+        "source_session_id": "session-1",
+        "source_sha": "f740e55aaba055e06ec201dfcf6612ed5870c3d07ccacc9ceec1947f6d69b669",
+        "output_sha": "66ff751824f06087d7d09abf4c53065534ffd3f979002db3d0e9cc1c7a54a511",
+        "recipe": "af915f2051962836b02a71f23d75eaa0bf56218fdc37987f8175ca418bb96d7f",
+        "pixel_sha": "281d2e477ee749cf938f7e2c394190811164a560113ae2195252f78b31909042",
+        "icc_sha": "1e9735e6f157a2396619e80631d2c166c9babd6fb38b19bc3bffd057807b9187",
+        "roster_revision": "440a0bf58a618396b36b817c28755e24e7498b3ed456c9ab43c002df809b57af",
+        "state": "VERIFIED",
+        "quality_state": "VERIFIED",
+        "bytes": 40,
+        "dimensions": [
+          3333,
+          5000
+        ],
+        "orientation": 1,
+        "source_verified": true,
+        "capture_metadata_verified": true,
+        "full_decode_verified": true
+      },
+      {
+        "version": 1,
+        "mock": true,
+        "capture_id": "capture-9",
+        "source_session_id": "session-2",
+        "source_sha": "d304fcf483e7193133c6fb92d56685674af66927db23248db3ad297994280025",
+        "output_sha": "690ce3ef40d4aae39a072995ddb73415bc460f0db4d80ab1c032139018caa444",
+        "recipe": "af915f2051962836b02a71f23d75eaa0bf56218fdc37987f8175ca418bb96d7f",
+        "pixel_sha": "436d196bfd7d925442aec02cf19e6b90c1cd93eaaef08deb12a4cb34462e223d",
+        "icc_sha": "1e9735e6f157a2396619e80631d2c166c9babd6fb38b19bc3bffd057807b9187",
+        "roster_revision": "440a0bf58a618396b36b817c28755e24e7498b3ed456c9ab43c002df809b57af",
+        "state": "VERIFIED",
+        "quality_state": "VERIFIED",
+        "bytes": 40,
+        "dimensions": [
+          5000,
+          3333
+        ],
+        "orientation": 1,
+        "source_verified": true,
+        "capture_metadata_verified": true,
+        "full_decode_verified": true
+      }
+    ],
+    "receipts": [
+      {
+        "version": 1,
+        "mock": true,
+        "capture_id": "capture-0",
+        "source_session_id": "session-0",
+        "source_sha": "c13fa9d1cd05d572241b323596a8a58a686a938672234c974858d1c4dc6f8f27",
+        "output_sha": "6e4e8b6544c29fad3fd62bb28fc7fe85777af05fc6bb9e2e810a942b7f0df993",
+        "remote_sha": "6e4e8b6544c29fad3fd62bb28fc7fe85777af05fc6bb9e2e810a942b7f0df993",
+        "bytes": 40,
+        "remote_bytes": 40,
+        "recipe": "af915f2051962836b02a71f23d75eaa0bf56218fdc37987f8175ca418bb96d7f",
+        "path": "disk:/mock-unit/mockorder-1001/session-0/capture-0.jpg",
+        "state": "VERIFIED",
+        "category": "portrait",
+        "roster_revision": "440a0bf58a618396b36b817c28755e24e7498b3ed456c9ab43c002df809b57af",
+        "account": "fixture-account",
+        "policy_revision": "fixture-policy-v1",
+        "approval_id": "fixture-consent-v1",
+        "idempotency_key": "1f36081f7bc14b3fe84d6fbccb988e2331c8122066a6538f3b5794ffb009f665"
+      },
+      {
+        "version": 1,
+        "mock": true,
+        "capture_id": "capture-1",
+        "source_session_id": "session-0",
+        "source_sha": "345443a0f0dbf01b6e3eda7db9b7f22ad0d8f20456b6563b0f2ae6c3d97ea888",
+        "output_sha": "74e3c963b1f2e204b0b900acf18e6dcb312fde56064d2159f9277ee7f5d36718",
+        "remote_sha": "74e3c963b1f2e204b0b900acf18e6dcb312fde56064d2159f9277ee7f5d36718",
+        "bytes": 40,
+        "remote_bytes": 40,
+        "recipe": "af915f2051962836b02a71f23d75eaa0bf56218fdc37987f8175ca418bb96d7f",
+        "path": "disk:/mock-unit/mockorder-1001/session-0/capture-1.jpg",
+        "state": "VERIFIED",
+        "category": "portrait",
+        "roster_revision": "440a0bf58a618396b36b817c28755e24e7498b3ed456c9ab43c002df809b57af",
+        "account": "fixture-account",
+        "policy_revision": "fixture-policy-v1",
+        "approval_id": "fixture-consent-v1",
+        "idempotency_key": "1089ebc2fcc39230171e702fd8e3ed66a643af1aebbbeedbeead74f7ed7925b2"
+      },
+      {
+        "version": 1,
+        "mock": true,
+        "capture_id": "capture-2",
+        "source_session_id": "session-0",
+        "source_sha": "9a416699f23e3e93fa5af056b48459cd27e6be793ece6949479677aede566d3d",
+        "output_sha": "875469d96f1ff746debde17e737382084fef6d447fa845ef365448b6d0fe2588",
+        "remote_sha": "875469d96f1ff746debde17e737382084fef6d447fa845ef365448b6d0fe2588",
+        "bytes": 40,
+        "remote_bytes": 40,
+        "recipe": "af915f2051962836b02a71f23d75eaa0bf56218fdc37987f8175ca418bb96d7f",
+        "path": "disk:/mock-unit/mockorder-1001/session-0/capture-2.jpg",
+        "state": "VERIFIED",
+        "category": "portrait",
+        "roster_revision": "440a0bf58a618396b36b817c28755e24e7498b3ed456c9ab43c002df809b57af",
+        "account": "fixture-account",
+        "policy_revision": "fixture-policy-v1",
+        "approval_id": "fixture-consent-v1",
+        "idempotency_key": "64776018dbd2963173706e6d1fe822e5491270c198e280d75700d268fedab452"
+      },
+      {
+        "version": 1,
+        "mock": true,
+        "capture_id": "capture-8",
+        "source_session_id": "session-1",
+        "source_sha": "f740e55aaba055e06ec201dfcf6612ed5870c3d07ccacc9ceec1947f6d69b669",
+        "output_sha": "66ff751824f06087d7d09abf4c53065534ffd3f979002db3d0e9cc1c7a54a511",
+        "remote_sha": "66ff751824f06087d7d09abf4c53065534ffd3f979002db3d0e9cc1c7a54a511",
+        "bytes": 40,
+        "remote_bytes": 40,
+        "recipe": "af915f2051962836b02a71f23d75eaa0bf56218fdc37987f8175ca418bb96d7f",
+        "path": "disk:/mock-unit/mockorder-1001/session-1/capture-8.jpg",
+        "state": "VERIFIED",
+        "category": "teacher",
+        "roster_revision": "440a0bf58a618396b36b817c28755e24e7498b3ed456c9ab43c002df809b57af",
+        "account": "fixture-account",
+        "policy_revision": "fixture-policy-v1",
+        "approval_id": "fixture-consent-v1",
+        "idempotency_key": "ce50fd77a1402d144e1ffffc4a1843758893fb994ac25a93a875e9ed3d1784d1"
+      },
+      {
+        "version": 1,
+        "mock": true,
+        "capture_id": "capture-9",
+        "source_session_id": "session-2",
+        "source_sha": "d304fcf483e7193133c6fb92d56685674af66927db23248db3ad297994280025",
+        "output_sha": "690ce3ef40d4aae39a072995ddb73415bc460f0db4d80ab1c032139018caa444",
+        "remote_sha": "690ce3ef40d4aae39a072995ddb73415bc460f0db4d80ab1c032139018caa444",
+        "bytes": 40,
+        "remote_bytes": 40,
+        "recipe": "af915f2051962836b02a71f23d75eaa0bf56218fdc37987f8175ca418bb96d7f",
+        "path": "disk:/mock-unit/mockorder-1001/session-2/capture-9.jpg",
+        "state": "VERIFIED",
+        "category": "class_group",
+        "roster_revision": "440a0bf58a618396b36b817c28755e24e7498b3ed456c9ab43c002df809b57af",
+        "account": "fixture-account",
+        "policy_revision": "fixture-policy-v1",
+        "approval_id": "fixture-consent-v1",
+        "idempotency_key": "2635c0ff653ab56696fc8b9b4b0c72c9407a3715340ecf336f6871e97d981e5a"
+      }
+    ]
+  },
+  "authority": {
+    "version": 1,
+    "mock": true,
+    "order": "mockorder-1001",
+    "roster_revision": "440a0bf58a618396b36b817c28755e24e7498b3ed456c9ab43c002df809b57af",
+    "source": "mock-core-db-v1",
+    "sessions": [
+      {
+        "id": "session-0",
+        "subject_id": "pupil-0",
+        "category": "portrait",
+        "order": "mockorder-1001",
+        "shoot": "mock-shoot",
+        "roster_revision": "440a0bf58a618396b36b817c28755e24e7498b3ed456c9ab43c002df809b57af",
+        "confirmed": true
+      },
+      {
+        "id": "session-1",
+        "subject_id": "teacher-0",
+        "category": "teacher",
+        "order": "mockorder-1001",
+        "shoot": "mock-shoot",
+        "roster_revision": "440a0bf58a618396b36b817c28755e24e7498b3ed456c9ab43c002df809b57af",
+        "confirmed": true
+      },
+      {
+        "id": "session-2",
+        "subject_id": "group-0",
+        "category": "class_group",
+        "order": "mockorder-1001",
+        "shoot": "mock-shoot",
+        "roster_revision": "440a0bf58a618396b36b817c28755e24e7498b3ed456c9ab43c002df809b57af",
+        "confirmed": true,
+        "members": [
+          "pupil-0"
+        ]
+      }
+    ],
+    "captures": [
+      {
+        "version": 1,
+        "capture_id": "capture-0",
+        "source_session_id": "session-0",
+        "source_sha": "c13fa9d1cd05d572241b323596a8a58a686a938672234c974858d1c4dc6f8f27",
+        "source_binding_verified": true,
+        "generation": "generation-1",
+        "camera": "mock-camera",
+        "capture_time": "2027-01-01T09:00:00+03:00"
+      },
+      {
+        "version": 1,
+        "capture_id": "capture-1",
+        "source_session_id": "session-0",
+        "source_sha": "345443a0f0dbf01b6e3eda7db9b7f22ad0d8f20456b6563b0f2ae6c3d97ea888",
+        "source_binding_verified": true,
+        "generation": "generation-1",
+        "camera": "mock-camera",
+        "capture_time": "2027-01-01T09:00:00+03:00"
+      },
+      {
+        "version": 1,
+        "capture_id": "capture-2",
+        "source_session_id": "session-0",
+        "source_sha": "9a416699f23e3e93fa5af056b48459cd27e6be793ece6949479677aede566d3d",
+        "source_binding_verified": true,
+        "generation": "generation-1",
+        "camera": "mock-camera",
+        "capture_time": "2027-01-01T09:00:00+03:00"
+      },
+      {
+        "version": 1,
+        "capture_id": "capture-3",
+        "source_session_id": "session-0",
+        "source_sha": "9da226fcca5f007537e9a644df289fe9027d5449eba31a23a3abd8ea9c22c962",
+        "source_binding_verified": true,
+        "generation": "generation-1",
+        "camera": "mock-camera",
+        "capture_time": "2027-01-01T09:00:00+03:00"
+      },
+      {
+        "version": 1,
+        "capture_id": "capture-4",
+        "source_session_id": "session-0",
+        "source_sha": "5b587e4ea5a1c546d8c457417ccf9b726e187e5f08087a7b7c88ebfaa19f7330",
+        "source_binding_verified": true,
+        "generation": "generation-1",
+        "camera": "mock-camera",
+        "capture_time": "2027-01-01T09:00:00+03:00"
+      },
+      {
+        "version": 1,
+        "capture_id": "capture-5",
+        "source_session_id": "session-0",
+        "source_sha": "7eab5aa00b4b06790790523e4ea4c62781e217944757c20924affc5919dbeb7c",
+        "source_binding_verified": true,
+        "generation": "generation-1",
+        "camera": "mock-camera",
+        "capture_time": "2027-01-01T09:00:00+03:00"
+      },
+      {
+        "version": 1,
+        "capture_id": "capture-6",
+        "source_session_id": "session-0",
+        "source_sha": "9cf06501f7614b60c45cf3c8706c8704bf776983826a2320afc6d5957272c22d",
+        "source_binding_verified": true,
+        "generation": "generation-1",
+        "camera": "mock-camera",
+        "capture_time": "2027-01-01T09:00:00+03:00"
+      },
+      {
+        "version": 1,
+        "capture_id": "capture-7",
+        "source_session_id": "session-0",
+        "source_sha": "0318d5a905bb6cb175a201dbe7d4b7fbf5d44dbb360beb152890a6fd5bd64e3e",
+        "source_binding_verified": true,
+        "generation": "generation-1",
+        "camera": "mock-camera",
+        "capture_time": "2027-01-01T09:00:00+03:00"
+      },
+      {
+        "version": 1,
+        "capture_id": "capture-8",
+        "source_session_id": "session-1",
+        "source_sha": "f740e55aaba055e06ec201dfcf6612ed5870c3d07ccacc9ceec1947f6d69b669",
+        "source_binding_verified": true,
+        "generation": "generation-1",
+        "camera": "mock-camera",
+        "capture_time": "2027-01-01T09:00:00+03:00"
+      },
+      {
+        "version": 1,
+        "capture_id": "capture-9",
+        "source_session_id": "session-2",
+        "source_sha": "d304fcf483e7193133c6fb92d56685674af66927db23248db3ad297994280025",
+        "source_binding_verified": true,
+        "generation": "generation-1",
+        "camera": "mock-camera",
+        "capture_time": "2027-01-01T09:00:00+03:00"
+      }
+    ],
+    "selections": [
+      {
+        "source_session_id": "session-0",
+        "capture_ids": [
+          "capture-0",
+          "capture-1",
+          "capture-2"
+        ],
+        "main": "capture-0",
+        "confirmed": true,
+        "roster_revision": "440a0bf58a618396b36b817c28755e24e7498b3ed456c9ab43c002df809b57af"
+      },
+      {
+        "source_session_id": "session-1",
+        "capture_ids": [
+          "capture-8"
+        ],
+        "main": null,
+        "confirmed": true,
+        "roster_revision": "440a0bf58a618396b36b817c28755e24e7498b3ed456c9ab43c002df809b57af"
+      },
+      {
+        "source_session_id": "session-2",
+        "capture_ids": [
+          "capture-9"
+        ],
+        "main": null,
+        "confirmed": true,
+        "roster_revision": "440a0bf58a618396b36b817c28755e24e7498b3ed456c9ab43c002df809b57af"
+      }
+    ],
+    "destination_scope": {
+      "provider": "mock-yandex",
+      "prefix": "disk:/mock-unit/mockorder-1001/",
+      "account": "fixture-account",
+      "policy_revision": "fixture-policy-v1",
+      "approval_id": "fixture-consent-v1"
+    },
+    "recipe_by_capture": {
+      "capture-0": "af915f2051962836b02a71f23d75eaa0bf56218fdc37987f8175ca418bb96d7f",
+      "capture-1": "af915f2051962836b02a71f23d75eaa0bf56218fdc37987f8175ca418bb96d7f",
+      "capture-2": "af915f2051962836b02a71f23d75eaa0bf56218fdc37987f8175ca418bb96d7f",
+      "capture-8": "af915f2051962836b02a71f23d75eaa0bf56218fdc37987f8175ca418bb96d7f",
+      "capture-9": "af915f2051962836b02a71f23d75eaa0bf56218fdc37987f8175ca418bb96d7f"
+    }
+  },
+  "remote_truth": {
+    "version": 1,
+    "mock": true,
+    "order": "mockorder-1001",
+    "destination_scope": {
+      "provider": "mock-yandex",
+      "prefix": "disk:/mock-unit/mockorder-1001/",
+      "account": "fixture-account",
+      "policy_revision": "fixture-policy-v1",
+      "approval_id": "fixture-consent-v1"
+    },
+    "objects": [
+      {
+        "path": "disk:/mock-unit/mockorder-1001/session-0/capture-0.jpg",
+        "state": "VERIFIED",
+        "sha": "6e4e8b6544c29fad3fd62bb28fc7fe85777af05fc6bb9e2e810a942b7f0df993",
+        "bytes": 40,
+        "account": "fixture-account",
+        "policy_revision": "fixture-policy-v1",
+        "approval_id": "fixture-consent-v1"
+      },
+      {
+        "path": "disk:/mock-unit/mockorder-1001/session-0/capture-1.jpg",
+        "state": "VERIFIED",
+        "sha": "74e3c963b1f2e204b0b900acf18e6dcb312fde56064d2159f9277ee7f5d36718",
+        "bytes": 40,
+        "account": "fixture-account",
+        "policy_revision": "fixture-policy-v1",
+        "approval_id": "fixture-consent-v1"
+      },
+      {
+        "path": "disk:/mock-unit/mockorder-1001/session-0/capture-2.jpg",
+        "state": "VERIFIED",
+        "sha": "875469d96f1ff746debde17e737382084fef6d447fa845ef365448b6d0fe2588",
+        "bytes": 40,
+        "account": "fixture-account",
+        "policy_revision": "fixture-policy-v1",
+        "approval_id": "fixture-consent-v1"
+      },
+      {
+        "path": "disk:/mock-unit/mockorder-1001/session-1/capture-8.jpg",
+        "state": "VERIFIED",
+        "sha": "66ff751824f06087d7d09abf4c53065534ffd3f979002db3d0e9cc1c7a54a511",
+        "bytes": 40,
+        "account": "fixture-account",
+        "policy_revision": "fixture-policy-v1",
+        "approval_id": "fixture-consent-v1"
+      },
+      {
+        "path": "disk:/mock-unit/mockorder-1001/session-2/capture-9.jpg",
+        "state": "VERIFIED",
+        "sha": "690ce3ef40d4aae39a072995ddb73415bc460f0db4d80ab1c032139018caa444",
+        "bytes": 40,
+        "account": "fixture-account",
+        "policy_revision": "fixture-policy-v1",
+        "approval_id": "fixture-consent-v1"
+      }
+    ]
+  }
+}
