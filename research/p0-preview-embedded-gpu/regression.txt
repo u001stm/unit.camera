@@ -1,0 +1,19 @@
+test_bounded_does_not_read_extra_raw_payload (__main__.TestPreview.test_bounded_does_not_read_extra_raw_payload) ... ok
+test_conflicting_orientation (__main__.TestPreview.test_conflicting_orientation) ... ok
+test_cycle (__main__.TestPreview.test_cycle) ... ok
+test_duplicate_tag (__main__.TestPreview.test_duplicate_tag) ... ok
+test_fit_no_stretch (__main__.TestPreview.test_fit_no_stretch) ... ok
+test_invalid_tiff (__main__.TestPreview.test_invalid_tiff) ... ok
+test_malformed_payload (__main__.TestPreview.test_malformed_payload) ... ok
+test_metadata_no_pair (__main__.TestPreview.test_metadata_no_pair) ... ok
+test_missing_orientation (__main__.TestPreview.test_missing_orientation) ... ok
+test_parse_valid_and_exact (__main__.TestPreview.test_parse_valid_and_exact) ... ok
+test_rotated_orientation (__main__.TestPreview.test_rotated_orientation) ... ok
+test_small_thumbnail_rejected (__main__.TestPreview.test_small_thumbnail_rejected) ... ok
+test_truncated_markers (__main__.TestPreview.test_truncated_markers) ... ok
+test_truncated_range_rejected (__main__.TestPreview.test_truncated_range_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.140s
+
+OK
