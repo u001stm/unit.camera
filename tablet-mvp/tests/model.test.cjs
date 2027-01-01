@@ -1,0 +1,21 @@
+const assert=require('node:assert/strict'),M=require('../dist/model.js');
+let s=M.initial(),q=M.active(s);assert.equal(q.frames.length,6);
+const last=q.frames.at(-1).id;assert.equal(M.receive(s,last).duplicate,true);assert.equal(q.frames.length,6);
+assert.throws(()=>M.receive(s,'S999-F001'),/другой/);assert.throws(()=>M.choose(s,'S999-F001'),/текущую/);
+assert.throws(()=>M.validate(s,'',''),/фотографию/);M.choose(s,q.frames[1].id);assert.throws(()=>M.validate(s,'','Иванов'),/имя/);
+M.submit(s,'  Тест ',' Ученик ');assert.equal(M.rows(s).length,1);assert.equal(M.submit(s,'Тест','Ученик').unchanged,true);
+assert.equal(M.rows(s)[0].frame_id,q.frames[1].id);assert.equal(M.manifest(s).external_upload,false);
+M.edit(s);assert.equal(M.rows(s).length,0);M.choose(s,q.frames[2].id);M.submit(s,'Тест','Ученик');assert.equal(M.rows(s)[0].frame_id,q.frames[2].id);
+assert.equal(M.load(JSON.stringify(s)).sessions[0].selected,q.frames[2].id);
+M.start(s);q=M.active(s);assert.equal(q.frames.length,0);assert.throws(()=>M.start(s),/Сначала/);M.receive(s);M.choose(s,q.frames[0].id);
+assert.equal(M.validate(s,'тест','ученик').duplicate,true);assert.throws(()=>M.submit(s,'тест','ученик'),/подтверждение/);M.submit(s,'тест','ученик',true);assert.equal(M.rows(s).length,2);
+M.cancel(s);assert.equal(M.rows(s).length,1);assert.equal(M.manifest(s).count,1);assert.equal(M.csv(s).split('\r\n').length,2);
+M.start(s);q=M.active(s);M.receive(s);M.choose(s,q.frames[0].id);M.submit(s,'=Demo','Student');assert(M.csv(s).includes("'=Demo"));
+assert.equal(new Set(s.sessions.map(q=>q.id)).size,s.sessions.length);assert.equal(M.load('not json').sessions.length,1);
+console.log('PASS: 25 model assertions (session scope, dedup, validation, idempotence, edit, cancel, persistence, CSV injection guard)');
+let t=M.initial(),a=M.active(t);M.choose(t,a.frames[0].id);M.submit(t,'Демо','Конвейер');let now=a.pipeline.changedAt;M.setNetwork(t,'offline');
+for(const expected of ['raw_local','rendered','verified_jpeg','queued_yandex']){now+=1100;assert.equal(M.tickPipeline(t,now),true);assert.equal(a.pipeline.stage,expected)}
+assert.equal(M.tickPipeline(t,now+10000),false);assert.equal(a.pipeline.stage,'queued_yandex');
+t=M.load(JSON.stringify(t));a=M.active(t);assert.equal(t.network,'offline');assert.equal(a.pipeline.stage,'queued_yandex');
+M.setNetwork(t,'lte');assert.equal(M.tickPipeline(t,now+3000),true);assert.equal(a.pipeline.stage,'mock_done');assert.equal(M.manifest(t).external_upload,false);assert.equal(M.rows(t)[0].pipeline_stage,'mock_done');assert.equal(M.rows(t).length,1);
+console.log('PASS: simulated local pipeline, offline pause, persisted resume, LTE completion, no external upload');
