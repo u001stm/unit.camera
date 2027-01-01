@@ -1,0 +1,218 @@
+{
+  "scope": "actual synthetic non-person JPEG display-byte transform, no physical camera or tablet; no RAW",
+  "python": "3.12.16",
+  "pillow": "13.0.0",
+  "numpy": "2.3.5",
+  "libjpeg": null,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+  "taskset_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "nice": 15,
+  "openblas_threads": "1",
+  "omp_threads": "1",
+  "pixel_geometry": [
+    1920,
+    1080
+  ],
+  "quality": 95,
+  "reference_wall_ms_including_fixture_gen": 164.507856,
+  "process_peak_rss_kib": 72636,
+  "total_unique": 131,
+  "receipt_count": 131,
+  "source_unchanged": true,
+  "summary": [
+    {
+      "n": 1,
+      "unique": 1,
+      "status": {
+        "PREVIEW_CORRECTED_CANDIDATE": 1
+      },
+      "external_capture_wrapper_ms": {
+        "p50": 51.973487,
+        "p95": 51.973487,
+        "max": 51.973487
+      },
+      "accepted_adapter_ms": {
+        "p50": 50.490967,
+        "p95": 50.490967,
+        "max": 50.490967
+      },
+      "decode_ms": {
+        "p50": 7.311459,
+        "p95": 7.311459,
+        "max": 7.311459
+      },
+      "total_input_bytes": 374694,
+      "total_output_bytes": 424398
+    },
+    {
+      "n": 10,
+      "unique": 10,
+      "status": {
+        "PREVIEW_CORRECTED_CANDIDATE": 10
+      },
+      "external_capture_wrapper_ms": {
+        "p50": 53.8678235,
+        "p95": 65.86663639999999,
+        "max": 68.862866
+      },
+      "accepted_adapter_ms": {
+        "p50": 52.4156885,
+        "p95": 64.17407695,
+        "max": 67.342612
+      },
+      "decode_ms": {
+        "p50": 7.6382674999999995,
+        "p95": 10.247578399999997,
+        "max": 11.624681
+      },
+      "total_input_bytes": 3747314,
+      "total_output_bytes": 4242557
+    },
+    {
+      "n": 20,
+      "unique": 20,
+      "status": {
+        "PREVIEW_CORRECTED_CANDIDATE": 19,
+        "UNCHANGED_HOLD": 1
+      },
+      "external_capture_wrapper_ms": {
+        "p50": 51.9080805,
+        "p95": 81.37389585000001,
+        "max": 104.524994
+      },
+      "accepted_adapter_ms": {
+        "p50": 50.598942,
+        "p95": 80.71503209999995,
+        "max": 101.060748
+      },
+      "decode_ms": {
+        "p50": 7.411263,
+        "p95": 10.038467800000006,
+        "max": 20.242737
+      },
+      "total_input_bytes": 7481969,
+      "total_output_bytes": 8423431
+    },
+    {
+      "n": 100,
+      "unique": 100,
+      "status": {
+        "PREVIEW_CORRECTED_CANDIDATE": 94,
+        "UNCHANGED_HOLD": 6
+      },
+      "external_capture_wrapper_ms": {
+        "p50": 57.28376,
+        "p95": 74.6481165,
+        "max": 115.340584
+      },
+      "accepted_adapter_ms": {
+        "p50": 55.7387795,
+        "p95": 73.21138625,
+        "max": 113.882538
+      },
+      "decode_ms": {
+        "p50": 8.3662095,
+        "p95": 11.58071875,
+        "max": 18.036283
+      },
+      "total_input_bytes": 37431802,
+      "total_output_bytes": 42093546
+    }
+  ],
+  "quality_block_summary": {
+    "blocks": {
+      "042551e5d099400805afcba4c4692127d5103cf4eb12f8eec15e195272dd3e68": {
+        "n": 372,
+        "p95": 0.0424781446523486,
+        "max": 0.05176461394261927,
+        "target_met": true
+      }
+    },
+    "observed": 372,
+    "unknown_or_hold": 7,
+    "all_measured_blocks_target_met": true,
+    "can_release": false
+  },
+  "reference_calibration": {
+    "schema": "unit.camera.preview-calibration/1",
+    "policy": "fixed-display-srgb-v1",
+    "camera_key": "fixture-camera",
+    "camera_profile_sha256": "4d5fd5739bc8977b9004af4061c14de70b37399e611c5515fa2d3b35a57e6364",
+    "base_recipe_sha256": "dffe8596427fc50e8f64654a609af134d45552f18bbecef90b31135a9e7acaa0",
+    "light_block_id": "L1",
+    "icc_sha256": "883c969416a95e2a1ae8adb1afbc18c87c1f39ae976f6389720f996d96e597ce",
+    "geometry": [
+      1920,
+      1080
+    ],
+    "orientation": 1,
+    "reference_sha256": "0b553e1b444e0cef3657279f29a0e130057b5eaa338ee6f5c1ff7c174bed010d",
+    "reference_context_sha256": "06af7afbed1e970a59e398c65985a4b90bd16a4dcde91d260ec2faa5bbcef78a",
+    "calibration_evidence_sha256": "cbb5ecd736bb3bf7c20f9f3ded82f9bc31a022725d7b1721327b76d3b2c99b00",
+    "authority_receipt_sha256": "bb5e456b9d6e92ca64a121aaecbba256ba5a5726180f2d80a4a8113c02887df0",
+    "reference_linear_rgb": {
+      "neutral": [
+        0.4072402119017367,
+        0.38132601143253014,
+        0.3613067797835095
+      ],
+      "witness": [
+        0.27467731206038465,
+        0.25415209433082675,
+        0.238397573812271
+      ],
+      "white": [
+        0.799102738014409,
+        0.7454042095403874,
+        0.7011018919329731
+      ]
+    },
+    "targets": {
+      "neutral_Lstar": 73.31204443053848,
+      "witness_Lstar": 62.082177175369935,
+      "linear_Y": {
+        "neutral": 0.45641102318040466,
+        "witness": 0.30498731406988633,
+        "white": 0.8879231178819663
+      }
+    },
+    "display_linear_gains": [
+      1.1207415423173692,
+      1.1969050353155877,
+      1.2632229692835557
+    ],
+    "lut_sha256": "692c4177653a6df26d3a3b7169e1f2be37443b591317bc79c3a6b8a5c546357e",
+    "reference_quality": {
+      "white_B": 95.29411764705883,
+      "white_spread_p95": 2.0,
+      "white_hi_clip": 0.0,
+      "neutral_de00": 2.0043785986048904e-05,
+      "witness_de00": 1.1504308661692921,
+      "residual_EV": {
+        "neutral": 1.4426949695965583e-07,
+        "witness": 0.0014867733632696722,
+        "white": 0.011562444330707258
+      }
+    },
+    "can_release": false,
+    "auto_apply": false,
+    "receipt_sha256": "042551e5d099400805afcba4c4692127d5103cf4eb12f8eec15e195272dd3e68"
+  },
+  "status": {
+    "PREVIEW_CORRECTED_CANDIDATE": 124,
+    "UNCHANGED_HOLD": 7
+  },
+  "physical_device": "HOLD_NOT_AVAILABLE",
+  "human_minutes": null
+}
