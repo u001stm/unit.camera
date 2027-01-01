@@ -18,7 +18,7 @@ def sha(b):
 
 def jpeg(im, **kw):
     out = io.BytesIO()
-    im.save(out, "JPEG", quality=92, **kw)
+    im.save(out, "JPEG", quality=96, subsampling=0, **kw)
     return out.getvalue()
 
 
@@ -27,9 +27,9 @@ def fixture(i, brightness=220):
     d = ImageDraw.Draw(im)
     for j in range(12):
         d.rectangle(
-            (144 * j, 400, 144 * j + 143, 920), fill=((j * 37 + i) % 210, 80, j * 16)
+            (144 * j, 400, 144 * j + 143, 919), fill=((j * 37 + i) % 210, 80, j * 16)
         )
-    d.text((55, 90), f"UNIT   /   {i:04}", fill="black", font_size=132)
+    d.text((55, 90), f"UNIT   /   {i:04}", fill=(80,80,80), font_size=132)
     ex = Image.Exif()
     ex[274] = 1
     return jpeg(
