@@ -662,45 +662,45 @@
     "objects": [
       {
         "path": "disk:/mock-unit/mockorder-1001/session-0/capture-0.jpg",
-        "state": "VERIFIED",
-        "sha": "6e4e8b6544c29fad3fd62bb28fc7fe85777af05fc6bb9e2e810a942b7f0df993",
         "bytes": 40,
+        "sha": "6e4e8b6544c29fad3fd62bb28fc7fe85777af05fc6bb9e2e810a942b7f0df993",
+        "state": "VERIFIED",
         "account": "fixture-account",
         "policy_revision": "fixture-policy-v1",
         "approval_id": "fixture-consent-v1"
       },
       {
         "path": "disk:/mock-unit/mockorder-1001/session-0/capture-1.jpg",
-        "state": "VERIFIED",
-        "sha": "74e3c963b1f2e204b0b900acf18e6dcb312fde56064d2159f9277ee7f5d36718",
         "bytes": 40,
+        "sha": "74e3c963b1f2e204b0b900acf18e6dcb312fde56064d2159f9277ee7f5d36718",
+        "state": "VERIFIED",
         "account": "fixture-account",
         "policy_revision": "fixture-policy-v1",
         "approval_id": "fixture-consent-v1"
       },
       {
         "path": "disk:/mock-unit/mockorder-1001/session-0/capture-2.jpg",
-        "state": "VERIFIED",
-        "sha": "875469d96f1ff746debde17e737382084fef6d447fa845ef365448b6d0fe2588",
         "bytes": 40,
+        "sha": "875469d96f1ff746debde17e737382084fef6d447fa845ef365448b6d0fe2588",
+        "state": "VERIFIED",
         "account": "fixture-account",
         "policy_revision": "fixture-policy-v1",
         "approval_id": "fixture-consent-v1"
       },
       {
         "path": "disk:/mock-unit/mockorder-1001/session-1/capture-8.jpg",
-        "state": "VERIFIED",
-        "sha": "66ff751824f06087d7d09abf4c53065534ffd3f979002db3d0e9cc1c7a54a511",
         "bytes": 40,
+        "sha": "66ff751824f06087d7d09abf4c53065534ffd3f979002db3d0e9cc1c7a54a511",
+        "state": "VERIFIED",
         "account": "fixture-account",
         "policy_revision": "fixture-policy-v1",
         "approval_id": "fixture-consent-v1"
       },
       {
         "path": "disk:/mock-unit/mockorder-1001/session-2/capture-9.jpg",
-        "state": "VERIFIED",
-        "sha": "690ce3ef40d4aae39a072995ddb73415bc460f0db4d80ab1c032139018caa444",
         "bytes": 40,
+        "sha": "690ce3ef40d4aae39a072995ddb73415bc460f0db4d80ab1c032139018caa444",
+        "state": "VERIFIED",
         "account": "fixture-account",
         "policy_revision": "fixture-policy-v1",
         "approval_id": "fixture-consent-v1"
