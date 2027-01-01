@@ -1,0 +1,12 @@
+'use strict';
+const assert=require('node:assert/strict');
+const M=require('../dist/model.js');
+const s=M.initial(),q=M.active(s);
+M.receive(s); M.toggleFavorite(s,q.frames[0].id,q.id);
+assert.throws(()=>M.submitSurname(s,'',q.id));
+M.submitSurname(s,'Demo',q.id);
+const restored=M.load(JSON.stringify(s));
+assert.equal(M.rows(restored).length,1);
+assert.equal(M.rows(restored)[0].first_name,'');
+assert.equal(M.rows(restored)[0].last_name,'Demo');
+console.log('PASS: surname-only persisted without invented first name');
