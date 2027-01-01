@@ -1,0 +1,12 @@
+Actual cloud probe, 2027-01-01. ffmpeg version 7.1.6-0+deb13u1, build advertises cuda/vaapi/qsv/etc; availability is different.
+$ ls /dev/dri /dev/nvidia*
+ls: cannot access '/dev/dri': No such file or directory
+ls: cannot access '/dev/nvidia*': No such file or directory
+$ timeout 5s ffmpeg -hide_banner -init_hw_device cuda=gpu:0 -f lavfi -i color=s=16x16:d=0.01 -frames:v 1 -f null -
+Cannot load libcuda.so.1
+Could not dynamically load CUDA
+Device creation failed: -1.
+Failed to set value 'cuda=gpu:0' for option 'init_hw_device': Operation not permitted
+Error parsing global options: Operation not permitted
+exit code 255
+Decision: HOLD GPU performance, no synthetic GPU numbers. No host install or permissions changes.
