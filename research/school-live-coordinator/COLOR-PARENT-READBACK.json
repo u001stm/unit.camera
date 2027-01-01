@@ -1,0 +1,56 @@
+{
+  "scope": "Parent remote per-frame receipt arithmetic, not repeated image processing; parent p95 nearest rank while worker uses quantile interpolation",
+  "source_commit": "81603ccd087b2fb938dc5c475432cdd5ab5446b1",
+  "total": 131,
+  "distinct": 131,
+  "corrected": 124,
+  "hold": 7,
+  "hold_byte_exact": true,
+  "all_source_unchanged": true,
+  "held_reasons": [
+    "POST_ENCODE_CLIPPING_GROWTH"
+  ],
+  "accepted_white_B": [
+    94.11764705882354,
+    96.47058823529412
+  ],
+  "accepted_white_spread_max": 3,
+  "max_neutral_de00": 1.2775570422634464,
+  "max_witness_de00": 1.3285309450791993,
+  "frame_max_ev_peak": 0.05176461394261927,
+  "n_tests": 22,
+  "summary": [
+    {
+      "n": 1,
+      "count": 1,
+      "corrected": 1,
+      "p50": 56.018294,
+      "p95": 56.018294,
+      "max": 56.018294
+    },
+    {
+      "n": 10,
+      "count": 10,
+      "corrected": 10,
+      "p50": 55.857445999999996,
+      "p95": 68.311216,
+      "max": 68.311216
+    },
+    {
+      "n": 20,
+      "count": 20,
+      "corrected": 19,
+      "p50": 57.057916500000005,
+      "p95": 70.574315,
+      "max": 71.23287
+    },
+    {
+      "n": 100,
+      "count": 100,
+      "corrected": 94,
+      "p50": 53.6872795,
+      "p95": 73.687557,
+      "max": 101.343739
+    }
+  ]
+}
