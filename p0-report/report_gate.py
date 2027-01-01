@@ -82,7 +82,7 @@ def reconcile(roster, expected_revision, manifest, remote_truth, authority):
         if not (isid(order) and isid(shoot) and aware(start) and aware(end) and utc(start)<utc(end) and isinstance(cameras,list) and cameras and unique(cameras)):
             err("ROSTER_SCOPE_INVALID"); return result("HOLD")
         scope=roster["destination_scope"]
-        if (scope.get("prefix")!=f"disk:/mock-unit/{order}/" or not isid(scope.get("account")) or not issha(scope.get("policy_revision")) or not isid(scope.get("approval_id"))
+        if (scope.get("provider")!="mock-yandex" or scope.get("prefix")!=f"disk:/mock-unit/{order}/" or not isid(scope.get("account")) or not isid(scope.get("policy_revision")) or not isid(scope.get("approval_id"))
             or remote_truth.get("destination_scope")!=scope or authority.get("destination_scope")!=scope):
             err("DESTINATION_AUTHORITY_MISMATCH"); return result("HOLD")
         if (manifest.get("order")!=order or manifest.get("shoot")!=shoot or remote_truth.get("order")!=order or authority.get("order")!=order
@@ -314,5 +314,6 @@ def main():
         st.set_revision(payload["roster"]["order"],a.revision)
         result=st.prepare(payload["roster"],payload["manifest"],payload["remote_truth"],payload["authority"])
         print(json.dumps(result,ensure_ascii=False,indent=2))
+        return 0 if result["state"]=="DRAFT_READY" else 2
     finally: st.close()
-if __name__=="__main__": main()
+if __name__=="__main__": raise SystemExit(main())
