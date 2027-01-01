@@ -35,7 +35,7 @@ def fixture(i, brightness=220):
     return jpeg(
         im,
         exif=ex,
-        icc_profile=ImageCms.ImageCmsProfile(ImageCms.createProfile("sRGB")).tobytes(),
+        icc_profile=srgb(),
     )
 
 
@@ -223,3 +223,9 @@ class Store:
         with self.lock, self.db:
             check(self.gallery(s)["choice"])
             self.q("update sessions set confirmed=1 where id=?", (s,))
+
+
+def srgb():
+    # Freeze LittleCMS profile creation date for repeatable generated fixtures.
+    raw = ImageCms.ImageCmsProfile(ImageCms.createProfile("sRGB")).tobytes()
+    return raw[:24] + bytes.fromhex("07e8 0001 0001 0000 0000 0000") + raw[36:]
