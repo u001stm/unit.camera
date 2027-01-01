@@ -1,0 +1,78 @@
+{
+  "commit": "2e6aab8f2f0c9560447c77ff9d917371e0eab4f0",
+  "scope": "PASS bounded localhost mock only",
+  "arms": 24,
+  "all_verified": 684,
+  "all_scope_exact": true,
+  "upload_bytes": 19527784,
+  "unique_source_hashes": 100,
+  "unique_output_hashes": 100,
+  "results100": [
+    {
+      "nominal": 20,
+      "actual": 7.9724,
+      "wall": 2.943612,
+      "p95_ms": 2731.81,
+      "bytes": 2860377
+    },
+    {
+      "nominal": 10,
+      "actual": 5.6539,
+      "wall": 4.283015,
+      "p95_ms": 3923.437,
+      "bytes": 2860377
+    },
+    {
+      "nominal": 5,
+      "actual": 4.0832,
+      "wall": 5.707284,
+      "p95_ms": 5342.702,
+      "bytes": 2860377
+    },
+    {
+      "nominal": 1,
+      "actual": 0.9548,
+      "wall": 24.048713,
+      "p95_ms": 22754.081,
+      "bytes": 2860377
+    }
+  ],
+  "contract": {
+    "records": 100,
+    "unique_paths": 100,
+    "unique_capture": 100,
+    "all_independent_key": true,
+    "all_hash_size_parity": true
+  },
+  "faults": [
+    {
+      "kind": "lost_ack",
+      "put": 1,
+      "commits": 1,
+      "remote_bytes": 28254,
+      "readback": 28254
+    },
+    {
+      "kind": "partial",
+      "put": 2,
+      "commits": 1,
+      "remote_bytes": 42381,
+      "readback": 28254
+    },
+    {
+      "kind": "existing_exact",
+      "put": 0,
+      "commits": 0,
+      "remote_bytes": 0,
+      "readback": 28254
+    },
+    {
+      "kind": "429_then_503",
+      "put": 1,
+      "commits": 1,
+      "remote_bytes": 28254,
+      "readback": 28254
+    }
+  ],
+  "human": null
+}
