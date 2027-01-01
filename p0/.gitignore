@@ -1,0 +1,6 @@
+__pycache__/
+*.db*
+*.jpg
+.gradle/
+build/
+local.properties

@@ -1,0 +1,139 @@
+import json, threading, os, sys
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from core import Store, check, uid, fixture, Path, profile
+
+
+class Kiosk:
+    def __init__(self, store, port=0):
+        self.store = store
+        self.key = self.sid = None
+        self.http = ThreadingHTTPServer(("127.0.0.1", port), Handler)
+        self.http.kiosk = self
+        self.url = "http://127.0.0.1:" + str(self.http.server_port)
+        threading.Thread(target=self.http.serve_forever, daemon=True).start()
+
+    def show(self, s):
+        with self.store.lock:
+            self.store.gallery(s)
+            self.sid = s
+            self.key = uid()
+            return self.url + "/#" + self.key
+
+
+class Handler(BaseHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
+
+    def answer(self, b, mime="application/json", status=200):
+        self.send_response(status)
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header(
+            "Content-Security-Policy",
+            "default-src 'self'; img-src blob:; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'",
+        )
+        self.send_header("Content-Type", mime)
+        self.send_header("Content-Length", str(len(b)))
+        self.end_headers()
+        self.wfile.write(b)
+
+    def do_GET(self):
+        k = self.server.kiosk
+        st = k.store
+        try:
+            check("http://" + self.headers["Host"] == k.url)
+            if self.path in ("/", "/ui.js", "/sw.js", "/manifest.webmanifest"):
+                file = self.path[1:] or "index.html"
+                return self.answer(
+                    Path(__file__).with_name(file).read_bytes(),
+                    {
+                        "html": "text/html;charset=utf-8",
+                        "js": "application/javascript",
+                        "webmanifest": "application/manifest+json",
+                    }[file.split(".")[1]],
+                )
+            if self.command == "POST":
+                n = int(self.headers["Content-Length"])
+                check(0 < n < 2048 and self.headers["Origin"] == k.url)
+                data = json.loads(self.rfile.read(n))
+            with st.lock:
+                check(k.key and self.headers.get("Authorization") == "Bearer " + k.key)
+                s = k.sid
+                if self.path == "/gallery":
+                    if self.command == "POST":
+                        st.choose(s, data["ids"], data["main"])
+                    return self.answer(json.dumps(st.gallery(s)).encode())
+                r = st.q(
+                    "select display from frames join tickets using(id) where sid=? and id=?",
+                    (s, self.path[1:]),
+                ).fetchone()
+                check(r)
+                return self.answer(r[0], "image/jpeg")
+        except Exception:
+            self.answer(b"{}", status=403)
+
+    do_POST = do_GET
+
+
+class Simulator:
+    kind = "simulator"
+
+    def __init__(self):
+        self.i = 0
+        self.online = False
+
+    def connect(self, consent):
+        check(consent)
+        self.online = True
+
+    def capture(self):
+        check(self.online)
+        self.i += 1
+        return fixture(self.i)
+
+    def disconnect(self):
+        self.online = False
+
+
+def shoot(st, s, cam):
+    t = st.issue(s, cam.kind)
+    st.receive(t, cam.capture())
+    return t[0]
+
+
+if __name__ == "__main__":
+    os.umask(0o077)
+    st = Store("local.db")
+    kiosk = Kiosk(st, 8765)
+    cam = Simulator()
+    cam.i = st.q("select count(*) from tickets").fetchone()[0]
+    cam.connect(True)
+    sessions = [r[0] for r in st.q("select id from sessions order by rowid")]
+    print("new N | shoot | show N (session index) | list | confirm N | quit")
+    for line in sys.stdin:
+        try:
+            cmd, *args = line.split()
+            if cmd == "new":
+                sessions.append(st.start(int(args[0])))
+                print("Session", len(sessions))
+            elif cmd == "show":
+                print(kiosk.show(sessions[int(args[0]) - 1]))
+            elif cmd == "list":
+                for j, s in enumerate(sessions):
+                    print(
+                        j + 1,
+                        st.q("select roster from sessions where id=?", (s,)).fetchone()[
+                            0
+                        ],
+                        st.gallery(s),
+                    )
+            elif cmd == "confirm":
+                st.confirm(sessions[int(args[0]) - 1])
+            elif cmd == "shoot":
+                print(shoot(st, sessions[-1], cam))
+            elif cmd == "quit":
+                break
+            else:
+                print("HOLD")
+        except Exception as e:
+            print("HOLD", type(e).__name__)
