@@ -5,3 +5,5 @@
 - Surname-only save accepts a valid surname without inventing first name. Duplicate surnames are an admin/roster-review flag, not a student confirmation burden.
 - Owner-only deployment was tested with authenticated reads, all 13 medium and 13 original files matched authorized input bytes. Unauthenticated site HTML/JS and both direct medium/full routes returned HTTP 401 and did not contain image bytes. These deployment checks are historical, not a guarantee for a new deployment; repeat them.
 - Actual native Android hardware, camera transfer, physical gesture performance, color equalization, StartupFoto, and Yandex upload were not tested. No image bytes/names, private dataset paths, credentials, or generated deployment payloads belong in source control.
+
+V6: viewport fixtures 390×724, 820×850 and 1024×768. All had no overflow, preserved aspect ratio, aligned 44px star, full-width Choose, no magnifier button. Simulated touch pointer sequence: swipe 1→2; double-tap 1:1 at 3068×4600; pan translated (35,30) CSS px; double-tap fit; pinch 1.875×; star toggled independently. Real hardware/iOS Safari native touch still untested.
