@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "state": "DRAFT_READY",
+  "scope": "SYNTHETIC_MOCK_ONLY",
+  "manifest_digest": "b2f6c708c11272fbe2f2f00cfc6c7f1b3877a259a8ba2b7bb2825c42dd79fb13",
+  "roster_revision": "440a0bf58a618396b36b817c28755e24e7498b3ed456c9ab43c002df809b57af",
+  "counts": {
+    "required_cells": 5,
+    "covered_cells": 5,
+    "verified_capture_refs": 5,
+    "exception_count": 0
+  },
+  "absent": [
+    "absent-0"
+  ],
+  "errors": [],
+  "draft_refs": [
+    {
+      "capture_id": "capture-0",
+      "source_session_id": "session-0",
+      "subject_id": "pupil-0",
+      "category": "portrait",
+      "main": true,
+      "path": "disk:/mock-unit/mockorder-1001/session-0/capture-0.jpg",
+      "output_sha": "6e4e8b6544c29fad3fd62bb28fc7fe85777af05fc6bb9e2e810a942b7f0df993",
+      "bytes": 40,
+      "recipe": "af915f2051962836b02a71f23d75eaa0bf56218fdc37987f8175ca418bb96d7f",
+      "source_sha": "c13fa9d1cd05d572241b323596a8a58a686a938672234c974858d1c4dc6f8f27",
+      "roster_revision": "440a0bf58a618396b36b817c28755e24e7498b3ed456c9ab43c002df809b57af"
+    },
+    {
+      "capture_id": "capture-1",
+      "source_session_id": "session-0",
+      "subject_id": "pupil-0",
+      "category": "portrait",
+      "main": false,
+      "path": "disk:/mock-unit/mockorder-1001/session-0/capture-1.jpg",
+      "output_sha": "74e3c963b1f2e204b0b900acf18e6dcb312fde56064d2159f9277ee7f5d36718",
+      "bytes": 40,
+      "recipe": "af915f2051962836b02a71f23d75eaa0bf56218fdc37987f8175ca418bb96d7f",
+      "source_sha": "345443a0f0dbf01b6e3eda7db9b7f22ad0d8f20456b6563b0f2ae6c3d97ea888",
+      "roster_revision": "440a0bf58a618396b36b817c28755e24e7498b3ed456c9ab43c002df809b57af"
+    },
+    {
+      "capture_id": "capture-2",
+      "source_session_id": "session-0",
+      "subject_id": "pupil-0",
+      "category": "portrait",
+      "main": false,
+      "path": "disk:/mock-unit/mockorder-1001/session-0/capture-2.jpg",
+      "output_sha": "875469d96f1ff746debde17e737382084fef6d447fa845ef365448b6d0fe2588",
+      "bytes": 40,
+      "recipe": "af915f2051962836b02a71f23d75eaa0bf56218fdc37987f8175ca418bb96d7f",
+      "source_sha": "9a416699f23e3e93fa5af056b48459cd27e6be793ece6949479677aede566d3d",
+      "roster_revision": "440a0bf58a618396b36b817c28755e24e7498b3ed456c9ab43c002df809b57af"
+    },
+    {
+      "capture_id": "capture-8",
+      "source_session_id": "session-1",
+      "subject_id": "teacher-0",
+      "category": "teacher",
+      "main": false,
+      "path": "disk:/mock-unit/mockorder-1001/session-1/capture-8.jpg",
+      "output_sha": "66ff751824f06087d7d09abf4c53065534ffd3f979002db3d0e9cc1c7a54a511",
+      "bytes": 40,
+      "recipe": "af915f2051962836b02a71f23d75eaa0bf56218fdc37987f8175ca418bb96d7f",
+      "source_sha": "f740e55aaba055e06ec201dfcf6612ed5870c3d07ccacc9ceec1947f6d69b669",
+      "roster_revision": "440a0bf58a618396b36b817c28755e24e7498b3ed456c9ab43c002df809b57af"
+    },
+    {
+      "capture_id": "capture-9",
+      "source_session_id": "session-2",
+      "subject_id": "group-0",
+      "category": "class_group",
+      "main": false,
+      "path": "disk:/mock-unit/mockorder-1001/session-2/capture-9.jpg",
+      "output_sha": "690ce3ef40d4aae39a072995ddb73415bc460f0db4d80ab1c032139018caa444",
+      "bytes": 40,
+      "recipe": "af915f2051962836b02a71f23d75eaa0bf56218fdc37987f8175ca418bb96d7f",
+      "source_sha": "d304fcf483e7193133c6fb92d56685674af66927db23248db3ad297994280025",
+      "roster_revision": "440a0bf58a618396b36b817c28755e24e7498b3ed456c9ab43c002df809b57af"
+    }
+  ],
+  "approval_required": true,
+  "external_submit_allowed": false,
+  "raw_delete_allowed": false,
+  "human_postprocess_seconds": null
+}
