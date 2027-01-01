@@ -79,6 +79,12 @@ class Tests(unittest.TestCase):
             with self.assertRaises(Hold):validate(a)
         self.m["frames"][0]["required"]=False
         with self.assertRaises(Hold):validate(self.m)
+    def test_windows_alias_path_and_duplicate_leaf(self):
+        for leaf in ("C:evil.dng","NUL.dng","../inside.dng","a/b.dng",self.m["frames"][1]["original"]["leaf"].lower()):
+            a=copy.deepcopy(self.m);a["frames"][0]["original"]["leaf"]=leaf
+            with self.assertRaises(Hold):validate(a)
+    def test_duplicate_json_keys(self):
+        with self.assertRaisesRegex(Hold,"DUPLICATE_JSON_KEY"):json.loads('{"a":1,"a":2}',object_pairs_hook=unique_pairs)
     def test_nonbaseline_correction_not_applied(self):
         self.m["frames"][0]["recipe"]["ev"]=1
         with self.assertRaises(Hold):validate(self.m)
