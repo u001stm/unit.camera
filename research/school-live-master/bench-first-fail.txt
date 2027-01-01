@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/a780a6cb744f/camera-master-alt/bench.py", line 99, in <module>
+    if __name__=="__main__":main()
+                            ^^^^^^
+  File "/workspace/scratch/a780a6cb744f/camera-master-alt/bench.py", line 91, in main
+    result={"schema":"unit.school.master.bench/1","engine_commit":PIN,"engine_lock":eng.version,"engine_api":ENGINE_API,"libraw":list(__import__("rawpy").libraw_version),"scope":"actual pinned RC3 engine tiny synthetic DNG (192x128), 2 matched AB/BA runs per cohort, same prefix of generator; no actual school portrait quality or 5000px throughput claim","machine":{"platform":platform.platform(),"python":platform.python_version(),"cpu":cpu,"cgroup_cpu_max":Path("/sys/fs/cgroup/cpu.max").read_text().strip(),"omp":os.environ.get("OMP_NUM_THREADS"),"nice":"15","gpu_tested":False},"one_frame":one_result,"runs":rows,"public_probes":public,"human_minutes":None,"retouch":"OFF_UNQUALIFIED","production":False,"uploads":0}
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/sys/fs/cgroup/cpu.max'
