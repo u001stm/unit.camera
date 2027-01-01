@@ -1,0 +1,77 @@
+{
+  "commit": "8e9cdf6185e749ab47183b471964161dce716f97",
+  "scope": "independent remote CSV/JSON arithmetic & hash consistency, not repeat physical run",
+  "distinct_raw": 5,
+  "unique_manifest_hashes": 5,
+  "total_block": 393,
+  "block_exact": 393,
+  "unique_replication_frames": 100,
+  "all_three_proof": true,
+  "interleaved": {
+    "bounded": {
+      "n": 100,
+      "unique": 5,
+      "p50": 42.077841,
+      "p95": 47.307322,
+      "sum_ms": 4241.194218000001,
+      "exact": 100,
+      "logical": 47089960
+    },
+    "read_all": {
+      "n": 100,
+      "unique": 5,
+      "p50": 50.573252,
+      "p95": 70.094488,
+      "sum_ms": 5304.7104739999995,
+      "exact": 100,
+      "logical": 2982348800
+    },
+    "libraw_thumbnail": {
+      "n": 100,
+      "unique": 5,
+      "p50": 42.246377499999994,
+      "p95": 49.315502,
+      "sum_ms": 4317.063309999999,
+      "exact": 100,
+      "logical": null
+    }
+  },
+  "source_metadata": [
+    {
+      "camera": "Sony ILCE-7RM2",
+      "raw_capture_date": true,
+      "direct_icc": false,
+      "direct_capture_date": false
+    },
+    {
+      "camera": "Sony ILCE-7RM3",
+      "raw_capture_date": true,
+      "direct_icc": false,
+      "direct_capture_date": false
+    },
+    {
+      "camera": "Sony ILCE-7M2",
+      "raw_capture_date": true,
+      "direct_icc": false,
+      "direct_capture_date": false
+    },
+    {
+      "camera": "Sony ILCE-7S",
+      "raw_capture_date": true,
+      "direct_icc": false,
+      "direct_capture_date": false
+    },
+    {
+      "camera": "Sony ILCE-7",
+      "raw_capture_date": true,
+      "direct_icc": false,
+      "direct_capture_date": false
+    }
+  ],
+  "negative": 14,
+  "source_sha_a7rII": "a606ebf1dcc6704f03f2966326c60a87dd6bdb3704464b3897c10349a10d3a19",
+  "source_size": 43286528,
+  "source_read_ratio": 75.12465897021153,
+  "native": "HOLD",
+  "gpu": "HOLD"
+}
