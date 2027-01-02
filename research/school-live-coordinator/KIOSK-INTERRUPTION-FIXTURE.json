@@ -1,0 +1,204 @@
+{
+  "scope": "mocked DOM/fetch/timers, executed pinned unmodified p0/ui.js, not physical tablet, actual HTTP, user seconds or Android lifecycle",
+  "source_ref": "7f698ad790c2f7cec15d1770e9c37947dadaf766",
+  "verified_cases": 5,
+  "results": [
+    {
+      "case": "clean-save",
+      "outcome": {
+        "cards": 3,
+        "cardIds": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "saveDisabled": false,
+        "saveText": "Сохранено",
+        "status": "3 / 3 · изменения",
+        "state": {
+          "ids": [
+            "A1",
+            "A2",
+            "A3"
+          ],
+          "main": "A2",
+          "alive": true,
+          "locked": false
+        },
+        "posts": 1,
+        "serverChoice": {
+          "ids": [
+            "A1",
+            "A2",
+            "A3"
+          ],
+          "main": "A2"
+        },
+        "revokedBlobs": 0,
+        "reloadCount": 0
+      }
+    },
+    {
+      "case": "transient-heartbeat-after-choice-before-save",
+      "outcome": {
+        "cards": 0,
+        "cardIds": [],
+        "saveDisabled": true,
+        "saveText": "Сохранить",
+        "status": "Сеанс закрыт",
+        "state": {
+          "ids": [
+            "A1",
+            "A2",
+            "A3"
+          ],
+          "main": "A2",
+          "alive": false,
+          "locked": false
+        },
+        "posts": 0,
+        "serverChoice": null,
+        "revokedBlobs": 3,
+        "reloadCount": 0
+      }
+    },
+    {
+      "case": "post-commit-response-loss",
+      "outcome": {
+        "cards": 0,
+        "cardIds": [],
+        "saveDisabled": true,
+        "saveText": "Сохранить",
+        "status": "Сеанс закрыт",
+        "state": {
+          "ids": [
+            "A1",
+            "A2",
+            "A3"
+          ],
+          "main": "A2",
+          "alive": false,
+          "locked": false
+        },
+        "posts": 1,
+        "serverChoice": {
+          "ids": [
+            "A1",
+            "A2",
+            "A3"
+          ],
+          "main": "A2"
+        },
+        "revokedBlobs": 3,
+        "reloadCount": 0
+      },
+      "freshAuthorizedRead": {
+        "cards": 3,
+        "cardIds": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "saveDisabled": false,
+        "saveText": "",
+        "status": "3 / 3",
+        "state": {
+          "ids": [
+            "A1",
+            "A2",
+            "A3"
+          ],
+          "main": "A2",
+          "alive": true,
+          "locked": false
+        },
+        "posts": 0,
+        "serverChoice": {
+          "ids": [
+            "A1",
+            "A2",
+            "A3"
+          ],
+          "main": "A2"
+        },
+        "revokedBlobs": 0,
+        "reloadCount": 0
+      }
+    },
+    {
+      "case": "simulated-persisted-pagehide",
+      "outcome": {
+        "cards": 0,
+        "cardIds": [],
+        "saveDisabled": true,
+        "saveText": "Сохранить",
+        "status": "Сеанс закрыт",
+        "state": {
+          "ids": [
+            "A1",
+            "A2",
+            "A3"
+          ],
+          "main": "A2",
+          "alive": false,
+          "locked": false
+        },
+        "posts": 0,
+        "serverChoice": null,
+        "revokedBlobs": 3,
+        "reloadCount": 0
+      }
+    },
+    {
+      "case": "deliberate-A-revocation-B-new-session",
+      "outcome": {
+        "cards": 0,
+        "cardIds": [],
+        "saveDisabled": true,
+        "saveText": "Сохранено",
+        "status": "Сеанс закрыт",
+        "state": {
+          "ids": [
+            "A1",
+            "A2",
+            "A3"
+          ],
+          "main": "A2",
+          "alive": false,
+          "locked": false
+        },
+        "posts": 1,
+        "serverChoice": {
+          "ids": [
+            "A1",
+            "A2",
+            "A3"
+          ],
+          "main": "A2"
+        },
+        "revokedBlobs": 3,
+        "reloadCount": 0
+      },
+      "newSession": {
+        "cards": 1,
+        "cardIds": [
+          "B1"
+        ],
+        "saveDisabled": true,
+        "saveText": "",
+        "status": "0 / 3",
+        "state": {
+          "ids": [],
+          "main": null,
+          "alive": true,
+          "locked": false
+        },
+        "posts": 0,
+        "serverChoice": null,
+        "revokedBlobs": 0,
+        "reloadCount": 0
+      }
+    }
+  ],
+  "source_blob_sha": "7f42cc192228eb05a17d48598f5479bdb43b2263"
+}
