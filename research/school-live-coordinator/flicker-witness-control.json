@@ -1,0 +1,30 @@
+{
+  "flat": {
+    "roi_medians": [
+      128.0,
+      128.0,
+      128.0
+    ],
+    "saturated": 0,
+    "p95_p05": 0.0
+  },
+  "striped": {
+    "roi_medians": [
+      128.0,
+      128.0,
+      128.0
+    ],
+    "saturated": 0,
+    "p95_p05": 24.0
+  },
+  "shaded": {
+    "roi_medians": [
+      128.0,
+      128.0,
+      128.0
+    ],
+    "saturated": 0,
+    "p95_p05": 14.0
+  },
+  "band_linear_ev": 0.5865011945243543
+}
